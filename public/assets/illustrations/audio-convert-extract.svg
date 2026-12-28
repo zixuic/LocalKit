@@ -1,54 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Extract audio from video and convert to WAV or MP3 illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Audio format converter and track extractor for MP3, WAV, FLAC, and OGG">
   <style><![CDATA[
-    .ace-arr { animation: ace-pull 2.8s ease-in-out infinite; }
-    .ace-b1 { animation: ace-eq 2.6s ease-in-out infinite; transform-origin: 147px 48px; }
-    .ace-b2 { animation: ace-eq 2.6s ease-in-out 0.2s infinite; transform-origin: 156px 48px; }
-    .ace-b3 { animation: ace-eq 2.6s ease-in-out 0.4s infinite; transform-origin: 165px 48px; }
-    .ace-b4 { animation: ace-eq 2.6s ease-in-out 0.15s infinite; transform-origin: 174px 48px; }
-    .ace-b5 { animation: ace-eq 2.6s ease-in-out 0.35s infinite; transform-origin: 183px 48px; }
-    @keyframes ace-pull { 0%, 100% { transform: translateX(-2.5px); } 50% { transform: translateX(3.5px); } }
-    @keyframes ace-eq { 0%, 100% { transform: scaleY(0.65); } 50% { transform: scaleY(1.12); } }
+    .acx-pkt1 { animation: acx-flow 2.8s linear infinite 0s; }
+    .acx-pkt2 { animation: acx-flow 2.8s linear infinite 1.4s; }
+    .acx-sel { animation: acx-step 3.2s ease-in-out infinite; }
+    @keyframes acx-flow {
+      0% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(46px); opacity: 0; }
+    }
+    @keyframes acx-step {
+      0%, 100% { transform: translateY(0px); }
+      33% { transform: translateY(13px); }
+      66% { transform: translateY(26px); }
+    }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
 
-  <!-- Subtle accents -->
-  <circle cx="22" cy="18" r="2.6" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
-  <path d="M196 76h7M199.5 72.5v7" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round"/>
-
-  <!-- Left video frame block + offset shadow -->
-  <rect x="23" y="24" width="66" height="52" rx="5" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="20" y="21" width="66" height="52" rx="5" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M26 26.5h54M26 67.5h54" stroke="var(--sv-ink, #2f2822)" stroke-width="2.6" stroke-dasharray="5 5"/>
-  <rect x="28" y="32" width="50" height="30" rx="2.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-  <path d="M48 40l12 7-12 7z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
-
-  <!-- Extraction arrow badge -->
-  <g class="ace-arr">
-    <path d="M94 47h24M112 40l7 7-7 7" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Outer instrument plate -->
+  <rect x="1.5" y="1.5" width="217" height="93" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 11V6.5H11M209 6.5h4.5V11M6.5 85v4.5H11M209 89.5h4.5V85"/>
   </g>
 
-  <!-- Right extracted audio card + offset shadow -->
-  <rect x="131" y="24" width="72" height="52" rx="5" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="128" y="21" width="72" height="52" rx="5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Top chassis rail -->
+  <text x="14" y="12.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">UNIT 02 · CODEC BRIDGE</text>
+  <text x="206" y="12.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="var(--sv-muted, #6a6862)">48 KHZ · 24B</text>
 
-  <!-- Inner waveform screen -->
-  <rect x="135" y="28" width="58" height="27" rx="3" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-  <!-- Vertical EQ bars -->
-  <g stroke="var(--sv-ink, #2f2822)" stroke-width="1.2">
-    <rect class="ace-b1" x="143.5" y="36" width="5" height="12" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
-    <rect class="ace-b2" x="152.5" y="32" width="5" height="20" rx="2" fill="var(--sv-accent, #d95d24)"/>
-    <rect class="ace-b3" x="161.5" y="34" width="5" height="16" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
-    <rect class="ace-b4" x="170.5" y="31" width="5" height="22" rx="2" fill="var(--sv-accent, #d95d24)"/>
-    <rect class="ace-b5" x="179.5" y="37" width="5" height="10" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
+  <!-- Left source media container -->
+  <rect x="14" y="17" width="60" height="64" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="14" y1="28" x2="74" y2="28" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+  <text x="20" y="24.5" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" letter-spacing="0.5" fill="var(--sv-ink, #121212)">IN · SRC</text>
+  <circle cx="67.5" cy="22.5" r="1.8" fill="var(--sv-ink, #121212)"/>
+
+  <!-- Source video/audio split box -->
+  <rect x="20" y="33" width="48" height="17" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="24" y="40.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">VID</text>
+  <line x1="39" y1="33" x2="39" y2="50" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="53.5" y="43.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" fill="var(--sv-ink, #121212)">MP4</text>
+
+  <!-- Extracted audio track schematic -->
+  <rect x="20" y="54" width="48" height="21" rx="1.5" fill="var(--sv-ink, #121212)"/>
+  <g stroke="var(--sv-card, #f8f7f3)" stroke-width="1.3" stroke-linecap="square">
+    <path d="M25 65v0M28 62v6M31 59v12M34 61v8M37 58v14M40 62v6M43 60v10M46 63v4M49 59v12M52 62v6M55 61v8M58 63v4M61 64v2"/>
   </g>
+  <text x="44" y="52.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" fill="var(--sv-muted, #6a6862)">TRK 02</text>
 
-  <!-- WAV/MP3 stamp label inside bottom -->
-  <rect x="142" y="59" width="44" height="10" rx="2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3"/>
-  <text x="164" y="66.7" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">WAV / MP3</text>
+  <!-- Jack ports -->
+  <circle cx="74" cy="49" r="3" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <circle cx="74" cy="49" r="1" fill="var(--sv-ink, #121212)"/>
+  <circle cx="144" cy="49" r="3" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <circle cx="144" cy="49" r="1" fill="var(--sv-ink, #121212)"/>
 
-  <!-- Musical note badge overlapping top-left of card -->
-  <circle cx="131" cy="21" r="9.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
-  <path d="M129.5 23.5v-7l5.5-1.5v7" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="128" cy="24" r="1.9" fill="var(--sv-on-accent, #fcf9f2)"/>
-  <circle cx="133.5" cy="22.5" r="1.9" fill="var(--sv-on-accent, #fcf9f2)"/>
+  <!-- Signal patch rails and moving packets -->
+  <line x1="77" y1="49" x2="141" y2="49" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2" stroke-dasharray="2.2 2.2"/>
+  <line x1="82" y1="26" x2="136" y2="26" stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.9"/>
+  <text x="109" y="23.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">EXTRACT · CONV</text>
+  <rect class="acx-pkt1" x="80" y="46.5" width="5" height="5" rx="1" fill="var(--sv-ink, #121212)"/>
+  <rect class="acx-pkt2" x="80" y="46.5" width="5" height="5" rx="1" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+
+  <!-- ONE signal-orange focal accent: central transcoder key module -->
+  <rect x="91" y="35" width="36" height="28" rx="3" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <path d="M100 45h16M112.5 41.5L116 45l-3.5 3.5" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <text x="109" y="57.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" letter-spacing="0.5" fill="var(--sv-on-accent, #121212)">CODEC</text>
+
+  <!-- Bitrate calibration scale -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.9">
+    <path d="M84 74h50M84 71v5M96.5 72.5v2.5M109 71v5M121.5 72.5v2.5M134 71v5"/>
+  </g>
+  <text x="109" y="81.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.4" font-weight="700" fill="var(--sv-muted, #6a6862)">320K · PCM</text>
+
+  <!-- Right format selector bank -->
+  <rect x="144" y="17" width="62" height="64" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="144" y1="28" x2="206" y2="28" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+  <text x="150" y="24.5" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" letter-spacing="0.5" fill="var(--sv-ink, #121212)">OUT · FMT</text>
+
+  <!-- Selector keycaps: MP3, WAV, FLAC, OGG -->
+  <rect x="150" y="31.5" width="50" height="10" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="163" y="38.6" font-family="ui-monospace, Consolas, monospace" font-size="6.2" font-weight="800" fill="var(--sv-ink, #121212)">MP3</text>
+  <text x="196" y="38.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">01</text>
+
+  <rect x="150" y="44.5" width="50" height="10" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="163" y="51.6" font-family="ui-monospace, Consolas, monospace" font-size="6.2" font-weight="800" fill="var(--sv-ink, #121212)">WAV</text>
+  <text x="196" y="51.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">02</text>
+
+  <rect x="150" y="57.5" width="50" height="10" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="163" y="64.6" font-family="ui-monospace, Consolas, monospace" font-size="6.2" font-weight="800" fill="var(--sv-ink, #121212)">FLAC</text>
+  <text x="196" y="64.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">03</text>
+
+  <rect x="150" y="70.5" width="50" height="7.5" rx="1.2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+  <text x="163" y="76.2" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" fill="var(--sv-muted, #6a6862)">OGG</text>
+  <text x="196" y="76.1" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" fill="var(--sv-muted, #6a6862)">04</text>
+
+  <!-- Animated active channel indicator pip -->
+  <rect class="acx-sel" x="153.5" y="34" width="4.5" height="5" rx="0.8" fill="var(--sv-ink, #121212)"/>
 </svg>

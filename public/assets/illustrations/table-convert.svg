@@ -1,81 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Table convert to JSON illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="CSV XLSX and JSON tabular converter schematic">
   <style><![CDATA[
-    .tc-c1 { animation: tc-scan 2.8s ease-in-out infinite; }
-    .tc-c2 { animation: tc-scan 2.8s ease-in-out 0.4s infinite; }
-    .tc-chip { animation: tc-send 2.8s cubic-bezier(.45,0,.2,1) infinite; }
-    .tc-arr { animation: tc-nudge 2.8s ease-in-out infinite; }
-    .tc-row1 { animation: tc-row 2.8s ease-in-out infinite; }
-    .tc-row2 { animation: tc-row 2.8s ease-in-out 0.4s infinite; }
-    @keyframes tc-scan {
-      0%, 20%, 100% { fill: var(--sv-tint-2, #d8e7ef); }
-      40%, 60% { fill: var(--sv-accent-soft, #f2c395); }
+    .tcv-scan { animation: tcv-row 2.8s cubic-bezier(.4,0,.2,1) infinite; }
+    .tcv-node { animation: tcv-nudge 2.8s ease-in-out infinite; }
+    .tcv-out { animation: tcv-lit 2.8s ease-in-out infinite; }
+    @keyframes tcv-row {
+      0%, 14%, 100% { transform: translateY(0px); }
+      44%, 58% { transform: translateY(11px); }
+      76%, 88% { transform: translateY(22px); }
     }
-    @keyframes tc-send {
-      0%, 14% { transform: translateX(0) scale(0.8); opacity: 0; }
-      32% { opacity: 1; transform: translateX(10px) scale(1); }
-      72% { opacity: 1; transform: translateX(34px) scale(1); }
-      88%, 100% { transform: translateX(42px) scale(0.8); opacity: 0; }
-    }
-    @keyframes tc-nudge {
-      0%, 100% { transform: translateX(0); }
+    @keyframes tcv-nudge {
+      0%, 100% { transform: translateX(0px); }
       50% { transform: translateX(3px); }
     }
-    @keyframes tc-row {
-      0%, 40%, 100% { opacity: 0.72; }
-      60%, 84% { opacity: 1; }
+    @keyframes tcv-lit {
+      0%, 100% { opacity: 0.72; }
+      50%, 74% { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="8" y="6" width="204" height="84" rx="8" fill="var(--sv-bg, #f5e9d6)"/>
-  <g fill="none" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.3" stroke-linecap="square" opacity="0.55">
-    <path d="M16 20V14h6M198 14h6v6M16 76v6h6M198 82h6v-6"/>
-  </g>
-  <line x1="22" y1="81" x2="198" y2="81" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.45"/>
 
-  <rect x="27" y="21" width="60" height="56" rx="4" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="24" y="18" width="60" height="56" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M24 22a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v11H24z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="54" y="28.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="8.2" font-weight="800" letter-spacing="0.6" fill="var(--sv-on-accent, #fcf9f2)">XLSX</text>
-  <rect class="tc-c1" x="25" y="34" width="19" height="13" fill="var(--sv-tint-2, #d8e7ef)"/>
-  <rect x="44" y="34" width="20" height="13" fill="var(--sv-card, #fcf9f2)"/>
-  <rect x="64" y="34" width="19" height="13" fill="var(--sv-tint, #eed9bf)"/>
-  <rect x="25" y="47" width="19" height="13" fill="var(--sv-tint, #eed9bf)"/>
-  <rect class="tc-c2" x="44" y="47" width="20" height="13" fill="var(--sv-tint-2, #d8e7ef)"/>
-  <rect x="64" y="47" width="19" height="13" fill="var(--sv-card, #fcf9f2)"/>
-  <rect x="25" y="60" width="19" height="13" fill="var(--sv-card, #fcf9f2)"/>
-  <rect x="44" y="60" width="20" height="13" fill="var(--sv-tint, #eed9bf)"/>
-  <rect x="64" y="60" width="19" height="13" fill="var(--sv-tint-2, #d8e7ef)"/>
-  <g stroke="var(--sv-ink, #2f2822)" stroke-width="1.6">
-    <path d="M44 33v41M64 33v41"/>
-    <path d="M24 47h60M24 60h60"/>
-  </g>
-  <rect x="24" y="18" width="60" height="56" rx="4" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Outer instrument plate -->
+  <rect x="5.5" y="4.5" width="209" height="87" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
 
-  <g class="tc-arr">
-    <path d="M97 46h16v-6l13 9-13 9v-6H97z" fill="var(--sv-shadow, #3d342c)"/>
-    <path d="M94 43h16v-6l13 9-13 9v-6H94z" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 4 corner registration ticks -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M10.5 13.5v-4h4M209.5 13.5v-4h-4M10.5 82.5v4h4M209.5 82.5v4h-4"/>
   </g>
-  <rect class="tc-chip" x="86" y="45" width="10" height="8" rx="1.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
 
-  <rect x="139" y="21" width="60" height="56" rx="4" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="136" y="18" width="60" height="56" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M136 22a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v11h-60z" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <text x="166" y="28.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="6.8" font-weight="800" letter-spacing="0.3" fill="var(--sv-ink, #2f2822)">CSV/JSON</text>
-  <text x="144" y="59" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="800" fill="var(--sv-accent, #d95d24)">{</text>
-  <text x="188" y="59" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="20" font-weight="800" fill="var(--sv-accent, #d95d24)">}</text>
-  <g class="tc-row1">
-    <rect x="150" y="40.5" width="11" height="4" rx="1" fill="var(--sv-ink, #2f2822)"/>
-    <circle cx="164" cy="42.5" r="1.4" fill="var(--sv-accent, #d95d24)"/>
-    <rect x="168" y="40.5" width="14" height="4" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1"/>
+  <!-- Top datum labels -->
+  <text x="18" y="15.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">CSV · XLSX</text>
+  <text x="112" y="15.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-ink, #121212)">SCHEMA</text>
+  <text x="202" y="15.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">JSON [ ]</text>
+
+  <!-- Left: Precision spreadsheet matrix -->
+  <rect x="18" y="22" width="76" height="58" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <!-- Column header strip -->
+  <rect x="18" y="22" width="76" height="11" rx="2" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <text x="37" y="29.6" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" fill="var(--sv-ink, #121212)">A</text>
+  <text x="58" y="29.6" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" fill="var(--sv-ink, #121212)">B</text>
+  <text x="81" y="29.6" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" fill="var(--sv-ink, #121212)">C</text>
+
+  <!-- Active scanning row highlight -->
+  <rect class="tcv-scan" x="28" y="34" width="65" height="10.5" fill="var(--sv-accent-soft, #ffd2bf)"/>
+
+  <!-- Row index gutter & internal grid lines -->
+  <rect x="18.7" y="33" width="9.3" height="46.3" fill="var(--sv-tint, #dfddd6)"/>
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.85">
+    <line x1="28" y1="22" x2="28" y2="80"/>
+    <line x1="47" y1="22" x2="47" y2="80"/>
+    <line x1="69" y1="22" x2="69" y2="80"/>
+    <line x1="18" y1="45" x2="94" y2="45"/>
+    <line x1="18" y1="56" x2="94" y2="56"/>
+    <line x1="18" y1="67" x2="94" y2="67"/>
   </g>
-  <g class="tc-row2">
-    <rect x="150" y="51" width="13" height="4" rx="1" fill="var(--sv-accent, #d95d24)"/>
-    <circle cx="166" cy="53" r="1.4" fill="var(--sv-ink, #2f2822)"/>
-    <rect x="170" y="51" width="12" height="4" rx="1" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1"/>
+  <!-- Row numbers -->
+  <g font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" fill="var(--sv-ink, #121212)" text-anchor="middle">
+    <text x="23.2" y="41">1</text>
+    <text x="23.2" y="52">2</text>
+    <text x="23.2" y="63">3</text>
+    <text x="23.2" y="75">4</text>
   </g>
-  <g class="tc-row1">
-    <rect x="150" y="61.5" width="10" height="4" rx="1" fill="var(--sv-ink, #2f2822)"/>
-    <circle cx="163" cy="63.5" r="1.4" fill="var(--sv-accent, #d95d24)"/>
-    <rect x="167" y="61.5" width="15" height="4" rx="1" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1"/>
+  <!-- Cell values (micro geometric bars) -->
+  <g stroke-linecap="round">
+    <line x1="31.5" y1="39.2" x2="43.5" y2="39.2" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+    <line x1="50.5" y1="39.2" x2="65" y2="39.2" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+    <line x1="73" y1="39.2" x2="88" y2="39.2" stroke="var(--sv-muted, #6a6862)" stroke-width="1.4"/>
+
+    <line x1="31.5" y1="50.5" x2="42" y2="50.5" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+    <line x1="50.5" y1="50.5" x2="62.5" y2="50.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.4"/>
+    <line x1="73" y1="50.5" x2="89.5" y2="50.5" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+
+    <line x1="31.5" y1="61.5" x2="44" y2="61.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.4"/>
+    <line x1="50.5" y1="61.5" x2="65.5" y2="61.5" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+    <line x1="73" y1="61.5" x2="85" y2="61.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.4"/>
+
+    <line x1="31.5" y1="73.5" x2="41" y2="73.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.4"/>
+    <line x1="50.5" y1="73.5" x2="61" y2="73.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.4"/>
+    <line x1="73" y1="73.5" x2="87" y2="73.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.4"/>
+  </g>
+
+  <!-- Center dotted signal rail + ONE signal-orange focal switch -->
+  <line x1="94" y1="51" x2="132" y2="51" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1" stroke-dasharray="2.5 2.5"/>
+  <g class="tcv-node">
+    <rect x="103" y="42" width="18" height="18" rx="2.5" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <path d="M108 51h8M113 47.8l3.2 3.2-3.2 3.2" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right: Structured JSON object readout -->
+  <rect x="132" y="22" width="70" height="58" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <rect x="132" y="22" width="70" height="11" rx="2" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <text x="138" y="29.6" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="800" letter-spacing="0.5" fill="var(--sv-ink, #121212)">JSON</text>
+  <text x="196" y="29.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">3 ROWS</text>
+
+  <!-- Indented JSON block -->
+  <g class="tcv-out" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="700">
+    <text x="137" y="42.5" fill="var(--sv-ink, #121212)">[{</text>
+    <text x="144" y="51.5" fill="var(--sv-ink, #121212)">"a":</text>
+    <line x1="163" y1="49.5" x2="194" y2="49.5" stroke="var(--sv-ink, #121212)" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="144" y="60.5" fill="var(--sv-ink, #121212)">"b":</text>
+    <line x1="163" y1="58.5" x2="188" y2="58.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="144" y="69.5" fill="var(--sv-ink, #121212)">"c":</text>
+    <line x1="163" y1="67.5" x2="192" y2="67.5" stroke="var(--sv-ink, #121212)" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="137" y="77" fill="var(--sv-ink, #121212)">}]</text>
   </g>
 </svg>

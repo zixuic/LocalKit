@@ -114,7 +114,7 @@ export function mount(root, ctx) {
     <style>
       .mr-root { display: flex; flex-direction: column; gap: 16px; }
       .mr-opts-box {
-        border: 2px solid var(--border);
+        border: 1px solid var(--border-soft);
         border-radius: var(--radius-md);
         padding: 14px;
         background: var(--bg-surface-alt);
@@ -145,9 +145,9 @@ export function mount(root, ctx) {
         cursor: pointer;
       }
       .mr-stage {
-        border: 2px solid var(--border);
+        border: 1px solid var(--border);
         border-radius: var(--radius-md);
-        background: var(--bg);
+        background: var(--bg-surface-alt);
         padding: 16px;
         display: flex;
         flex-direction: column;
@@ -169,12 +169,14 @@ export function mount(root, ctx) {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 5px 11px;
-        border: 2px solid var(--border);
-        border-radius: var(--radius-pill);
-        font-size: var(--text-xs);
+        padding: 4px 10px;
+        border: 1px solid var(--border-mid, var(--border));
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: var(--text-micro);
         font-weight: 700;
-        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
         background: var(--bg-elevated);
         color: var(--ink);
       }
@@ -202,14 +204,14 @@ export function mount(root, ctx) {
       }
       .mr-timer {
         font-family: var(--font-mono);
-        font-size: 1.45rem;
+        font-size: 1.35rem;
         font-weight: 700;
-        letter-spacing: 0.04em;
-        color: var(--ink);
-        padding: 4px 12px;
-        border: 2px solid var(--border);
+        letter-spacing: 0.06em;
+        color: var(--lcd-fg, var(--ink));
+        padding: 5px 13px;
+        border: 1px solid var(--border);
         border-radius: var(--radius-sm);
-        background: var(--bg-elevated);
+        background: var(--lcd-bg, var(--bg-elevated));
         font-variant-numeric: tabular-nums;
       }
       .mr-meter-wrap {
@@ -229,19 +231,18 @@ export function mount(root, ctx) {
         width: 100%;
         height: 44px;
         display: block;
-        border: 2px solid var(--border);
+        border: 1px solid var(--border);
         border-radius: var(--radius-sm);
         background: var(--bg-elevated);
       }
       .mr-result-card {
-        border: 2px solid var(--border);
+        border: 1px solid var(--border);
         border-radius: var(--radius-md);
         background: var(--bg-elevated);
         padding: 16px;
         display: flex;
         flex-direction: column;
         gap: 12px;
-        box-shadow: var(--shadow-sm);
       }
       .mr-result-head {
         display: flex;
@@ -260,7 +261,7 @@ export function mount(root, ctx) {
         align-items: center;
         gap: 5px;
         padding: 4px 9px;
-        border: 2px solid var(--border);
+        border: 1px solid var(--border-mid, var(--border));
         border-radius: var(--radius-sm);
         background: var(--bg-subtle);
         color: var(--ink);

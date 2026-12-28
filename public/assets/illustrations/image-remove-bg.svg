@@ -1,80 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Portrait silhouette lifted cleanly off a 2D transparency checkerboard">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Offline ONNX AI background removal schematic lifting a clean portrait silhouette onto a transparent alpha matrix">
   <defs>
-    <pattern id="irb-check" width="16" height="16" patternUnits="userSpaceOnUse">
-      <rect width="16" height="16" fill="var(--sv-card, #fcf9f2)"/>
-      <rect width="8" height="8" fill="var(--sv-tint, #eed9bf)"/>
-      <rect x="8" y="8" width="8" height="8" fill="var(--sv-tint, #eed9bf)"/>
+    <pattern id="irbg-alpha" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="var(--sv-card, #f8f7f3)"/>
+      <rect width="4" height="4" fill="var(--sv-tint, #dfddd6)"/>
+      <rect x="4" y="4" width="4" height="4" fill="var(--sv-tint, #dfddd6)"/>
     </pattern>
-    <clipPath id="irb-clip">
-      <rect x="49" y="20" width="120" height="54" rx="2"/>
+    <clipPath id="irbg-src-clip">
+      <rect x="17" y="21" width="66" height="54" rx="1"/>
+    </clipPath>
+    <clipPath id="irbg-dst-clip">
+      <rect x="137" y="21" width="66" height="54" rx="1"/>
     </clipPath>
   </defs>
   <style><![CDATA[
-    .irb-lift { transform-origin: 109px 56px; animation: irb-float 3.4s ease-in-out infinite; }
-    .irb-shadow { transform-origin: 109px 66px; animation: irb-cast 3.4s ease-in-out infinite; }
-    .irb-sp1 { transform-origin: 68px 32px; animation: irb-pop 3.4s ease-in-out infinite; }
-    .irb-sp2 { transform-origin: 152px 35px; animation: irb-pop 3.4s ease-in-out 0.4s infinite; }
-    @keyframes irb-float {
-      0%, 14%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-      50%, 74% { transform: translate(4px, -7px) rotate(-2deg); }
+    .irbg-scan { animation: irbg-sweep 3.2s ease-in-out infinite; }
+    .irbg-lift { animation: irbg-float 3.2s ease-in-out infinite; }
+    .irbg-core { transform-box: fill-box; transform-origin: center; animation: irbg-pulse 3.2s ease-in-out infinite; }
+    @keyframes irbg-sweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.9; }
+      50% { transform: translateY(34px); opacity: 1; }
     }
-    @keyframes irb-cast {
-      0%, 14%, 100% { opacity: 0.2; transform: scale(1); }
-      50%, 74% { opacity: 0.36; transform: scale(0.9); }
+    @keyframes irbg-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
     }
-    @keyframes irb-pop {
-      0%, 24%, 92%, 100% { transform: scale(0.35); opacity: 0; }
-      50%, 76% { transform: scale(1); opacity: 1; }
+    @keyframes irbg-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
 
-  <!-- Outer checkerboard card with hard offset shadow -->
-  <rect x="45" y="16" width="134" height="68" rx="4" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="42" y="13" width="134" height="68" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Outer instrument chassis plate -->
+  <rect x="2.5" y="2.5" width="215" height="91" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
 
-  <!-- Clipped 2D checkerboard interior -->
-  <g clip-path="url(#irb-clip)">
-    <rect x="49" y="20" width="120" height="54" fill="url(#irb-check)"/>
-
-    <!-- Cutout outline left behind on checkerboard -->
-    <g fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="1.5" stroke-dasharray="3.5 2.5" stroke-linejoin="round">
-      <circle cx="109" cy="39" r="11"/>
-      <path d="M87 74 C88 58 96 52 109 52 C122 52 130 58 131 74"/>
-    </g>
-
-    <!-- Flat anchor shadow inside checkerboard -->
-    <g class="irb-shadow" fill="var(--sv-shadow, #3d342c)">
-      <ellipse cx="109" cy="70" rx="22" ry="4.5"/>
-    </g>
-  </g>
-  <rect x="49" y="20" width="120" height="54" rx="2" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
-
-  <!-- Lifted portrait silhouette with crisp Neo-Brutalist ink outline -->
-  <g class="irb-lift">
-    <!-- Hard offset silhouette shadow -->
-    <g transform="translate(3,3)" fill="var(--sv-shadow, #3d342c)">
-      <path d="M86 73 C88 56 96 50 109 50 C122 50 130 56 132 73 Z"/>
-      <circle cx="109" cy="38" r="12"/>
-    </g>
-    <!-- Body / jacket -->
-    <path d="M86 73 C88 56 96 50 109 50 C122 50 130 56 132 73 Z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-    <!-- Crisp collar -->
-    <path d="M101 51 L109 61 L117 51 Z" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
-    <!-- Neck -->
-    <rect x="104.5" y="46" width="9" height="8" rx="2" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-    <!-- Head -->
-    <circle cx="109" cy="37" r="11" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
-    <!-- Hair cap -->
-    <path d="M98 35 C99 26 105 24 111 24 C117 24 121 29 120 35 C116 31 108 31 102 34 Z" fill="var(--sv-ink, #2f2822)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- Corner registration ticks -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 10.5V6.5H10.5M209.5 6.5H213.5V10.5M6.5 85.5V89.5H10.5M209.5 89.5H213.5V85.5"/>
   </g>
 
-  <!-- Crisp 4-point sparkles -->
-  <path class="irb-sp1" d="M68 25 L70.2 29.8 L75 32 L70.2 34.2 L68 39 L65.8 34.2 L61 32 L65.8 29.8 Z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3" stroke-linejoin="round"/>
-  <path class="irb-sp2" d="M152 29 L153.8 33.2 L158 35 L153.8 36.8 L152 41 L150.2 36.8 L146 35 L150.2 33.2 Z" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3" stroke-linejoin="round"/>
+  <!-- Header labels -->
+  <text x="14" y="13.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">SRC &#183; RGB</text>
+  <text x="110" y="13.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">ONNX &#183; MASK</text>
+  <text x="206" y="13.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">OUT &#183; ALPHA</text>
 
-  <!-- Small alpha PNG chip -->
-  <rect x="163" y="72" width="30" height="14" rx="2.5" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="161" y="70" width="30" height="14" rx="2.5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="176" y="79.7" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="800" letter-spacing="0.4" fill="var(--sv-ink, #2f2822)">PNG</text>
+  <!-- Left Source Scene Viewport -->
+  <rect x="14" y="18" width="72" height="60" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <g clip-path="url(#irbg-src-clip)">
+    <!-- Solid busy background scene to be removed -->
+    <rect x="17" y="21" width="66" height="54" fill="var(--sv-tint-2, #d6dff5)"/>
+    <path d="M16 62L36 45L54 58L69 47L85 62V76H16Z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+    <circle cx="71" cy="30" r="4" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+
+    <!-- Subject portrait inside source -->
+    <path d="M32 76C33.5 61 40 55.5 50 55.5C60 55.5 66.5 61 68 76Z" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M44 56L50 64L56 56Z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+    <circle cx="50" cy="43.5" r="8.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <path d="M41.8 42C42.5 35.5 46.5 34.5 50.5 34.5C54.5 34.5 58 37 58.2 42C55 39 46 39 41.8 42Z" fill="var(--sv-ink, #121212)"/>
+
+    <!-- AI segmentation detection bounding box -->
+    <rect x="30" y="32" width="40" height="42" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+
+    <!-- Scanning matte sweep line -->
+    <g class="irbg-scan">
+      <rect x="17" y="25" width="66" height="5" fill="var(--sv-accent-soft, #ffd2bf)" fill-opacity="0.5"/>
+      <line x1="17" y1="30" x2="83" y2="30" stroke="var(--sv-ink, #121212)" stroke-width="1.15"/>
+    </g>
+  </g>
+  <rect x="17" y="21" width="66" height="54" rx="1" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+
+  <!-- Center Signal Rail & ONE Signal-Orange Focal Accent: Alpha Core -->
+  <line x1="88" y1="48" x2="132" y2="48" stroke="var(--sv-muted, #6a6862)" stroke-width="1" stroke-dasharray="2 2.5"/>
+  <path d="M128 45L132 48L128 51" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="irbg-core">
+    <circle cx="110" cy="48" r="11" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <circle cx="110" cy="48" r="8" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="0.8" stroke-dasharray="2 1.8"/>
+    <text x="110" y="51.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700" fill="var(--sv-on-accent, #121212)">&#945;</text>
+  </g>
+  <text x="110" y="69" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.5" fill="var(--sv-muted, #6a6862)">MATTE</text>
+
+  <!-- Right Extracted Alpha Output Frame -->
+  <rect x="134" y="18" width="72" height="60" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <g clip-path="url(#irbg-dst-clip)">
+    <!-- Precision transparency checkerboard matrix -->
+    <rect x="137" y="21" width="66" height="54" fill="url(#irbg-alpha)"/>
+
+    <!-- Grounded matte cutout guide trace left on alpha plane -->
+    <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.95" stroke-dasharray="2.5 2">
+      <circle cx="170" cy="43.5" r="8.5"/>
+      <path d="M152 75C153.5 61 160 55.5 170 55.5C180 55.5 186.5 61 188 75"/>
+    </g>
+
+    <!-- Cleanly lifted foreground portrait silhouette -->
+    <g class="irbg-lift">
+      <path d="M152 76C153.5 61 160 55.5 170 55.5C180 55.5 186.5 61 188 76Z" fill="var(--sv-ink, #121212)" stroke="var(--sv-ink, #121212)" stroke-width="1.35" stroke-linejoin="round"/>
+      <path d="M164 56L170 64L176 56Z" fill="var(--sv-card, #f8f7f3)"/>
+      <circle cx="170" cy="43.5" r="8.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+      <path d="M161.8 42C162.5 35.5 166.5 34.5 170.5 34.5C174.5 34.5 178 37 178.2 42C175 39 166 39 161.8 42Z" fill="var(--sv-ink, #121212)"/>
+    </g>
+  </g>
+  <rect x="137" y="21" width="66" height="54" rx="1" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+
+  <!-- Bottom format telemetry chips -->
+  <text x="50" y="85.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.5" fill="var(--sv-muted, #6a6862)">BG: SOLID</text>
+  <text x="170" y="85.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.5" fill="var(--sv-ink, #121212)">PNG &#183; RGBA</text>
 </svg>

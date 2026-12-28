@@ -1,83 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Ilustrasi perekam layar desktop dengan lencana REC dan meter audio mikrofon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Browser screen and microphone recorder with live VU meter schematic">
   <style><![CDATA[
-    .mrec-dot { animation: mrec-pulse 1.5s ease-in-out infinite; transform-origin: 41px 29px; }
-    .mrec-b1 { animation: mrec-bar-a 1.8s ease-in-out infinite; transform-origin: 173px 73px; }
-    .mrec-b2 { animation: mrec-bar-b 1.5s ease-in-out infinite; transform-origin: 183px 73px; }
-    .mrec-b3 { animation: mrec-bar-c 2.0s ease-in-out infinite; transform-origin: 193px 73px; }
-    .mrec-wave { animation: mrec-scan 2.6s ease-in-out infinite; }
-    @keyframes mrec-pulse {
+    .mrc-dot { transform-box: fill-box; transform-origin: center; animation: mrc-pulse 2.4s ease-in-out infinite; }
+    .mrc-v1 { transform-box: fill-box; transform-origin: center bottom; animation: mrc-vu-a 2.6s ease-in-out infinite; }
+    .mrc-v2 { transform-box: fill-box; transform-origin: center bottom; animation: mrc-vu-b 3.0s ease-in-out infinite; }
+    .mrc-v3 { transform-box: fill-box; transform-origin: center bottom; animation: mrc-vu-a 2.8s ease-in-out 0.6s infinite; }
+    .mrc-v4 { transform-box: fill-box; transform-origin: center bottom; animation: mrc-vu-b 2.5s ease-in-out 0.4s infinite; }
+    @keyframes mrc-pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.84); }
+      50% { opacity: 0.35; transform: scale(0.8); }
     }
-    @keyframes mrec-bar-a {
+    @keyframes mrc-vu-a {
+      0%, 100% { transform: scaleY(0.72); }
+      45% { transform: scaleY(1); }
+      75% { transform: scaleY(0.42); }
+    }
+    @keyframes mrc-vu-b {
       0%, 100% { transform: scaleY(0.55); }
-      50% { transform: scaleY(1); }
-    }
-    @keyframes mrec-bar-b {
-      0%, 100% { transform: scaleY(1); }
-      50% { transform: scaleY(0.45); }
-    }
-    @keyframes mrec-bar-c {
-      0%, 100% { transform: scaleY(0.4); }
-      50% { transform: scaleY(0.92); }
-    }
-    @keyframes mrec-scan {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(8px); }
+      38% { transform: scaleY(0.96); }
+      70% { transform: scaleY(0.35); }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
 
-  <!-- Subtle drafting accents -->
-  <path d="M12 18h6M15 15v6" stroke="var(--sv-muted, #64748b)" stroke-width="1.5" stroke-linecap="round"/>
-  <circle cx="206" cy="16" r="2.6" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.4"/>
+  <!-- Outer instrument faceplate -->
+  <rect x="3" y="3" width="214" height="90" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <!-- 4 corner registration crosshairs -->
+  <path d="M6.2 8h3.6M8 6.2v3.6M210.2 8h3.6M212 6.2v3.6M6.2 88h3.6M8 86.2v3.6M210.2 88h3.6M212 86.2v3.6" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square"/>
 
-  <!-- Desktop monitor shadow (+3,+3) -->
-  <rect x="27" y="16" width="122" height="63" rx="6" fill="var(--sv-shadow, #cbd8ec)"/>
-  <rect x="73" y="79" width="30" height="8" rx="1.5" fill="var(--sv-shadow, #cbd8ec)"/>
-  <rect x="61" y="86" width="54" height="6" rx="3" fill="var(--sv-shadow, #cbd8ec)"/>
+  <!-- Left Screen Capture Viewport Module -->
+  <rect x="14" y="13" width="126" height="70" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
 
-  <!-- Monitor stand -->
-  <rect x="70" y="76" width="30" height="8" rx="1.5" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="58" y="83" width="54" height="6" rx="3" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Top viewport header bar -->
+  <line x1="14" y1="29.5" x2="140" y2="29.5" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
 
-  <!-- Desktop monitor bezel -->
-  <rect x="24" y="13" width="122" height="63" rx="6" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- ONE signal-orange focal accent: REC status pill -->
+  <rect x="19" y="16.5" width="33" height="10" rx="2" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <circle class="mrc-dot" cx="24.8" cy="21.5" r="2.2" fill="var(--sv-on-accent, #121212)"/>
+  <text x="39" y="23.7" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" fill="var(--sv-on-accent, #121212)">REC</text>
 
-  <!-- Inner screen viewport -->
-  <rect x="30" y="19" width="110" height="51" rx="3" fill="var(--sv-bg, #f4f8ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6"/>
+  <!-- Screen capture mode & live timecode -->
+  <text x="60" y="23.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-muted, #6a6862)">SCR+MIC</text>
+  <text x="134" y="23.6" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="700" fill="var(--sv-ink, #121212)">01:24</text>
 
-  <!-- Screen capture crop marks -->
-  <path d="M36 42v21h10M124 63h10V42" fill="none" stroke="var(--sv-accent, #1473e6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Inner screen viewfinder frame -->
+  <rect x="19" y="33.5" width="116" height="44.5" rx="1.5" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+  <!-- Capture crop corner brackets -->
+  <path d="M24 42.5v-5h5M130 42.5v-5h-5M24 69v5h5M130 69v5h-5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.3" stroke-linecap="square"/>
 
-  <!-- Pulsing REC badge inside screen -->
-  <rect x="35" y="23" width="34" height="12" rx="3" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5"/>
-  <circle class="mrec-dot" cx="41" cy="29" r="3" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1"/>
-  <text x="55" y="31.8" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" font-weight="800" fill="var(--sv-ink, #1e293b)">REC</text>
+  <!-- Captured desktop window wireframe inside viewfinder -->
+  <rect x="33" y="42" width="88" height="24" rx="1.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-muted, #6a6862)" stroke-width="1"/>
+  <line x1="33" y1="48" x2="121" y2="48" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <circle cx="37.5" cy="45" r="1.1" fill="var(--sv-ink, #121212)"/>
+  <circle cx="41.5" cy="45" r="1.1" fill="var(--sv-muted, #6a6862)"/>
+  <rect x="38" y="52" width="38" height="4" rx="1" fill="var(--sv-tint-2, #d6dff5)"/>
+  <rect x="38" y="58.5" width="26" height="3.5" rx="1" fill="var(--sv-tint, #dfddd6)"/>
+  <!-- Center capture reticle -->
+  <path d="M98 54h8M102 50v8" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+  <circle cx="102" cy="54" r="5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="77" y="74.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">60FPS · WEBM</text>
 
-  <!-- Timer pill in viewport -->
-  <rect x="98" y="23" width="37" height="12" rx="3" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.4"/>
-  <text x="116.5" y="31.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--sv-ink, #1e293b)">01:24</text>
+  <!-- Right Microphone & Live VU Meter Panel -->
+  <rect x="146" y="13" width="60" height="70" rx="2.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <text x="152" y="21.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-ink, #121212)">MIC</text>
+  <text x="200" y="21.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">VU</text>
 
-  <!-- Screen capture wireframe content bars -->
-  <rect x="44" y="43" width="60" height="5" rx="1.5" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.2"/>
-  <rect class="mrec-wave" x="44" y="52" width="44" height="5" rx="1.5" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.2"/>
-  <circle cx="117" cy="50" r="6" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5"/>
-  <path d="M115.2 47.4l4.4 2.6-4.4 2.6z" fill="var(--sv-accent, #1473e6)"/>
+  <!-- Condenser mic capsule schematic -->
+  <rect x="170.5" y="18.5" width="11" height="16" rx="5.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+  <path d="M173.5 23h5M173.5 26.5h5M173.5 30h5" stroke="var(--sv-muted, #6a6862)" stroke-width="1" stroke-linecap="round"/>
+  <path d="M167 29.5a9 9 0 0 0 18 0M176 38.5v3.5M171.5 42h9" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linecap="round"/>
 
-  <!-- Side microphone & audio meter card shadow (+3,+3) -->
-  <rect x="163" y="22" width="44" height="63" rx="6" fill="var(--sv-shadow, #cbd8ec)"/>
+  <!-- Live segmented VU Meter well -->
+  <rect x="152" y="46.5" width="48" height="31" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <!-- dB reference ticks -->
+  <path d="M155 52h3M155 58h2M155 64h3M155 70h2" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <!-- 4 live VU meter columns -->
+  <rect x="162" y="50" width="6" height="23" rx="1" fill="var(--sv-tint, #dfddd6)"/>
+  <rect x="171" y="50" width="6" height="23" rx="1" fill="var(--sv-tint, #dfddd6)"/>
+  <rect x="180" y="50" width="6" height="23" rx="1" fill="var(--sv-tint, #dfddd6)"/>
+  <rect x="189" y="50" width="6" height="23" rx="1" fill="var(--sv-tint, #dfddd6)"/>
 
-  <!-- Side microphone & audio meter card -->
-  <rect x="160" y="19" width="44" height="63" rx="6" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
-
-  <!-- Chunky microphone icon -->
-  <rect x="176" y="25" width="12" height="16" rx="6" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.8"/>
-  <path d="M172 35a10 10 0 0 0 20 0M182 45v5M177 50h10" fill="none" stroke="var(--sv-ink, #1e293b)" stroke-width="1.8" stroke-linecap="round"/>
-
-  <!-- Microphone level meter bars -->
-  <rect x="168" y="56" width="28" height="19" rx="2.5" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.4"/>
-  <rect class="mrec-b1" x="171" y="61" width="5" height="12" rx="1" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.1"/>
-  <rect class="mrec-b2" x="179.5" y="59" width="5" height="14" rx="1" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.1"/>
-  <rect class="mrec-b3" x="188" y="62" width="5" height="11" rx="1" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.1"/>
+  <rect class="mrc-v1" x="162" y="52" width="6" height="21" rx="1" fill="var(--sv-ink, #121212)"/>
+  <rect class="mrc-v2" x="171" y="51" width="6" height="22" rx="1" fill="var(--sv-ink, #121212)"/>
+  <rect class="mrc-v3" x="180" y="52" width="6" height="21" rx="1" fill="var(--sv-ink, #121212)"/>
+  <rect class="mrc-v4" x="189" y="53" width="6" height="20" rx="1" fill="var(--sv-ink, #121212)"/>
+  <!-- Horizontal LED segmentation overlay lines -->
+  <path d="M161 55.5h35M161 60h35M161 64.5h35M161 69h35" stroke="var(--sv-card, #f8f7f3)" stroke-width="1.1"/>
 </svg>

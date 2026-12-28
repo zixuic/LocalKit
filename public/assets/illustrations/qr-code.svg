@@ -1,99 +1,108 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="QR code matrix with scanning beam">
-  <defs>
-    <clipPath id="qr-matrix-clip">
-      <rect x="77" y="15" width="66" height="66" rx="3"/>
-    </clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="QR code matrix generator and optical scanner reticle">
   <style><![CDATA[
-    .qr-scan { animation: qr-sweep 3.0s ease-in-out infinite; }
-    .qr-brk { transform-box: fill-box; transform-origin: center; animation: qr-pulse 3.0s ease-in-out infinite; }
-    .qr-pip { animation: qr-blink 2.4s ease-in-out infinite; }
-    @keyframes qr-sweep {
-      0%, 8% { transform: translateY(-14px); opacity: 0.35; }
-      18%, 82% { opacity: 1; }
-      92%, 100% { transform: translateY(66px); opacity: 0.35; }
+    .qrc-beam { animation: qrc-scan 3.0s ease-in-out infinite; }
+    .qrc-led { animation: qrc-blink 2.6s ease-in-out infinite; }
+    @keyframes qrc-scan {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(44px); }
     }
-    @keyframes qr-pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-    @keyframes qr-blink {
-      0%, 100% { opacity: 0.45; }
+    @keyframes qrc-blink {
+      0%, 100% { opacity: 0.3; }
       50% { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1.5" y="1.5" width="217" height="93" rx="6" fill="var(--sv-bg, #f5e9d6)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
-  <rect x="8" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <rect x="209" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <rect x="8" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <rect x="209" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <!-- Left input data card -->
-  <rect x="20" y="36" width="36" height="28" rx="3" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="17" y="33" width="36" height="28" rx="3" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="23" y="40" width="20" height="4.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
-  <rect x="23" y="48" width="24" height="3.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
-  <rect x="23" y="54" width="14" height="3.5" rx="1" fill="var(--sv-ink, #2f2822)"/>
-  <line x1="53" y1="47" x2="65" y2="47" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="3 2.5"/>
-  <!-- Right output QR tag card -->
-  <line x1="155" y1="47" x2="167" y2="47" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="3 2.5"/>
-  <rect x="170" y="36" width="36" height="28" rx="3" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="167" y="33" width="36" height="28" rx="3" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <rect x="173" y="39" width="24" height="11" rx="2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
-  <text x="185" y="47" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">QR</text>
-  <rect class="qr-pip" x="173" y="53.5" width="24" height="4" rx="1" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
-  <!-- Viewfinder brackets -->
-  <g class="qr-brk" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M67 22V9h13"/>
-    <path d="M140 9h13v13"/>
-    <path d="M67 74v13h13"/>
-    <path d="M140 87h13V74"/>
+
+  <!-- Outer instrument plate -->
+  <rect x="1.5" y="1.5" width="217" height="93" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 11V6.5H11M209 6.5h4.5V11M6.5 85v4.5H11M209 89.5h4.5V85"/>
   </g>
-  <!-- Chunky QR matrix card -->
-  <rect x="79" y="17" width="68" height="68" rx="4" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="76" y="14" width="68" height="68" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <!-- 3 chunky finder squares -->
-  <g stroke-linejoin="round">
-    <rect x="82" y="20" width="19" height="19" rx="2" fill="var(--sv-ink, #2f2822)"/>
-    <rect x="85.5" y="23.5" width="12" height="12" rx="1" fill="var(--sv-card, #fcf9f2)"/>
-    <rect x="88.5" y="26.5" width="6" height="6" rx="0.8" fill="var(--sv-accent, #d95d24)"/>
-    <rect x="119" y="20" width="19" height="19" rx="2" fill="var(--sv-ink, #2f2822)"/>
-    <rect x="122.5" y="23.5" width="12" height="12" rx="1" fill="var(--sv-card, #fcf9f2)"/>
-    <rect x="125.5" y="26.5" width="6" height="6" rx="0.8" fill="var(--sv-accent, #d95d24)"/>
-    <rect x="82" y="57" width="19" height="19" rx="2" fill="var(--sv-ink, #2f2822)"/>
-    <rect x="85.5" y="60.5" width="12" height="12" rx="1" fill="var(--sv-card, #fcf9f2)"/>
-    <rect x="88.5" y="63.5" width="6" height="6" rx="0.8" fill="var(--sv-accent, #d95d24)"/>
+
+  <!-- Top chassis rail -->
+  <text x="14" y="12.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">OPTICAL MATRIX · QR</text>
+  <text x="206" y="12.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="var(--sv-muted, #6a6862)">21×21 ECC-M</text>
+
+  <!-- Left payload input deck -->
+  <rect x="14" y="17" width="66" height="65" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="14" y1="28" x2="80" y2="28" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+  <text x="20" y="24.5" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="800" fill="var(--sv-ink, #121212)">PAYLOAD</text>
+  <circle class="qrc-led" cx="73" cy="22.5" r="2" fill="var(--sv-ink, #121212)"/>
+
+  <!-- Dark URL mini screen -->
+  <rect x="19" y="33" width="56" height="14" rx="1.5" fill="var(--sv-ink, #121212)"/>
+  <text x="23" y="42.2" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="700" letter-spacing="0.3" fill="var(--sv-card, #f8f7f3)">HTTPS://LK</text>
+
+  <!-- Mode keycaps -->
+  <rect x="19" y="51.5" width="26" height="11" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="32" y="59" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" fill="var(--sv-ink, #121212)">GEN</text>
+  <rect x="49" y="51.5" width="26" height="11" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="62" y="59" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" fill="var(--sv-ink, #121212)">SCAN</text>
+
+  <!-- Dot-matrix metadata strip -->
+  <line x1="19" y1="68" x2="75" y2="68" stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.9"/>
+  <text x="47" y="76.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-muted, #6a6862)">PNG · SVG OUT</text>
+
+  <!-- Encoder signal rail -->
+  <line x1="80" y1="49.5" x2="98" y2="49.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <path d="M95.5 46.8l3.5 2.7-3.5 2.7" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linecap="square"/>
+
+  <!-- Right optical QR stage -->
+  <rect x="100" y="17" width="106" height="65" rx="2.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+
+  <!-- Inner crisp QR card plate -->
+  <rect x="114" y="22.5" width="54" height="54" rx="1.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.15"/>
+
+  <!-- Scanner corner reticles around QR plate -->
+  <g fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.5" stroke-linecap="square">
+    <path d="M109 29V20h9M164 20h9v9M109 70v9h9M164 79h9v-9"/>
   </g>
-  <!-- Chunky matrix data modules -->
-  <g fill="var(--sv-ink, #2f2822)">
-    <rect x="106" y="20" width="6" height="6" rx="0.8"/>
-    <rect x="106" y="33" width="6" height="6" rx="0.8"/>
-    <rect x="82" y="45" width="6" height="6" rx="0.8"/>
-    <rect x="95" y="45" width="6" height="6" rx="0.8"/>
-    <rect x="107" y="45" width="6" height="6" rx="0.8"/>
-    <rect x="125" y="45" width="6" height="6" rx="0.8"/>
-    <rect x="132" y="52" width="6" height="6" rx="0.8"/>
-    <rect x="106" y="57" width="6" height="6" rx="0.8"/>
-    <rect x="119" y="57" width="6" height="6" rx="0.8"/>
-    <rect x="113" y="70" width="6" height="6" rx="0.8"/>
-    <rect x="126" y="69" width="12" height="7" rx="1"/>
+
+  <!-- Authentic structured QR code modules inside (118..164, 26.5..72.5) -->
+  <g fill="var(--sv-ink, #121212)">
+    <!-- Finder pattern top-left -->
+    <path fill-rule="evenodd" d="M119 27.5h13v13h-13zm2.5 2.5v8h8v-8z"/>
+    <rect x="123.5" y="32" width="4" height="4"/>
+    <!-- Finder pattern top-right -->
+    <path fill-rule="evenodd" d="M150 27.5h13v13h-13zm2.5 2.5v8h8v-8z"/>
+    <rect x="154.5" y="32" width="4" height="4"/>
+    <!-- Finder pattern bottom-left -->
+    <path fill-rule="evenodd" d="M119 58.5h13v13h-13zm2.5 2.5v8h8v-8z"/>
+    <rect x="123.5" y="63" width="4" height="4"/>
+    <!-- Timing & data matrix blocks -->
+    <rect x="135" y="27.5" width="3.5" height="3.5"/>
+    <rect x="142" y="27.5" width="3.5" height="3.5"/>
+    <rect x="138.5" y="31.5" width="3.5" height="3.5"/>
+    <rect x="135" y="36" width="3.5" height="3.5"/>
+    <rect x="142" y="36" width="4" height="3.5"/>
+    <rect x="119" y="43.5" width="3.5" height="3.5"/>
+    <rect x="126" y="43.5" width="7" height="3.5"/>
+    <rect x="136.5" y="43.5" width="3.5" height="7"/>
+    <rect x="143.5" y="43.5" width="7" height="3.5"/>
+    <rect x="154" y="43.5" width="9" height="3.5"/>
+    <rect x="122.5" y="47.5" width="3.5" height="7"/>
+    <rect x="129.5" y="51" width="3.5" height="3.5"/>
+    <rect x="143.5" y="51" width="3.5" height="3.5"/>
+    <rect x="150.5" y="51" width="7" height="3.5"/>
+    <rect x="159.5" y="51" width="3.5" height="7"/>
+    <rect x="135" y="55" width="7" height="3.5"/>
+    <rect x="146" y="58.5" width="7" height="7"/>
+    <rect x="135" y="62.5" width="3.5" height="3.5"/>
+    <rect x="138.5" y="68" width="7" height="3.5"/>
+    <rect x="156.5" y="62.5" width="6.5" height="3.5"/>
+    <rect x="150" y="68" width="3.5" height="3.5"/>
+    <rect x="159.5" y="68" width="3.5" height="3.5"/>
   </g>
-  <g fill="var(--sv-accent, #d95d24)">
-    <rect x="113" y="27" width="4.5" height="4.5" rx="0.6"/>
-    <rect x="119" y="45" width="4.5" height="4.5" rx="0.6"/>
-    <rect x="106" y="70" width="5.5" height="5.5" rx="0.8"/>
+
+  <!-- ONE signal-orange focal accent: optical laser scan beam & emitter tab -->
+  <g class="qrc-beam">
+    <rect x="108" y="25.5" width="66" height="3" rx="1" fill="var(--sv-accent, #ff5a1f)"/>
+    <rect x="174" y="22.5" width="12" height="9" rx="1.5" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.15"/>
+    <path d="M178.5 25l-2.2 2 2.2 2" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="1.3" stroke-linecap="square"/>
   </g>
-  <g fill="var(--sv-muted, #7a6d60)">
-    <rect x="89" y="46" width="4.5" height="4.5" rx="0.6"/>
-    <rect x="113" y="52" width="4.5" height="4.5" rx="0.6"/>
-    <rect x="133" y="45" width="4.5" height="4.5" rx="0.6"/>
-    <rect x="126" y="60" width="4.5" height="4.5" rx="0.6"/>
-  </g>
-  <!-- Flat solid scan bar (zero gradients) -->
-  <g clip-path="url(#qr-matrix-clip)">
-    <g class="qr-scan">
-      <rect x="75" y="13" width="70" height="9" fill="var(--sv-accent-soft, #f2c395)" opacity="0.55"/>
-      <rect x="75" y="21" width="70" height="3.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1"/>
-    </g>
+
+  <!-- Right vertical optical calibration ticks -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.9">
+    <path d="M195 24v51M191 24h4M192.5 36.75h2.5M191 49.5h4M192.5 62.25h2.5M191 75h4"/>
   </g>
 </svg>

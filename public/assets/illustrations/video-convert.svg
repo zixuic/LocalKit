@@ -1,47 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Video format converter MKV to MP4 illustration">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Video format converter MKV WEBM to MP4 schematic">
   <style><![CDATA[
-    .vcv-l { animation: vcv-bob-l 3s ease-in-out infinite; }
-    .vcv-r { animation: vcv-bob-r 3s ease-in-out infinite; }
-    .vcv-arr { animation: vcv-nudge 3s ease-in-out infinite; }
-    @keyframes vcv-bob-l { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
-    @keyframes vcv-bob-r { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
-    @keyframes vcv-nudge { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
+    .vcv-spin { transform-box: fill-box; transform-origin: center; animation: vcv-turn 3.6s ease-in-out infinite; }
+    .vcv-pkt { animation: vcv-bus 2.6s ease-in-out infinite; }
+    @keyframes vcv-turn {
+      0%, 15% { transform: rotate(0deg); }
+      45%, 65% { transform: rotate(180deg); }
+      95%, 100% { transform: rotate(360deg); }
+    }
+    @keyframes vcv-bus {
+      0%, 100% { transform: translateX(0); opacity: 1; }
+      55% { transform: translateX(10px); opacity: 0.3; }
+    }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
 
-  <!-- Subtle accents -->
-  <g stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round">
-    <path d="M18 76h8M22 72v8"/>
-    <path d="M198 16v8M194 20h8"/>
-  </g>
-  <rect x="104" y="13" width="12" height="5" rx="1" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
-  <circle cx="110" cy="80" r="3" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <!-- Outer instrument faceplate -->
+  <rect x="3" y="3" width="214" height="90" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <!-- 4 corner registration crosshairs -->
+  <path d="M6.2 8h3.6M8 6.2v3.6M210.2 8h3.6M212 6.2v3.6M6.2 88h3.6M8 86.2v3.6M210.2 88h3.6M212 86.2v3.6" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square"/>
 
-  <!-- Left block: MKV -->
-  <g class="vcv-l">
-    <rect x="23" y="25" width="66" height="48" rx="5" fill="var(--sv-shadow, #3d342c)"/>
-    <rect x="20" y="22" width="66" height="48" rx="5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M20 27a5 5 0 0 1 5-5h56a5 5 0 0 1 5 5v9H20z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M27 29h52" stroke="var(--sv-ink, #2f2822)" stroke-width="3" stroke-dasharray="5 5"/>
-    <rect x="29" y="43" width="48" height="19" rx="2.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-    <text x="53" y="56.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--sv-ink, #2f2822)">MKV</text>
+  <!-- Top schematic channel labels -->
+  <text x="16" y="19" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" fill="var(--sv-muted, #6a6862)">IN · SRC</text>
+  <text x="110" y="19" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" fill="var(--sv-ink, #121212)">TRANSCODE</text>
+  <text x="204" y="19" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" fill="var(--sv-muted, #6a6862)">OUT · DST</text>
+
+  <!-- Horizontal signal bus -->
+  <line x1="78" y1="49" x2="142" y2="49" stroke="var(--sv-muted, #6a6862)" stroke-width="1.25" stroke-dasharray="2.5 2.5"/>
+  <circle cx="80" cy="49" r="2" fill="var(--sv-ink, #121212)"/>
+  <circle cx="140" cy="49" r="2" fill="var(--sv-ink, #121212)"/>
+  <circle class="vcv-pkt" cx="129" cy="49" r="1.9" fill="var(--sv-ink, #121212)"/>
+
+  <!-- Left Input Container Cartridge -->
+  <rect x="16" y="25" width="62" height="48" rx="3" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <path d="M16 28a3 3 0 0 1 3-3h56a3 3 0 0 1 3 3v8H16z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+  <path d="M22 30.5h28" stroke="var(--sv-ink, #121212)" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="72" y="32.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-ink, #121212)">01</text>
+  <!-- Primary source badge -->
+  <text x="47" y="53" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="800" fill="var(--sv-ink, #121212)">MKV</text>
+  <!-- Secondary supported format pills -->
+  <rect x="21" y="59" width="24" height="9.5" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <text x="33" y="65.7" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">WEBM</text>
+  <rect x="49" y="59" width="24" height="9.5" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <text x="61" y="65.7" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">MOV</text>
+
+  <!-- Right Output Container Cartridge -->
+  <rect x="142" y="25" width="62" height="48" rx="3" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <path d="M142 28a3 3 0 0 1 3-3h56a3 3 0 0 1 3 3v8h-62z" fill="var(--sv-ink, #121212)"/>
+  <text x="148" y="32.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-card, #f8f7f3)">TARGET</text>
+  <circle cx="197" cy="30.5" r="1.8" fill="var(--sv-card, #f8f7f3)"/>
+  <!-- Output readout window -->
+  <rect x="148" y="40" width="50" height="19" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <text x="173" y="53.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="800" fill="var(--sv-ink, #121212)">MP4</text>
+  <text x="173" y="68" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-ink, #121212)">H264 · AAC</text>
+
+  <!-- Center Graduated Transcode Dial + ONE signal-orange focal rotor -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="1">
+    <path d="M110 27v3M110 68v3M88 49h3M129 49h3M94.5 33.5l2 2M123.5 62.5l2 2M125.5 33.5l-2 2M96.5 62.5l-2 2"/>
+  </g>
+  <circle cx="110" cy="49" r="17.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+  <circle cx="110" cy="49" r="13" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <!-- Rotating symmetric convert arrows inside signal-orange hub -->
+  <g class="vcv-spin" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104.2 46.5a6.5 6.5 0 0 1 10.6-1.8"/>
+    <path d="M115.2 41.8v3.3h-3.3"/>
+    <path d="M115.8 51.5a6.5 6.5 0 0 1-10.6 1.8"/>
+    <path d="M104.8 56.2v-3.3h3.3"/>
   </g>
 
-  <!-- Center swap arrow badge -->
-  <g class="vcv-arr">
-    <circle cx="112" cy="49" r="14" fill="var(--sv-shadow, #3d342c)"/>
-    <circle cx="110" cy="46" r="14" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
-    <path d="M103 43h13M112.5 39l4 4-4 4" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M117 50h-13M107.5 46.5l-4 3.5 4 3.5" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-
-  <!-- Right block: MP4 -->
-  <g class="vcv-r">
-    <rect x="137" y="25" width="66" height="48" rx="5" fill="var(--sv-shadow, #3d342c)"/>
-    <rect x="134" y="22" width="66" height="48" rx="5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M134 27a5 5 0 0 1 5-5h56a5 5 0 0 1 5 5v9h-66z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M141 29h52" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="3" stroke-dasharray="5 5"/>
-    <rect x="143" y="43" width="48" height="19" rx="2.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-    <text x="167" y="56.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--sv-ink, #2f2822)">MP4</text>
-  </g>
+  <!-- Bottom alignment spec bar -->
+  <line x1="16" y1="78.5" x2="204" y2="78.5" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+  <text x="110" y="84.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">CONTAINER REMUX · ZERO UPLOAD</text>
 </svg>

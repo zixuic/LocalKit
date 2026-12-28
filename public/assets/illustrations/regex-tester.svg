@@ -1,83 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Regex pattern bar highlighting matched text tokens">
-  <defs>
-    <clipPath id="rx-tray-clip">
-      <rect x="19" y="44" width="182" height="38" rx="3"/>
-    </clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Regular expression pattern matcher and token highlight scope">
   <style><![CDATA[
-    .rx-cur { animation: rx-sweep 3.4s ease-in-out infinite; }
-    .rx-m1 { animation: rx-hit-1 3.4s ease-in-out infinite; }
-    .rx-m2 { animation: rx-hit-2 3.4s ease-in-out infinite; }
-    .rx-m3 { animation: rx-hit-3 3.4s ease-in-out infinite; }
-    .rx-dot { animation: rx-blink 2.6s ease-in-out infinite; }
-    @keyframes rx-sweep {
-      0%, 8% { transform: translateX(0px); }
-      50% { transform: translateX(162px); }
-      92%, 100% { transform: translateX(0px); }
+    .rgx-scope { animation: rgx-slide 3.2s ease-in-out infinite; }
+    .rgx-led { animation: rgx-blink 2.4s ease-in-out infinite; }
+    @keyframes rgx-slide {
+      0%, 22% { transform: translateX(0px); }
+      52%, 78% { transform: translateX(74px); }
+      100% { transform: translateX(0px); }
     }
-    @keyframes rx-hit-1 {
-      0%, 28%, 100% { opacity: 0.72; }
-      16% { opacity: 1; }
-    }
-    @keyframes rx-hit-2 {
-      0%, 22%, 62%, 100% { opacity: 0.72; }
-      40% { opacity: 1; }
-    }
-    @keyframes rx-hit-3 {
-      0%, 46%, 100% { opacity: 0.72; }
-      62% { opacity: 1; }
-    }
-    @keyframes rx-blink {
-      0%, 100% { opacity: 0.4; }
+    @keyframes rgx-blink {
+      0%, 100% { opacity: 0.3; }
       50% { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
-  <rect x="1.5" y="1.5" width="217" height="93" rx="6" fill="var(--sv-bg, #f5e9d6)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
-  <rect x="8" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <rect x="209" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <rect x="8" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <rect x="209" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
-  <!-- Pattern bar /.+/ -->
-  <rect x="49" y="14" width="128" height="23" rx="4" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="46" y="11" width="128" height="23" rx="4" fill="var(--sv-ink, #2f2822)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
-  <circle class="rx-dot" cx="59" cy="22.5" r="3.5" fill="var(--sv-accent, #d95d24)"/>
-  <text x="108" y="26.8" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="13" font-weight="800" letter-spacing="1" fill="var(--sv-on-accent, #fcf9f2)">/.+/</text>
-  <rect x="148" y="16" width="20" height="13" rx="2" fill="var(--sv-accent, #d95d24)"/>
-  <text x="158" y="25" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">gi</text>
-  <!-- Match projection ticks -->
-  <line x1="110" y1="34" x2="110" y2="41" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="2 2"/>
-  <path d="M106 39l4 4 4-4z" fill="var(--sv-accent, #d95d24)"/>
-  <!-- Text match tray -->
-  <rect x="21" y="46" width="184" height="40" rx="4" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="18" y="43" width="184" height="40" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
-  <!-- Row 1 tokens -->
-  <g class="rx-m1">
-    <rect x="26" y="49.5" width="42" height="11" rx="2" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
-    <rect x="31" y="53" width="32" height="4" rx="1" fill="var(--sv-ink, #2f2822)"/>
+
+  <!-- Outer instrument plate -->
+  <rect x="1.5" y="1.5" width="217" height="93" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 11V6.5H11M209 6.5h4.5V11M6.5 85v4.5H11M209 89.5h4.5V85"/>
   </g>
-  <rect x="74" y="53" width="19" height="4" rx="1" fill="var(--sv-tint, #eed9bf)"/>
-  <g class="rx-m2">
-    <rect x="99" y="49.5" width="52" height="11" rx="2" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
-    <rect x="104" y="53" width="42" height="4" rx="1" fill="var(--sv-ink, #2f2822)"/>
+
+  <!-- Top chassis rail -->
+  <text x="14" y="12.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">PATTERN ENGINE · REGEX</text>
+  <text x="206" y="12.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" letter-spacing="0.5" fill="var(--sv-ink, #121212)">2 MATCHES</text>
+
+  <!-- Top Regex Pattern OLED Bar -->
+  <rect x="14" y="16.5" width="192" height="22" rx="2.5" fill="var(--sv-ink, #121212)"/>
+  <circle class="rgx-led" cx="23" cy="27.5" r="2.2" fill="var(--sv-card, #f8f7f3)"/>
+  <text x="31" y="30.5" font-family="ui-monospace, Consolas, monospace" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="var(--sv-card, #f8f7f3)">/[A-Z]\d{2}/g</text>
+
+  <!-- Regex Flag Keycaps (G, I, M) -->
+  <rect x="149" y="21" width="15" height="13" rx="1.5" fill="var(--sv-card, #f8f7f3)"/>
+  <text x="156.5" y="29.8" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="800" fill="var(--sv-ink, #121212)">G</text>
+  <rect x="167" y="21" width="15" height="13" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.7"/>
+  <text x="174.5" y="29.8" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="700" fill="var(--sv-ink, #121212)">I</text>
+  <rect x="185" y="21" width="15" height="13" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.7"/>
+  <text x="192.5" y="29.8" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="700" fill="var(--sv-ink, #121212)">M</text>
+
+  <!-- Target Drop Rails -->
+  <line x1="77" y1="38.5" x2="77" y2="46" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <line x1="151" y1="38.5" x2="151" y2="46" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1" stroke-dasharray="2 2"/>
+
+  <!-- Bottom Test String Scope Deck -->
+  <rect x="14" y="46" width="192" height="37" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="14" y1="72" x2="206" y2="72" stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.9"/>
+
+  <!-- Tokenized text stream blocks -->
+  <rect x="20" y="52" width="33" height="15" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+  <text x="36.5" y="62.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.2" font-weight="700" fill="var(--sv-muted, #6a6862)">log_</text>
+
+  <!-- Match 1 token cell -->
+  <rect x="57" y="52" width="40" height="15" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+  <text x="77" y="62.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.8" font-weight="800" fill="var(--sv-ink, #121212)">A42</text>
+
+  <!-- Unmatched middle separator -->
+  <rect x="101" y="52" width="26" height="15" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+  <text x="114" y="62.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.2" font-weight="700" fill="var(--sv-muted, #6a6862)">::</text>
+
+  <!-- Match 2 token cell -->
+  <rect x="131" y="52" width="40" height="15" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+  <text x="151" y="62.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.8" font-weight="800" fill="var(--sv-ink, #121212)">K09</text>
+
+  <!-- Trailing token -->
+  <rect x="175" y="52" width="25" height="15" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+  <text x="187.5" y="62.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.2" font-weight="700" fill="var(--sv-muted, #6a6862)">ok</text>
+
+  <!-- ONE signal-orange focal accent: sliding optical match lock scope -->
+  <g class="rgx-scope">
+    <rect x="57" y="51.5" width="40" height="16" rx="1.8" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <text x="77" y="62.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.6" font-weight="800" letter-spacing="0.4" fill="var(--sv-on-accent, #121212)">MATCH</text>
+    <path d="M54 55v-5.5h6M94 49.5h6V55M54 64v5.5h6M94 69.5h6V64" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.3" stroke-linecap="square"/>
   </g>
-  <rect x="157" y="53" width="36" height="4" rx="1" fill="var(--sv-tint, #eed9bf)"/>
-  <!-- Row 2 tokens -->
-  <rect x="26" y="69" width="28" height="4" rx="1" fill="var(--sv-tint, #eed9bf)"/>
-  <g class="rx-m2">
-    <rect x="60" y="65.5" width="38" height="11" rx="2" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
-    <rect x="65" y="69" width="28" height="4" rx="1" fill="var(--sv-ink, #2f2822)"/>
-  </g>
-  <rect x="104" y="69" width="22" height="4" rx="1" fill="var(--sv-tint, #eed9bf)"/>
-  <g class="rx-m3">
-    <rect x="132" y="65.5" width="60" height="11" rx="2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
-    <rect x="137" y="69" width="50" height="4" rx="1" fill="var(--sv-on-accent, #fcf9f2)"/>
-  </g>
-  <!-- Flat scan cursor (zero gradients) -->
-  <g clip-path="url(#rx-tray-clip)">
-    <g class="rx-cur">
-      <rect x="22" y="43" width="14" height="40" fill="var(--sv-accent-soft, #f2c395)" opacity="0.4"/>
-      <rect x="28" y="43" width="2.5" height="40" fill="var(--sv-accent, #d95d24)"/>
-    </g>
-  </g>
+
+  <!-- Bottom index ruler -->
+  <text x="20" y="79.5" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-muted, #6a6862)">IDX 00</text>
+  <text x="77" y="79.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="800" fill="var(--sv-ink, #121212)">[04..07]</text>
+  <text x="151" y="79.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="800" fill="var(--sv-ink, #121212)">[09..12]</text>
+  <text x="200" y="79.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-muted, #6a6862)">GRP $0</text>
 </svg>

@@ -1,103 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Resize and crop image frame with bold L-shaped brackets and scale handles">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Precision optical viewfinder crop and aspect ratio resize instrument locked to 1:1 framing">
   <defs>
-    <clipPath id="irc-photo">
-      <rect x="44" y="18" width="128" height="56" rx="2"/>
+    <clipPath id="irc-view-clip">
+      <rect x="20" y="19" width="126" height="62" rx="1.5"/>
     </clipPath>
   </defs>
   <style><![CDATA[
-    .irc-tl { animation: irc-in-tl 3.4s ease-in-out infinite; }
-    .irc-tr { animation: irc-in-tr 3.4s ease-in-out infinite; }
-    .irc-bl { animation: irc-in-bl 3.4s ease-in-out infinite; }
-    .irc-br { animation: irc-in-br 3.4s ease-in-out infinite; }
-    .irc-mask-l { transform-origin: 44px 46px; animation: irc-side 3.4s ease-in-out infinite; }
-    .irc-mask-r { transform-origin: 172px 46px; animation: irc-side 3.4s ease-in-out infinite; }
-    .irc-grid { animation: irc-show 3.4s ease-in-out infinite; }
-    .irc-badge { transform-origin: 186px 19px; animation: irc-pop 3.4s ease-in-out infinite; }
-    @keyframes irc-in-tl {
-      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
-      46%, 76% { transform: translate(32px, 0px); }
+    .irc-left { animation: irc-shift-l 3.2s ease-in-out infinite; }
+    .irc-right { animation: irc-shift-r 3.2s ease-in-out infinite; }
+    .irc-reticle { transform-box: fill-box; transform-origin: center; animation: irc-lock 3.2s ease-in-out infinite; }
+    @keyframes irc-shift-l {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(4px); }
     }
-    @keyframes irc-in-tr {
-      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
-      46%, 76% { transform: translate(-32px, 0px); }
+    @keyframes irc-shift-r {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-4px); }
     }
-    @keyframes irc-in-bl {
-      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
-      46%, 76% { transform: translate(32px, 0px); }
-    }
-    @keyframes irc-in-br {
-      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
-      46%, 76% { transform: translate(-32px, 0px); }
-    }
-    @keyframes irc-side {
-      0%, 16%, 94%, 100% { transform: scaleX(0); opacity: 0; }
-      46%, 76% { transform: scaleX(1); opacity: 0.48; }
-    }
-    @keyframes irc-show {
-      0%, 24%, 90%, 100% { opacity: 0; }
-      48%, 76% { opacity: 1; }
-    }
-    @keyframes irc-pop {
-      0%, 30%, 92%, 100% { transform: scale(0.8); opacity: 0.55; }
-      50%, 76% { transform: scale(1.04); opacity: 1; }
+    @keyframes irc-lock {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.12); opacity: 0.7; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
 
-  <!-- Outer photo card with hard offset shadow -->
-  <rect x="41" y="15" width="140" height="68" rx="4" fill="var(--sv-shadow, #3d342c)"/>
-  <rect x="38" y="12" width="140" height="68" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Outer instrument chassis plate -->
+  <rect x="2.5" y="2.5" width="215" height="91" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
 
-  <!-- Inner flat geometric landscape -->
-  <g clip-path="url(#irc-photo)">
-    <rect x="44" y="18" width="128" height="56" fill="var(--sv-tint-2, #d8e7ef)"/>
-    <circle cx="128" cy="31" r="8" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-    <path d="M42 74 L68 44 L90 62 L108 36 L134 60 L150 47 L174 74 Z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M74 74 L108 36 L124 74 Z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M110 74 L132 52 L158 74 Z" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5" stroke-linejoin="round"/>
-    <rect x="44" y="65" width="128" height="9" fill="var(--sv-muted, #7a6d60)"/>
+  <!-- Corner registration ticks -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 10.5V6.5H10.5M209.5 6.5H213.5V10.5M6.5 85.5V89.5H10.5M209.5 89.5H213.5V85.5"/>
+  </g>
 
-    <!-- Matte crop veils closing to 1:1 area (76..140) -->
-    <rect class="irc-mask-l" x="44" y="18" width="32" height="56" fill="var(--sv-shadow, #3d342c)"/>
-    <rect class="irc-mask-r" x="140" y="18" width="32" height="56" fill="var(--sv-shadow, #3d342c)"/>
+  <!-- Top calibrated horizontal pixel ruler -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.85">
+    <line x1="20" y1="15.5" x2="146" y2="15.5"/>
+    <line x1="20" y1="12" x2="20" y2="15.5"/>
+    <line x1="35.75" y1="13.5" x2="35.75" y2="15.5"/>
+    <line x1="51.5" y1="11.5" x2="51.5" y2="15.5" stroke="var(--sv-ink, #121212)"/>
+    <line x1="67.25" y1="13.5" x2="67.25" y2="15.5"/>
+    <line x1="83" y1="12" x2="83" y2="15.5"/>
+    <line x1="98.75" y1="13.5" x2="98.75" y2="15.5"/>
+    <line x1="114.5" y1="11.5" x2="114.5" y2="15.5" stroke="var(--sv-ink, #121212)"/>
+    <line x1="130.25" y1="13.5" x2="130.25" y2="15.5"/>
+    <line x1="146" y1="12" x2="146" y2="15.5"/>
+  </g>
+  <text x="83" y="10.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">FRAME &#183; 1080&#215;1080</text>
 
-    <!-- Rule-of-thirds grid -->
-    <g class="irc-grid" stroke="var(--sv-card, #fcf9f2)" stroke-width="1.2" stroke-dasharray="3 2.5">
-      <rect x="76" y="18" width="64" height="56" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5" stroke-dasharray="none"/>
-      <line x1="97.3" y1="18" x2="97.3" y2="74"/>
-      <line x1="118.7" y1="18" x2="118.7" y2="74"/>
-      <line x1="76" y1="36.6" x2="140" y2="36.6"/>
-      <line x1="76" y1="55.3" x2="140" y2="55.3"/>
+  <!-- Left calibrated vertical ruler -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.85">
+    <line x1="16.5" y1="19" x2="16.5" y2="81"/>
+    <line x1="13" y1="19" x2="16.5" y2="19"/>
+    <line x1="14.5" y1="34.5" x2="16.5" y2="34.5"/>
+    <line x1="12.5" y1="50" x2="16.5" y2="50" stroke="var(--sv-ink, #121212)"/>
+    <line x1="14.5" y1="65.5" x2="16.5" y2="65.5"/>
+    <line x1="13" y1="81" x2="16.5" y2="81"/>
+  </g>
+
+  <!-- Main Optical Viewport -->
+  <rect x="20" y="19" width="126" height="62" rx="1.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+
+  <g clip-path="url(#irc-view-clip)">
+    <!-- Schematic geometric landscape -->
+    <rect x="20" y="19" width="126" height="62" fill="var(--sv-tint-2, #d6dff5)"/>
+    <circle cx="101" cy="33" r="6" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+    <path d="M18 81L44 49L65 65L83 39L106 62L122 50L148 81Z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linejoin="round"/>
+    <path d="M55 81L83 39L99 81Z" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.2" stroke-linejoin="round"/>
+    <line x1="20" y1="73" x2="146" y2="73" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+
+    <!-- Outer matte crop veils leaving crisp 1:1 center aperture (51..115) -->
+    <rect x="20" y="19" width="31" height="62" fill="var(--sv-bg, #eceae4)" fill-opacity="0.72"/>
+    <rect x="115" y="19" width="31" height="62" fill="var(--sv-bg, #eceae4)" fill-opacity="0.72"/>
+
+    <!-- Rule-of-thirds optical grid inside crop aperture -->
+    <g stroke="var(--sv-ink, #121212)" stroke-width="0.75" stroke-dasharray="2 2" stroke-opacity="0.5">
+      <line x1="72.3" y1="19" x2="72.3" y2="81"/>
+      <line x1="93.7" y1="19" x2="93.7" y2="81"/>
+      <line x1="51" y1="39.7" x2="115" y2="39.7"/>
+      <line x1="51" y1="60.3" x2="115" y2="60.3"/>
+    </g>
+
+    <!-- Center viewfinder target reticle -->
+    <g class="irc-reticle" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1">
+      <circle cx="83" cy="50" r="6.5"/>
+      <path d="M73.5 50H78.5M87.5 50H92.5M83 40.5V45.5M83 54.5V59.5"/>
     </g>
   </g>
-  <rect x="44" y="18" width="128" height="56" rx="2" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+  <rect x="20" y="19" width="126" height="62" rx="1.5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
 
-  <!-- Bold L-shaped crop brackets with square scale handles -->
-  <g class="irc-tl">
-    <path d="M40 31 V14 H57" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-    <path d="M40 31 V14 H57" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
-    <rect x="37" y="11" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <!-- Precision L-shaped crop brackets with square corner handles -->
+  <g class="irc-left">
+    <path d="M51 31V19H63M51 69V81H63" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="2" stroke-linecap="square"/>
+    <line x1="51" y1="19" x2="51" y2="81" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+    <rect x="49" y="17" width="4" height="4" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+    <rect x="49" y="79" width="4" height="4" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
   </g>
-  <g class="irc-tr">
-    <path d="M159 14 H176 V31" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-    <path d="M159 14 H176 V31" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
-    <rect x="172.5" y="11" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-  </g>
-  <g class="irc-bl">
-    <path d="M40 61 V78 H57" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-    <path d="M40 61 V78 H57" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
-    <rect x="37" y="74.5" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
-  </g>
-  <g class="irc-br">
-    <path d="M159 78 H176 V61" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
-    <path d="M159 78 H176 V61" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
-    <rect x="172.5" y="74.5" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <g class="irc-right">
+    <path d="M103 19H115V31M103 81H115V69" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="2" stroke-linecap="square"/>
+    <line x1="115" y1="19" x2="115" y2="81" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+    <rect x="113" y="17" width="4" height="4" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+    <rect x="113" y="79" width="4" height="4" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
   </g>
 
-  <!-- 1:1 aspect badge -->
-  <g class="irc-badge">
-    <rect x="175" y="13" width="28" height="16" rx="3" fill="var(--sv-shadow, #3d342c)"/>
-    <rect x="173" y="11" width="28" height="16" rx="3" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linejoin="round"/>
-    <text x="187" y="21.8" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">1:1</text>
-  </g>
+  <!-- Vertical separator hairline -->
+  <line x1="154" y1="14" x2="154" y2="82" stroke="var(--sv-muted, #6a6862)" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+  <!-- Right Aspect Ratio Selector Column -->
+  <text x="160" y="14" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">RATIO</text>
+
+  <!-- 16:9 key -->
+  <rect x="160" y="19" width="46" height="12" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <rect x="164" y="23" width="9" height="4.5" rx="0.5" fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <text x="190" y="27.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="700" fill="var(--sv-muted, #6a6862)">16:9</text>
+
+  <!-- 4:3 key -->
+  <rect x="160" y="34" width="46" height="12" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <rect x="165" y="37.5" width="7.5" height="5.5" rx="0.5" fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <text x="190" y="42.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="700" fill="var(--sv-muted, #6a6862)">4:3</text>
+
+  <!-- ONE signal-orange focal accent: Active 1:1 ratio key -->
+  <rect x="160" y="49" width="46" height="14" rx="2" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+  <rect x="165.5" y="52.8" width="6.5" height="6.5" rx="0.5" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="1.15"/>
+  <text x="190" y="58.3" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="700" letter-spacing="0.4" fill="var(--sv-on-accent, #121212)">1:1</text>
+
+  <!-- LCD Output Scale Readout -->
+  <rect x="160" y="68" width="46" height="13" rx="2" fill="var(--sv-ink, #121212)"/>
+  <text x="183" y="76.6" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" letter-spacing="0.5" fill="var(--sv-card, #f8f7f3)">LOCK &#183; PX</text>
 </svg>

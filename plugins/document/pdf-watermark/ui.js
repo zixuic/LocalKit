@@ -36,7 +36,7 @@ export function mount(root, ctx) {
                   class="btn btn-sm"
                   data-preset="${escapeHtml(p)}"
                   aria-pressed="${idx === 0 ? 'true' : 'false'}"
-                  style="padding:4px 9px;font-size:11px;font-family:var(--font-mono);font-weight:700;${idx === 0 ? 'background:var(--accent-soft,var(--primary-soft));border-color:var(--accent,var(--primary));color:var(--ink,var(--fg));' : ''}"
+                  style="padding:4px 9px;font-size:11px;font-family:var(--font-mono);font-weight:700;${idx === 0 ? 'background:var(--primary-soft);border-color:var(--primary);color:var(--ink);' : ''}"
                 >${escapeHtml(p)}</button>
               `).join('')}
             </div>
@@ -46,8 +46,8 @@ export function mount(root, ctx) {
             <div class="field">
               <label for="pwm-color">Warna</label>
               <div style="display:flex;align-items:center;gap:8px">
-                <input id="pwm-color" type="color" value="#1473e6" style="width:42px;height:36px;padding:2px;border:2px solid var(--border-strong,var(--border));border-radius:var(--radius-sm,6px);background:var(--surface,var(--bg-surface));cursor:pointer">
-                <span id="pwm-color-val" style="font-family:var(--font-mono);font-size:12px;color:var(--muted,var(--fg-muted))">#1473e6</span>
+                <input id="pwm-color" type="color" value="#ff5a1f" style="width:42px;height:36px;padding:2px;border:1px solid var(--border);border-radius:var(--radius-sm,3px);background:var(--bg-elevated);cursor:pointer">
+                <span id="pwm-color-val" style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">#ff5a1f</span>
               </div>
             </div>
 
@@ -101,7 +101,7 @@ export function mount(root, ctx) {
           <div
             id="pwm-preview"
             aria-label="Pratinjau halaman A4 dengan watermark"
-            style="position:relative;width:154px;height:218px;border:2px solid var(--border-strong,var(--ink,var(--border)));border-radius:4px;background:var(--surface,var(--bg-surface,#ffffff));overflow:hidden;box-shadow:3px 3px 0 var(--shadow-color,#cbd8ec);box-sizing:border-box;"
+            style="position:relative;width:154px;height:218px;border:1px solid var(--border);border-radius:3px;background:var(--bg-elevated,#f8f7f3);overflow:hidden;box-sizing:border-box;"
           >
             <div aria-hidden="true" style="position:absolute;inset:18px 14px;display:flex;flex-direction:column;gap:8px;pointer-events:none;opacity:0.45;">
               <div style="height:5px;width:62%;background:var(--ink,var(--fg,#1e293b));border-radius:1px;opacity:0.45;"></div>
@@ -162,16 +162,16 @@ export function mount(root, ctx) {
     presetBtns.forEach((b) => {
       const active = b.dataset.preset.toUpperCase() === cur
       b.setAttribute('aria-pressed', active ? 'true' : 'false')
-      b.style.background = active ? 'var(--accent-soft,var(--primary-soft))' : ''
-      b.style.borderColor = active ? 'var(--accent,var(--primary))' : ''
-      b.style.color = active ? 'var(--ink,var(--fg))' : ''
+      b.style.background = active ? 'var(--primary-soft)' : ''
+      b.style.borderColor = active ? 'var(--primary)' : ''
+      b.style.color = active ? 'var(--ink)' : ''
     })
   }
 
   function updatePreview() {
     const rawText = textInput.value.trim()
     const label = rawText || 'WATERMARK'
-    const color = colorInput.value || '#1473e6'
+    const color = colorInput.value || '#ff5a1f'
     const opacity = Math.max(0.05, Math.min(0.85, Number(opacityInput.value) || 0.22))
     const fontSizePt = Math.max(18, Math.min(110, Number(sizeInput.value) || 52))
     const angle = Math.max(-60, Math.min(60, Number(angleInput.value) || 0))
@@ -263,7 +263,7 @@ export function mount(root, ctx) {
         files: [pdfFile],
         options: {
           text: text.slice(0, 80),
-          color: colorInput.value || '#1473e6',
+          color: colorInput.value || '#ff5a1f',
           opacity: Number(opacityInput.value) || 0.22,
           angle: Number(angleInput.value) || -35,
           fontSize: Number(sizeInput.value) || 52,

@@ -1,97 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Ilustrasi kunci dan buka password dokumen PDF dengan enkripsi AES-256">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="PDF AES-256 lock and unlock technical schematic">
   <style><![CDATA[
-    .ppu-shackle { animation: ppu-snap 3.4s cubic-bezier(.34,1.35,.64,1) infinite; }
-    .ppu-lock-body { transform-origin: 152px 58px; animation: ppu-thud 3.4s ease-out infinite; }
-    .ppu-badge { transform-origin: 152px 20px; animation: ppu-pulse-badge 3.4s ease-in-out infinite; }
+    .ppu-shackle { animation: ppu-lift 3.4s cubic-bezier(.4,0,.2,1) infinite; }
+    .ppu-core { transform-box: fill-box; transform-origin: center; animation: ppu-turn 3.4s cubic-bezier(.4,0,.2,1) infinite; }
     .ppu-dots { animation: ppu-mask 3.4s ease-in-out infinite; }
-    .ppu-spark { transform-origin: 185px 38px; animation: ppu-glint 3.4s ease-out infinite; }
-    @keyframes ppu-snap {
-      0%, 16% { transform: translateY(0px); }
-      28%, 48% { transform: translateY(-7px); }
-      58%, 100% { transform: translateY(0px); }
+    @keyframes ppu-lift {
+      0%, 20%, 66%, 100% { transform: translateY(0px); }
+      34%, 52% { transform: translateY(-5px); }
     }
-    @keyframes ppu-thud {
-      0%, 54% { transform: translateY(0px) scale(1); }
-      59% { transform: translateY(2.5px) scale(1.04, 0.96); }
-      68%, 100% { transform: translateY(0px) scale(1); }
-    }
-    @keyframes ppu-pulse-badge {
-      0%, 55% { transform: translateY(0px); opacity: 0.92; }
-      64% { transform: translateY(-2px); opacity: 1; }
-      78%, 100% { transform: translateY(0px); opacity: 0.92; }
+    @keyframes ppu-turn {
+      0%, 20%, 66%, 100% { transform: rotate(0deg); }
+      34%, 52% { transform: rotate(45deg); }
     }
     @keyframes ppu-mask {
-      0%, 24% { opacity: 1; }
-      38%, 48% { opacity: 0.35; }
-      60%, 100% { opacity: 1; }
-    }
-    @keyframes ppu-glint {
-      0%, 58% { transform: scale(0.4); opacity: 0; }
-      66% { transform: scale(1.1); opacity: 1; }
-      82%, 100% { transform: scale(0.4); opacity: 0; }
+      0%, 22%, 64%, 100% { opacity: 1; }
+      36%, 50% { opacity: 0.35; }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
 
-  <!-- Canvas background -->
-  <rect x="8" y="6" width="204" height="84" rx="8" fill="var(--sv-bg, #f4f8ff)"/>
+  <!-- Outer instrument plate -->
+  <rect x="5.5" y="4.5" width="209" height="87" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
 
-  <!-- Corner registration ticks -->
-  <g fill="none" stroke="var(--sv-muted, #64748b)" stroke-width="1.3" stroke-linecap="square" opacity="0.55">
-    <path d="M16 20V14h6M198 14h6v6M16 76v6h6M198 82h6v-6"/>
-  </g>
-  <line x1="26" y1="81" x2="194" y2="81" stroke="var(--sv-muted, #64748b)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.45"/>
-
-  <!-- Small geometric accents -->
-  <rect x="23" y="34" width="6" height="6" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5" transform="rotate(45 26 37)"/>
-  <g class="ppu-spark" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-linecap="round">
-    <path d="M185 33v10M180 38h10"/>
+  <!-- 4 corner registration ticks -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M10.5 13.5v-4h4M209.5 13.5v-4h-4M10.5 82.5v4h4M209.5 82.5v4h-4"/>
   </g>
 
-  <!-- Folded PDF sheet (+3,+3 offset shadow) -->
-  <path d="M44 17h60l14 14v49H44z" fill="var(--sv-shadow, #cbd8ec)"/>
-  <path d="M41 14h60l14 14v49H41z" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M101 14v14h14z" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Top datum labels -->
+  <text x="19" y="15.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">PDF // VAULT</text>
+  <text x="167" y="15.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-ink, #121212)">AES-256</text>
 
-  <!-- PDF badge & content bars -->
-  <rect x="49" y="21" width="26" height="11" rx="2" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6"/>
-  <text x="62" y="29.5" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.6" font-weight="800" fill="var(--sv-on-accent, #ffffff)">PDF</text>
-  <rect x="49" y="37" width="46" height="4" rx="1" fill="var(--sv-ink, #1e293b)"/>
-  <rect x="49" y="45" width="38" height="3.5" rx="1" fill="var(--sv-tint, #e8f1ff)"/>
+  <!-- Left: Protected A4 PDF document with password field -->
+  <path d="M21 22h74l10 10v48H21z" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M95 22v10h10z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linejoin="round"/>
 
-  <!-- Password bar inside PDF -->
-  <rect x="49" y="54" width="56" height="14" rx="3" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6"/>
-  <g class="ppu-dots" fill="var(--sv-ink, #1e293b)">
-    <circle cx="58" cy="61" r="2.2"/>
-    <circle cx="67" cy="61" r="2.2"/>
-    <circle cx="76" cy="61" r="2.2"/>
-    <circle cx="85" cy="61" r="2.2"/>
-    <circle cx="94" cy="61" r="2.2"/>
+  <!-- PDF header badge & content bars -->
+  <rect x="28" y="27.5" width="23" height="9.5" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="39.5" y="34.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" fill="var(--sv-ink, #121212)">PDF</text>
+  <line x1="57" y1="31" x2="87" y2="31" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+  <line x1="57" y1="35.5" x2="80" y2="35.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2"/>
+  <line x1="28" y1="43" x2="96" y2="43" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2"/>
+  <line x1="28" y1="48.5" x2="84" y2="48.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2"/>
+
+  <!-- Recessed password entry rail -->
+  <text x="28" y="57.2" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">PASSKEY</text>
+  <rect x="28" y="60" width="69" height="13" rx="2" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <g class="ppu-dots" fill="var(--sv-ink, #121212)">
+    <circle cx="36.5" cy="66.5" r="2"/>
+    <circle cx="46.5" cy="66.5" r="2"/>
+    <circle cx="56.5" cy="66.5" r="2"/>
+    <circle cx="66.5" cy="66.5" r="2"/>
+    <circle cx="76.5" cy="66.5" r="2"/>
+    <circle cx="86.5" cy="66.5" r="2"/>
   </g>
 
-  <!-- Connector dash from PDF to padlock -->
-  <line x1="117" y1="56" x2="128" y2="56" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+  <!-- Dotted cryptographic channel bus -->
+  <line x1="105" y1="63" x2="140" y2="63" stroke="var(--sv-muted, #6a6862)" stroke-width="1.15" stroke-dasharray="2.5 2.5"/>
+  <text x="122.5" y="59" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">KEY</text>
+  <path d="M136.5 60.5l3.5 2.5-3.5 2.5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- AES-256 chip above padlock -->
-  <g class="ppu-badge">
-    <rect x="131" y="15" width="46" height="13" rx="3" fill="var(--sv-shadow, #cbd8ec)"/>
-    <rect x="129" y="13" width="46" height="13" rx="3" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.8"/>
-    <text x="152" y="22.3" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.4" font-weight="800" letter-spacing="0.4" fill="var(--sv-on-accent, #ffffff)">AES-256</text>
-  </g>
+  <!-- Right: Precision Braun/TE machined padlock -->
+  <!-- AES-256 readout chip -->
+  <rect x="145" y="19.5" width="44" height="9.5" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="167" y="26.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="800" letter-spacing="0.4" fill="var(--sv-ink, #121212)">LOCK/KEY</text>
 
-  <!-- Padlock shackle -->
+  <!-- Padlock U-shackle -->
   <g class="ppu-shackle">
-    <path d="M141 47v-8a11 11 0 0 1 22 0v8" fill="none" stroke="var(--sv-ink, #1e293b)" stroke-width="7.5" stroke-linecap="round"/>
-    <path d="M141 47v-8a11 11 0 0 1 22 0v8" fill="none" stroke="var(--sv-accent-soft, #bfdbfe)" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M155.5 48v-7.5a11.5 11.5 0 0 1 23 0V48" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M155.5 48v-7.5a11.5 11.5 0 0 1 23 0V48" fill="none" stroke="var(--sv-card, #f8f7f3)" stroke-width="2.6" stroke-linecap="round"/>
   </g>
 
-  <!-- Padlock body (+3,+3 offset shadow) -->
-  <g class="ppu-lock-body">
-    <rect x="133" y="47" width="44" height="31" rx="5" fill="var(--sv-shadow, #cbd8ec)"/>
-    <rect x="130" y="44" width="44" height="31" rx="5" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="2.2"/>
-    <rect x="135" y="49" width="34" height="4" rx="1.5" fill="var(--sv-card, #ffffff)" opacity="0.65"/>
-    <!-- Keyhole -->
-    <circle cx="152" cy="58.5" r="4" fill="var(--sv-ink, #1e293b)"/>
-    <path d="M149.8 60.5l-1 8h6.4l-1-8z" fill="var(--sv-ink, #1e293b)" stroke="var(--sv-ink, #1e293b)" stroke-width="1" stroke-linejoin="round"/>
+  <!-- Padlock machined housing -->
+  <rect x="143" y="46" width="48" height="34" rx="3" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.45"/>
+  <!-- Corner machined fastener dots -->
+  <g fill="var(--sv-muted, #6a6862)">
+    <circle cx="147.5" cy="50.5" r="1.1"/>
+    <circle cx="186.5" cy="50.5" r="1.1"/>
+    <circle cx="147.5" cy="75.5" r="1.1"/>
+    <circle cx="186.5" cy="75.5" r="1.1"/>
+  </g>
+  <!-- Calibration ticks around rotary cylinder -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.9">
+    <line x1="167" y1="50" x2="167" y2="52.5"/>
+    <line x1="167" y1="73.5" x2="167" y2="76"/>
+    <line x1="154" y1="63" x2="156.5" y2="63"/>
+    <line x1="177.5" y1="63" x2="180" y2="63"/>
+  </g>
+
+  <!-- Rotary lock actuator core (ONE signal-orange focal accent) -->
+  <g class="ppu-core">
+    <circle cx="167" cy="63" r="9" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <circle cx="167" cy="61.2" r="2.2" fill="var(--sv-on-accent, #121212)"/>
+    <path d="M165.8 62.5h2.4l.7 4.8h-3.8z" fill="var(--sv-on-accent, #121212)"/>
   </g>
 </svg>

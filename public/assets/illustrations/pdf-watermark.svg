@@ -1,70 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Ilustrasi watermark teks miring DRAFT dan stempel pada halaman PDF">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="PDF diagonal and tiled text watermark technical schematic">
   <style><![CDATA[
-    .pwm-stamper { transform-origin: 158px 46px; animation: pwm-press 3.4s cubic-bezier(.34,1.38,.64,1) infinite; }
-    .pwm-mark { transform-origin: 82px 54px; animation: pwm-imprint 3.4s ease-out infinite; }
-    .pwm-ticks { transform-origin: 112px 52px; animation: pwm-pop 3.4s ease-out infinite; }
-    @keyframes pwm-press {
-      0%, 16% { transform: translate(18px, -16px) rotate(-14deg); }
-      34%, 56% { transform: translate(-18px, 10px) rotate(-22deg); }
-      72%, 100% { transform: translate(18px, -16px) rotate(-14deg); }
-    }
+    .pwm-stamp { transform-box: fill-box; transform-origin: center; animation: pwm-imprint 3.2s cubic-bezier(.4,0,.2,1) infinite; }
+    .pwm-ghost { animation: pwm-tile 3.2s ease-in-out infinite; }
+    .pwm-fader { animation: pwm-slide 3.2s ease-in-out infinite; }
     @keyframes pwm-imprint {
-      0%, 30% { opacity: 0.25; transform: rotate(-22deg) scale(0.95); }
-      38%, 82% { opacity: 0.92; transform: rotate(-22deg) scale(1); }
-      94%, 100% { opacity: 0.25; transform: rotate(-22deg) scale(0.95); }
+      0%, 100% { transform: scale(1); }
+      46%, 64% { transform: scale(1.04); }
     }
-    @keyframes pwm-pop {
-      0%, 31% { opacity: 0; transform: scale(0.75); }
-      37%, 52% { opacity: 1; transform: scale(1.06); }
-      66%, 100% { opacity: 0; transform: scale(1.22); }
+    @keyframes pwm-tile {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.78; }
+    }
+    @keyframes pwm-slide {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(8px); }
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   ]]></style>
 
-  <rect x="8" y="6" width="204" height="84" rx="8" fill="var(--sv-bg, #f4f8ff)"/>
+  <!-- Outer instrument plate -->
+  <rect x="5.5" y="4.5" width="209" height="87" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
 
-  <g fill="none" stroke="var(--sv-muted, #64748b)" stroke-width="1.4" stroke-linecap="square" opacity="0.55">
-    <path d="M16 20V14h6M198 14h6v6M16 76v6h6M198 82h6v-6"/>
-  </g>
-  <line x1="26" y1="81" x2="194" y2="81" stroke="var(--sv-muted, #64748b)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.45"/>
-
-  <rect x="26" y="34" width="6" height="6" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6" transform="rotate(45 29 37)"/>
-  <path d="M190 24v6M187 27h6" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-linecap="round"/>
-
-  <path d="M51 17h58l14 14v50H51z" fill="var(--sv-shadow, #cbd8ec)"/>
-  <path d="M48 14h58l14 14v50H48z" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M106 14v14h14z" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
-
-  <rect x="55" y="21" width="24" height="10" rx="2" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6"/>
-  <text x="67" y="28.6" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.2" font-weight="800" fill="var(--sv-on-accent, #ffffff)">PDF</text>
-
-  <g fill="var(--sv-tint, #e8f1ff)">
-    <rect x="55" y="37" width="44" height="4" rx="1"/>
-    <rect x="55" y="45" width="54" height="3.5" rx="1"/>
-    <rect x="55" y="52" width="48" height="3.5" rx="1"/>
-    <rect x="55" y="59" width="52" height="3.5" rx="1"/>
-    <rect x="55" y="66" width="36" height="3.5" rx="1"/>
+  <!-- 4 corner registration ticks -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M10.5 13.5v-4h4M209.5 13.5v-4h-4M10.5 82.5v4h4M209.5 82.5v4h-4"/>
   </g>
 
-  <g class="pwm-mark">
-    <rect x="56" y="46" width="52" height="16" rx="2" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-dasharray="4 2.5"/>
-    <text x="82" y="57.2" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="900" letter-spacing="0.8" fill="var(--sv-accent, #1473e6)">DRAFT</text>
+  <!-- Top datum labels -->
+  <text x="19" y="15.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">PDF // OVERLAY</text>
+  <text x="201" y="15.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-ink, #121212)">WATERMARK</text>
+
+  <!-- Left-Center: A4 Blueprint sheet with tiled + diagonal watermark -->
+  <path d="M22 21h108l10 10v50H22z" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M130 21v10h10z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linejoin="round"/>
+
+  <!-- Underlying document grid & text lines -->
+  <g stroke="var(--sv-shadow, #cfccc3)" stroke-width="1.1">
+    <line x1="30" y1="30" x2="94" y2="30"/>
+    <line x1="30" y1="36" x2="122" y2="36"/>
+    <line x1="30" y1="42" x2="112" y2="42"/>
+    <line x1="30" y1="64" x2="126" y2="64"/>
+    <line x1="30" y1="70" x2="116" y2="70"/>
+    <line x1="30" y1="76" x2="98" y2="76"/>
   </g>
 
-  <g class="pwm-ticks" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-linecap="round">
-    <line x1="114" y1="38" x2="122" y2="33"/>
-    <line x1="118" y1="47" x2="127" y2="46"/>
-    <line x1="112" y1="62" x2="121" y2="66"/>
-    <line x1="94" y1="67" x2="99" y2="74"/>
+  <!-- Subtle diagonal registration guide rails -->
+  <line x1="27" y1="74" x2="134" y2="31" stroke="var(--sv-muted, #6a6862)" stroke-width="0.75" stroke-dasharray="2 2.5"/>
+
+  <!-- Secondary tiled watermark ghost labels -->
+  <g class="pwm-ghost" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="700" letter-spacing="1.4" fill="var(--sv-muted, #6a6862)">
+    <text x="54" y="34" text-anchor="middle" transform="rotate(-22 54 34)">DRAFT</text>
+    <text x="114" y="72" text-anchor="middle" transform="rotate(-22 114 72)">DRAFT</text>
   </g>
 
-  <g class="pwm-stamper">
-    <rect x="139" y="55" width="44" height="9" rx="2" fill="var(--sv-shadow, #cbd8ec)"/>
-    <rect x="136" y="52" width="44" height="9" rx="2" fill="var(--sv-ink, #1e293b)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
-    <rect x="142" y="46" width="32" height="6" rx="1" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M152 46l2-15h8l2 15z" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="161" cy="25" r="8" fill="var(--sv-shadow, #cbd8ec)"/>
-    <circle cx="158" cy="22" r="8" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="2"/>
-    <circle cx="156" cy="20" r="2.2" fill="var(--sv-on-accent, #ffffff)" opacity="0.7"/>
+  <!-- Primary diagonal watermark stamp (ONE signal-orange focal accent) -->
+  <g transform="rotate(-22 81 52)">
+    <g class="pwm-stamp">
+      <rect x="47" y="42.5" width="68" height="19" rx="2" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+      <!-- Inner stamp border ticks -->
+      <path d="M50.5 46.5v-1.5h2M111.5 46.5v-1.5h-2M50.5 57.5v1.5h2M111.5 57.5v1.5h-2" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="0.85"/>
+      <text x="81" y="55" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="800" letter-spacing="1.8" fill="var(--sv-on-accent, #121212)">DRAFT</text>
+    </g>
+  </g>
+
+  <!-- Right: Precision Watermark Control Panel (Angle / Opacity / Tile) -->
+  <rect x="148" y="21" width="54" height="60" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+
+  <!-- Section 1: Protractor angle readout (-22°) -->
+  <text x="153" y="29" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" letter-spacing="0.4" fill="var(--sv-muted, #6a6862)">ANGLE</text>
+  <text x="197" y="29" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.4" font-weight="800" fill="var(--sv-ink, #121212)">-22°</text>
+  <path d="M155 41a15 15 0 0 1 28-6" fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="1"/>
+  <line x1="155" y1="41" x2="195" y2="41" stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.9"/>
+  <line x1="155" y1="41" x2="189" y2="32.5" stroke="var(--sv-ink, #121212)" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="155" cy="41" r="1.5" fill="var(--sv-ink, #121212)"/>
+
+  <!-- Divider -->
+  <line x1="152" y1="46.5" x2="198" y2="46.5" stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.9"/>
+
+  <!-- Section 2: Opacity fader -->
+  <text x="153" y="54" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" letter-spacing="0.4" fill="var(--sv-muted, #6a6862)">OPAC</text>
+  <line x1="154" y1="60.5" x2="196" y2="60.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.3" stroke-linecap="round"/>
+  <rect class="pwm-fader" x="167" y="57" width="8" height="7" rx="1" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+
+  <!-- Divider -->
+  <line x1="152" y1="68" x2="198" y2="68" stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.9"/>
+
+  <!-- Section 3: Tile grid indicator -->
+  <text x="153" y="76" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" letter-spacing="0.4" fill="var(--sv-muted, #6a6862)">TILE</text>
+  <g fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="0.9">
+    <rect x="177" y="71" width="5.5" height="3.5" rx="0.5"/>
+    <rect x="184.5" y="71" width="5.5" height="3.5" rx="0.5"/>
+    <rect x="177" y="76" width="5.5" height="3.5" rx="0.5"/>
+    <rect x="184.5" y="76" width="5.5" height="3.5" rx="0.5"/>
   </g>
 </svg>
