@@ -56,8 +56,8 @@ export function mount(root, ctx) {
                     title="${escapeHtml(s.label)}"
                     aria-label="Warna tinta ${escapeHtml(s.label)}"
                     aria-pressed="${idx === 0 ? 'true' : 'false'}"
-                    style="width:24px;height:24px;border-radius:999px;border:2px solid ${idx === 0 ? 'var(--primary)' : 'rgba(28,25,23,0.18)'};background:${s.color};cursor:pointer;padding:0;box-shadow:${idx === 0 ? '0 0 0 2px var(--primary-soft)' : 'none'};transition:transform 0.12s ease,border-color 0.12s ease;"
-                  ></button>
+                    style="width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer;padding:0;"
+                  ><span data-swatch-dot style="width:26px;height:26px;border-radius:999px;border:2px solid ${idx === 0 ? 'var(--primary)' : 'rgba(28,25,23,0.22)'};background:${s.color};box-shadow:${idx === 0 ? '0 0 0 2px var(--primary-soft)' : 'none'};transition:transform 0.12s ease,border-color 0.12s ease;"></span></button>
                 `).join('')}
               </div>
 
@@ -259,8 +259,11 @@ export function mount(root, ctx) {
       swatchBtns.forEach((b) => {
         const active = b === btn
         b.setAttribute('aria-pressed', active ? 'true' : 'false')
-        b.style.borderColor = active ? 'var(--primary)' : 'rgba(28,25,23,0.18)'
-        b.style.boxShadow = active ? '0 0 0 2px var(--primary-soft)' : 'none'
+        const dot = b.querySelector('[data-swatch-dot]')
+        if (dot) {
+          dot.style.borderColor = active ? 'var(--primary)' : 'rgba(28,25,23,0.22)'
+          dot.style.boxShadow = active ? '0 0 0 2px var(--primary-soft)' : 'none'
+        }
       })
     })
   })

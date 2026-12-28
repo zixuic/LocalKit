@@ -81,7 +81,7 @@ export function mount(root, ctx) {
           <button type="button" class="btn btn-primary" id="id-gen">Generate</button>
           <button type="button" class="btn btn-sm" id="id-copy">Salin Semua</button>
         </div>
-        <textarea id="id-out" class="textarea" style="min-height:130px" readonly></textarea>
+        <textarea id="id-out" class="textarea" aria-label="Hasil batch UUID dan token" style="min-height:130px" readonly></textarea>
       </div>
     </div>
   `

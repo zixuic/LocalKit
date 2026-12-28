@@ -54,7 +54,7 @@ export function createDropzone({
       const item = document.createElement('div')
       item.className = 'file-item'
       const isImg = f.type?.startsWith('image/') || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name)
-      let thumbHtml = '<i data-lucide="file" style="width:18px;height:18px;color:var(--primary);flex-shrink:0"></i>'
+      let thumbHtml = '<i data-lucide="file" aria-hidden="true" style="width:18px;height:18px;color:var(--primary);flex-shrink:0"></i>'
       if (isImg) {
         if (!urls.has(f)) urls.set(f, URL.createObjectURL(f))
         thumbHtml = `<img class="file-thumb" src="${urls.get(f)}" alt="">`

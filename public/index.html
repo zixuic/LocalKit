@@ -14,9 +14,10 @@
   <script defer src="/vendor/jsQR.js"></script>
 </head>
 <body>
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
   <div class="app-shell">
     <header class="topbar">
-      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Buka menu kategori" aria-controls="sidebar">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Buka menu kategori" aria-controls="sidebar" aria-expanded="false">
         <i data-lucide="menu" aria-hidden="true"></i>
       </button>
 
@@ -46,7 +47,7 @@
           <span id="status-label">Siap</span>
         </a>
 
-        <button id="shortcuts-trigger" class="icon-btn" type="button" aria-label="Pintasan keyboard (?)" title="Pintasan keyboard (?)" aria-haspopup="dialog" aria-controls="shortcuts-backdrop">
+        <button id="shortcuts-trigger" class="icon-btn" type="button" aria-label="Pintasan keyboard (?)" title="Pintasan keyboard (?)" aria-haspopup="dialog" aria-controls="shortcuts-backdrop" aria-expanded="false">
           <i data-lucide="keyboard" aria-hidden="true"></i>
         </button>
 
@@ -54,7 +55,7 @@
           <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
         </button>
 
-        <button id="queue-trigger" class="queue-trigger" type="button" aria-label="Buka antrean tugas" aria-controls="job-drawer">
+        <button id="queue-trigger" class="queue-trigger" type="button" aria-label="Buka antrean tugas" aria-controls="job-drawer" aria-expanded="false">
           <i data-lucide="activity" aria-hidden="true"></i>
           <span class="queue-label">Antrean</span>
           <span id="queue-badge" class="queue-badge hidden">0</span>
@@ -102,6 +103,7 @@
         <span>Semua file hasil otomatis terhapus setelah TTL berakhir.</span>
       </div>
     </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
     <main id="main" class="main" tabindex="-1">
       <div class="empty-state">Memuat workbench LocalKit...</div>
@@ -126,7 +128,7 @@
   </aside>
 
   <!-- Command Palette -->
-  <div id="cmd-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Pencarian cepat tool">
+  <div id="cmd-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Pencarian cepat tool" aria-hidden="true">
     <div class="cmd-modal" id="cmd-modal">
       <div class="cmd-input-wrap">
         <i data-lucide="search" aria-hidden="true"></i>
@@ -138,7 +140,7 @@
   </div>
 
   <!-- Keyboard Shortcuts Dialog -->
-  <div id="shortcuts-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Pintasan keyboard">
+  <div id="shortcuts-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Pintasan keyboard" aria-hidden="true">
     <div id="shortcuts-modal" class="shortcuts-modal">
       <div class="shortcuts-header">
         <h2>Pintasan Keyboard</h2>

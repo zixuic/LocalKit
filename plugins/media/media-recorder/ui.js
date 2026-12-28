@@ -287,11 +287,11 @@ export function mount(root, ctx) {
     <div class="panel mr-root">
       <div class="tabs" role="tablist" aria-label="Mode Perekaman">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-mode="screen">
-          <i data-lucide="monitor"></i>
+          <i data-lucide="monitor" aria-hidden="true"></i>
           <span>Rekam Layar</span>
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="audio">
-          <i data-lucide="mic"></i>
+          <i data-lucide="mic" aria-hidden="true"></i>
           <span>Rekam Audio Saja</span>
         </button>
       </div>
@@ -338,7 +338,7 @@ export function mount(root, ctx) {
               <span id="mr-status-text">Siap</span>
             </span>
             <span class="mr-local-note">
-              <i data-lucide="shield-check"></i>
+              <i data-lucide="shield-check" aria-hidden="true"></i>
               <span>100% lokal di browser (0 KB unggah)</span>
             </span>
           </div>
@@ -348,7 +348,7 @@ export function mount(root, ctx) {
         <div class="mr-meter-wrap">
           <div class="mr-meter-head">
             <span style="display:inline-flex;align-items:center;gap:5px">
-              <i data-lucide="volume-2" style="width:14px;height:14px"></i>
+              <i data-lucide="volume-2" aria-hidden="true" style="width:14px;height:14px"></i>
               <span>Meter Level Audio</span>
             </span>
             <span id="mr-meter-label">Menunggu</span>
@@ -358,15 +358,15 @@ export function mount(root, ctx) {
 
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="mr-start">
-            <i data-lucide="circle-dot"></i>
+            <i data-lucide="circle-dot" aria-hidden="true"></i>
             <span>Mulai Rekam</span>
           </button>
           <button type="button" class="btn" id="mr-pause" disabled>
-            <i data-lucide="pause"></i>
+            <i data-lucide="pause" aria-hidden="true"></i>
             <span>Jeda</span>
           </button>
           <button type="button" class="btn btn-danger" id="mr-stop" disabled>
-            <i data-lucide="square"></i>
+            <i data-lucide="square" aria-hidden="true"></i>
             <span>Hentikan</span>
           </button>
         </div>
@@ -380,11 +380,11 @@ export function mount(root, ctx) {
         <div id="mr-preview-slot"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" id="mr-download">
-            <i data-lucide="download"></i>
+            <i data-lucide="download" aria-hidden="true"></i>
             <span>Unduh Rekaman</span>
           </button>
           <button type="button" class="btn" id="mr-reset">
-            <i data-lucide="rotate-ccw"></i>
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
             <span>Rekam Ulang</span>
           </button>
         </div>
@@ -424,7 +424,7 @@ export function mount(root, ctx) {
       errorEl.innerHTML = ''
       return
     }
-    errorEl.innerHTML = `<i data-lucide="alert-circle"></i><span>${escapeHtml(msg)}</span>`
+    errorEl.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>${escapeHtml(msg)}</span>`
     errorEl.classList.remove('hidden')
     updateIcons()
   }
@@ -560,21 +560,21 @@ export function mount(root, ctx) {
       startBtn.disabled = true
       pauseBtn.disabled = false
       stopBtn.disabled = false
-      pauseBtn.innerHTML = `<i data-lucide="pause"></i><span>Jeda</span>`
+      pauseBtn.innerHTML = `<i data-lucide="pause" aria-hidden="true"></i><span>Jeda</span>`
       meterLabelEl.textContent = meterActive ? 'Aktif' : 'Tanpa trek audio'
     } else if (nextState === 'paused') {
       statusTextEl.textContent = 'Dijeda'
       startBtn.disabled = true
       pauseBtn.disabled = false
       stopBtn.disabled = false
-      pauseBtn.innerHTML = `<i data-lucide="play"></i><span>Lanjutkan</span>`
+      pauseBtn.innerHTML = `<i data-lucide="play" aria-hidden="true"></i><span>Lanjutkan</span>`
       meterLabelEl.textContent = 'Dijeda'
     } else {
       statusTextEl.textContent = 'Siap'
       startBtn.disabled = false
       pauseBtn.disabled = true
       stopBtn.disabled = true
-      pauseBtn.innerHTML = `<i data-lucide="pause"></i><span>Jeda</span>`
+      pauseBtn.innerHTML = `<i data-lucide="pause" aria-hidden="true"></i><span>Jeda</span>`
       meterLabelEl.textContent = 'Menunggu'
     }
 

@@ -108,7 +108,7 @@ export function mount(root, ctx) {
 
       <div class="btn-row" style="margin-top:14px">
         <button type="button" class="btn btn-primary" id="sub-run">
-          <i data-lucide="subtitles"></i>
+          <i data-lucide="subtitles" aria-hidden="true"></i>
           <span id="sub-run-label">${mode === 'extract' ? 'Ekstrak Subtitle' : 'Konversi Subtitle'}</span>
         </button>
       </div>
@@ -230,10 +230,10 @@ export function mount(root, ctx) {
         ${tracksHtml}
         <div class="btn-row" style="margin-bottom:10px">
           <button type="button" class="btn btn-sm" id="sub-copy">
-            <i data-lucide="copy"></i>
+            <i data-lucide="copy" aria-hidden="true"></i>
             <span>Salin Teks</span>
           </button>
-          ${outFile ? `<a class="btn btn-sm btn-primary" href="${getJobDownloadUrl(done.id, outFile.name)}" download="${escapeHtml(outFile.name)}"><i data-lucide="download"></i><span>Unduh File</span></a>` : ''}
+          ${outFile ? `<a class="btn btn-sm btn-primary" href="${getJobDownloadUrl(done.id, outFile.name)}" download="${escapeHtml(outFile.name)}"><i data-lucide="download" aria-hidden="true"></i><span>Unduh File</span></a>` : ''}
         </div>
         <pre class="mono-output" style="max-height:320px;overflow:auto;white-space:pre-wrap">${escapeHtml(lastPreviewText)}</pre>
       `

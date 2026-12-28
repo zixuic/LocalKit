@@ -62,7 +62,7 @@ export function mount(root, ctx) {
         const out = root.querySelector('#wm-out')
         out.classList.remove('hidden')
         const url = getJobDownloadUrl(done.id, f.name)
-        out.innerHTML = `<div class="panel-title">Hasil Watermark</div>${f.name.endsWith('.png') ? `<img src="${url}" style="max-width:100%;max-height:300px;border:1px solid var(--border);border-radius:6px;margin-bottom:10px;display:block">` : ''}<a class="btn btn-sm btn-primary" href="${url}" download="${escapeHtml(f.displayName || f.name)}">Unduh ${escapeHtml(f.name)}</a>`
+        out.innerHTML = `<div class="panel-title">Hasil Watermark</div>${f.name.endsWith('.png') ? `<img src="${url}" alt="Pratinjau hasil watermark" style="max-width:100%;max-height:300px;border:1px solid var(--border);border-radius:6px;margin-bottom:10px;display:block">` : ''}<a class="btn btn-sm btn-primary" href="${url}" download="${escapeHtml(f.displayName || f.name)}">Unduh ${escapeHtml(f.name)}</a>`
       }
     } catch (err) {
       showToast(err.message, 'error')

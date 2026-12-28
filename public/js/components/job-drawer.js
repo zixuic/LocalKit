@@ -1,6 +1,7 @@
 import { apiDelete, apiPostJson, copyText, escapeHtml, formatBytes, getJobDownloadUrl, refreshIcons } from '../api.js'
 import { animateDrawerClose, animateDrawerOpen, pauseSmoothScroll, popElement, resumeSmoothScroll } from '../motion.js'
 import { showToast } from './toast.js'
+import { createFocusTrap } from './focus-trap.js'
 
 const STATUS_LABELS = {
   queued: ['Antre', 'warn'],
@@ -28,6 +29,9 @@ export function initJobDrawer({ onJobUpdated, getTools, onChainFile } = {}) {
   const backdrop = document.getElementById('drawer-backdrop')
   const body = document.getElementById('drawer-body')
   const badge = document.getElementById('queue-badge')
+  const queueTrigger = document.getElementById('queue-trigger')
+  const closeDrawerBtn = document.getElementById('close-drawer-btn')
+  const focusTrap = createFocusTrap(drawer)
   const jobs = new Map()
   let lastActiveCount = 0
   let openChainKey = null
@@ -52,15 +56,19 @@ export function initJobDrawer({ onJobUpdated, getTools, onChainFile } = {}) {
   function open() {
     pauseSmoothScroll()
     drawer.setAttribute('aria-hidden', 'false')
+    queueTrigger?.setAttribute('aria-expanded', 'true')
     animateDrawerOpen(drawer, backdrop)
     render()
+    focusTrap.activate(closeDrawerBtn)
   }
 
-  function close() {
+  function close({ restoreFocus = true } = {}) {
     openChainKey = null
     resumeSmoothScroll()
     drawer.setAttribute('aria-hidden', 'true')
+    queueTrigger?.setAttribute('aria-expanded', 'false')
     animateDrawerClose(drawer, backdrop)
+    focusTrap.deactivate({ restoreFocus })
   }
 
   function setJobs(list) {
@@ -190,7 +198,7 @@ export function initJobDrawer({ onJobUpdated, getTools, onChainFile } = {}) {
           const fileObj = new File([blob], fileMeta.displayName || fileMeta.name, {
             type: fileMeta.mime || blob.type || 'application/octet-stream',
           })
-          close()
+          close({ restoreFocus: false })
           onChainFile(targetTool, fileObj)
         } catch (err) {
           btn.disabled = false

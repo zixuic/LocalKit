@@ -11,6 +11,7 @@ import { showToast } from './components/toast.js'
 import { createDropzone } from './components/dropzone.js'
 import { initCommandPalette } from './components/command-palette.js'
 import { initJobDrawer } from './components/job-drawer.js'
+import { createFocusTrap } from './components/focus-trap.js'
 import {
   animateBentoHero,
   animateCardLaunch,
@@ -68,6 +69,19 @@ const state = {
 
 const mainEl = document.getElementById('main')
 const sidebarEl = document.getElementById('sidebar')
+const sidebarBackdropEl = document.getElementById('sidebar-backdrop')
+const mobileMenuBtn = document.getElementById('mobile-menu-btn')
+
+function setSidebarOpen(open, { restoreFocus = false } = {}) {
+  const isOpen = Boolean(open)
+  sidebarEl?.classList.toggle('open', isOpen)
+  sidebarBackdropEl?.classList.toggle('open', isOpen)
+  sidebarBackdropEl?.setAttribute('aria-hidden', isOpen ? 'false' : 'true')
+  mobileMenuBtn?.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+  if (!isOpen && restoreFocus && mobileMenuBtn?.isConnected) {
+    mobileMenuBtn.focus()
+  }
+}
 
 const jobDrawer = initJobDrawer({
   onJobUpdated: (job) => {
@@ -132,7 +146,7 @@ function pushRecent(toolId) {
 function navigate(hash) {
   if (location.hash === hash) renderRoute()
   else location.hash = hash
-  sidebarEl.classList.remove('open')
+  setSidebarOpen(false)
 }
 
 function updateSidebarCounts() {
@@ -146,7 +160,10 @@ function updateSidebarCounts() {
 function updateActiveNav(hash) {
   document.querySelectorAll('.nav-item[data-nav]').forEach((btn) => {
     const target = btn.dataset.nav
-    btn.classList.toggle('active', hash === target || (target === '#/' && (hash === '' || hash === '#')))
+    const isActive = hash === target || (target === '#/' && (hash === '' || hash === '#'))
+    btn.classList.toggle('active', isActive)
+    if (isActive) btn.setAttribute('aria-current', 'page')
+    else btn.removeAttribute('aria-current')
   })
 }
 
@@ -204,7 +221,7 @@ function renderToolCard(tool, idxMap, flipPrefix = '') {
       <p>${escapeHtml(tool.description)}</p>
       <div class="tool-card-meta">
         <div class="tool-card-badges">${catBadge}${engineBadge}${availBadge}</div>
-        <span class="tool-open-cue" aria-hidden="true">Buka <i data-lucide="arrow-up-right"></i></span>
+        <span class="tool-open-cue" aria-hidden="true">Buka <i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
       </div>
     </div>
   </div>`
@@ -870,21 +887,26 @@ function initShortcutsModal() {
   const modal = document.getElementById('shortcuts-modal') || backdrop?.querySelector('.shortcuts-modal')
   const trigger = document.getElementById('shortcuts-trigger')
   const closeBtn = document.getElementById('close-shortcuts-btn')
+  const focusTrap = createFocusTrap(modal)
 
   const isOpen = () => Boolean(backdrop?.classList.contains('open'))
 
   const open = () => {
     if (!backdrop) return
     backdrop.setAttribute('aria-hidden', 'false')
+    trigger?.setAttribute('aria-expanded', 'true')
     if (modal) animateModalOpen(backdrop, modal)
     else backdrop.classList.add('open')
+    focusTrap.activate(closeBtn)
   }
 
-  const close = () => {
+  const close = ({ restoreFocus = true } = {}) => {
     if (!backdrop || !isOpen()) return
     backdrop.setAttribute('aria-hidden', 'true')
+    trigger?.setAttribute('aria-expanded', 'false')
     if (modal) animateModalClose(backdrop, modal)
     else backdrop.classList.remove('open')
+    focusTrap.deactivate({ restoreFocus })
   }
 
   const toggle = () => {
@@ -922,7 +944,7 @@ function initGlobalShortcuts(shortcutsModal) {
         jobDrawer.close()
       }
       if (sidebarEl?.classList.contains('open')) {
-        sidebarEl.classList.remove('open')
+        setSidebarOpen(false, { restoreFocus: true })
       }
       return
     }
@@ -1064,8 +1086,16 @@ async function bootstrap() {
   document.querySelectorAll('.nav-item[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => navigate(btn.dataset.nav))
   })
-  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-    sidebarEl.classList.toggle('open')
+  document.querySelector('.skip-link')?.addEventListener('click', (e) => {
+    e.preventDefault()
+    mainEl?.focus()
+    mainEl?.scrollIntoView({ block: 'start' })
+  })
+  mobileMenuBtn?.addEventListener('click', () => {
+    setSidebarOpen(!sidebarEl?.classList.contains('open'))
+  })
+  sidebarBackdropEl?.addEventListener('click', () => {
+    setSidebarOpen(false, { restoreFocus: true })
   })
   window.addEventListener('hashchange', renderRoute)
 

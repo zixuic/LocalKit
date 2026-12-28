@@ -17,10 +17,14 @@ export function mount(root, ctx) {
   let pdfFile = prefillFiles[0] || null
 
   root.innerHTML = `
+    <style>
+      .pwm-layout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 20px; align-items: start; margin-top: 18px; }
+      @media (max-width: 680px) { .pwm-layout-grid { grid-template-columns: 1fr; } }
+    </style>
     <div class="panel">
       <div id="pwm-dz"></div>
 
-      <div style="display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:20px;align-items:start;margin-top:18px">
+      <div class="pwm-layout-grid">
         <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
           <div class="field">
             <label for="pwm-text">Teks Watermark</label>

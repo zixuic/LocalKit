@@ -1,11 +1,13 @@
 import { escapeHtml, refreshIcons } from '../api.js'
 import { animateModalClose, animateModalOpen, pauseSmoothScroll, resumeSmoothScroll } from '../motion.js'
+import { createFocusTrap } from './focus-trap.js'
 
 export function initCommandPalette({ getTools, onSelect }) {
   const backdrop = document.getElementById('cmd-backdrop')
   const modal = document.getElementById('cmd-modal') || backdrop.querySelector('.cmd-modal')
   const input = document.getElementById('cmd-input')
   const list = document.getElementById('cmd-list')
+  const focusTrap = createFocusTrap(modal)
   let filtered = []
   let activeIdx = 0
 
@@ -69,7 +71,7 @@ export function initCommandPalette({ getTools, onSelect }) {
     list.querySelectorAll('.cmd-item').forEach((btn) => {
       btn.addEventListener('click', () => {
         const t = filtered[Number(btn.dataset.idx)]
-        close()
+        close({ restoreFocus: false })
         if (t) onSelect(t)
       })
     })
@@ -81,16 +83,19 @@ export function initCommandPalette({ getTools, onSelect }) {
 
   function open() {
     pauseSmoothScroll()
+    backdrop.setAttribute('aria-hidden', 'false')
     animateModalOpen(backdrop, modal)
     input.value = ''
     activeIdx = 0
     render()
-    setTimeout(() => input.focus(), 10)
+    focusTrap.activate(input)
   }
 
-  function close() {
+  function close({ restoreFocus = true } = {}) {
     resumeSmoothScroll()
+    backdrop.setAttribute('aria-hidden', 'true')
     animateModalClose(backdrop, modal)
+    focusTrap.deactivate({ restoreFocus })
   }
 
   input.addEventListener('input', () => {
@@ -111,7 +116,7 @@ export function initCommandPalette({ getTools, onSelect }) {
       e.preventDefault()
       const t = filtered[activeIdx]
       if (t) {
-        close()
+        close({ restoreFocus: false })
         onSelect(t)
       }
     } else if (e.key === 'Escape') {
