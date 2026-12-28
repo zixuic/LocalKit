@@ -1,0 +1,14 @@
+{
+  "id": "pdf-watermark",
+  "name": "Watermark PDF",
+  "category": "document",
+  "order": 10,
+  "icon": "stamp",
+  "description": "Tambahkan watermark teks transparan ke halaman PDF (tengah, ubin, atau header/footer) dengan pratinjau langsung.",
+  "engine": "python",
+  "requires": ["python", "pymupdf", "pillow"],
+  "offline": true,
+  "accepts": [".pdf"],
+  "multiFile": false,
+  "tags": ["pdf", "watermark", "cap air", "stempel", "draft", "confidential", "rahasia", "dokumen", "proteksi"]
+}

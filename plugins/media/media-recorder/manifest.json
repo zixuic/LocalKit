@@ -1,0 +1,14 @@
+{
+  "id": "media-recorder",
+  "name": "Perekam Layar & Audio",
+  "category": "media",
+  "order": 9,
+  "icon": "video",
+  "description": "Rekam layar, tab browser, atau suara mikrofon langsung di browser tanpa unggah file. Ekspor instan ke WebM.",
+  "engine": "browser",
+  "requires": [],
+  "offline": true,
+  "accepts": [],
+  "multiFile": false,
+  "tags": ["screen", "recorder", "rekam", "layar", "audio", "mikrofon", "mic", "webm", "browser"]
+}

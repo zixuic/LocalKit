@@ -34,11 +34,11 @@ try {
     }
   })
 
-  // 1. Load home & confirm all 37 tools
+  // 1. Load home & confirm all 41 tools
   await page.goto(baseUrl, { waitUntil: 'networkidle' })
   await page.waitForSelector('.tool-card')
   const toolCards = await page.locator('.tool-card').count()
-  assert.equal(toolCards, 37, `Expected 37 tool cards, got ${toolCards}`)
+  assert.equal(toolCards, 41, `Expected 41 tool cards, got ${toolCards}`)
 
   // 2. Theme toggle
   const beforeTheme = await page.getAttribute('html', 'data-theme')
@@ -107,7 +107,17 @@ try {
   await page.click('.chain-menu .chain-option >> text=Checksum')
   await page.waitForSelector('#cs-dz .file-item', { timeout: 15_000 })
 
-  // 11. Status & Privacy page
+  // 11. Smoke-check 4 newly added tools
+  await page.goto(`${baseUrl}/#/tool/media-recorder`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('#mr-start')
+  await page.goto(`${baseUrl}/#/tool/pdf-protect-unlock`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('input[type="password"]')
+  await page.goto(`${baseUrl}/#/tool/pdf-watermark`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('#pwm-text')
+  await page.goto(`${baseUrl}/#/tool/media-subtitle`, { waitUntil: 'networkidle' })
+  await page.waitForSelector('#sub-format')
+
+  // 12. Status & Privacy page
   await page.goto(`${baseUrl}/#/status`, { waitUntil: 'networkidle' })
   await page.waitForSelector('table.data-table')
 
@@ -115,7 +125,7 @@ try {
   assert.equal(pageErrors.length, 0, `Page errors: ${pageErrors.join(' | ')}`)
   assert.equal(consoleErrors.length, 0, `Console errors: ${consoleErrors.join(' | ')}`)
 
-  console.log('E2E PASS: 37 tools, 0 external requests, 0 console/page errors, chaining & all roundtrips verified!')
+  console.log('E2E PASS: 41 tools, 0 external requests, 0 console/page errors, chaining & all roundtrips verified!')
 } finally {
   await browser?.close()
   await ctx.close()

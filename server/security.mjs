@@ -83,7 +83,7 @@ export function applySecurityHeaders(res) {
   )
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Referrer-Policy', 'no-referrer')
-  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=()')
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(self), display-capture=(self)')
   res.setHeader('X-Frame-Options', 'DENY')
 }
 

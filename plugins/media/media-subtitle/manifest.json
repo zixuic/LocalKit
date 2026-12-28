@@ -1,0 +1,14 @@
+{
+  "id": "media-subtitle",
+  "name": "Konverter & Ekstraktor Subtitle",
+  "category": "media",
+  "order": 8,
+  "icon": "subtitles",
+  "description": "Konversi SRT/VTT/ASS ke SRT, WebVTT, atau TXT, geser waktu subtitle (offset detik), hapus tag styling, dan ekstrak track subtitle dari video dengan FFmpeg.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg", "ffprobe"],
+  "offline": true,
+  "accepts": [".srt", ".vtt", ".ass", ".ssa", ".mkv", ".mp4", ".webm", ".mov"],
+  "multiFile": false,
+  "tags": ["subtitle", "srt", "vtt", "webvtt", "ass", "ssa", "ekstrak", "geser waktu", "ffmpeg", "ffprobe", "caption"]
+}

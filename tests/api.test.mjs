@@ -202,11 +202,11 @@ after(async () => {
 })
 
 describe('Security & Multi-User Isolation', () => {
-  it('loads all 37 plugins', async () => {
+  it('loads all 41 plugins', async () => {
     const res = await apiFetch('/api/tools', { cookie: sessionACookie })
     assert.equal(res.status, 200)
     const { tools } = await res.json()
-    assert.equal(tools.length, 37)
+    assert.equal(tools.length, 41)
   })
 
   it('rejects mutations without X-LocalKit header and foreign Origin', async () => {
@@ -423,6 +423,25 @@ describe('Media & Audio Pipelines', () => {
       assert.ok(tts.files[0].size > 1000)
     }
   })
+
+  it('converts, shifts, and strips tags from SRT subtitles to WebVTT', async () => {
+    const srtPath = path.join(fixturesDir, 'sample.srt')
+    fs.writeFileSync(srtPath, '1\n00:00:01,000 --> 00:00:03,000\n<i>Halo</i> Dunia\n', 'utf8')
+    const sub = await submitAndWait(
+      'media-subtitle',
+      [{ path: srtPath, name: 'sample.srt', mime: 'text/plain' }],
+      { mode: 'convert', targetFormat: 'vtt', shiftSeconds: 1.5, stripTags: true }
+    )
+    assert.equal(sub.status, 'done', `media-subtitle failed: ${sub.error}`)
+    assert.ok(sub.files[0].name.endsWith('.vtt'))
+    const dl = await apiFetch(`/api/jobs/${sub.id}/download/${encodeURIComponent(sub.files[0].name)}`, { cookie: sessionACookie })
+    assert.equal(dl.status, 200)
+    const vttText = await dl.text()
+    assert.ok(vttText.startsWith('WEBVTT'), `Expected WEBVTT header, got: ${vttText.slice(0, 60)}`)
+    assert.match(vttText, /00:00:02\.500 --> 00:00:04\.500/)
+    assert.ok(vttText.includes('Halo Dunia'))
+    assert.ok(!vttText.includes('<i>'))
+  })
 })
 
 describe('Image & Document Pipelines', () => {
@@ -510,5 +529,82 @@ describe('Image & Document Pipelines', () => {
     const signed = await submitAndWait('pdf-sign-stamp', [pdfA, sigPng], { pageMode: 'last', position: 'bottom-right', widthPercent: 25 })
     assert.equal(signed.status, 'done', `pdf-sign-stamp failed: ${signed.error}`)
     assert.equal(signed.meta.pagesSigned, 1)
+  })
+
+  it('protects and unlocks PDFs with password verification via PyMuPDF', async () => {
+    const pyBin = getPythonBin(rootDir)
+    const pdfA = { path: path.join(fixturesDir, 'a.pdf'), name: 'a.pdf', mime: 'application/pdf' }
+
+    const protectedJob = await submitAndWait('pdf-protect-unlock', [pdfA], {
+      mode: 'protect',
+      userPassword: 'secret123',
+    })
+    assert.equal(protectedJob.status, 'done', `pdf-protect failed: ${protectedJob.error}`)
+    const encBuf = Buffer.from(
+      await (await apiFetch(`/api/jobs/${protectedJob.id}/download/${encodeURIComponent(protectedJob.files[0].name)}`, { cookie: sessionACookie })).arrayBuffer()
+    )
+    const encPath = path.join(fixturesDir, 'protected.pdf')
+    fs.writeFileSync(encPath, encBuf)
+
+    const encCheck = spawnSync(
+      pyBin,
+      ['-c', 'import sys, pymupdf; doc = pymupdf.open(sys.argv[1]); print(doc.is_encrypted); doc.close()', encPath],
+      { encoding: 'utf8' }
+    )
+    assert.equal(encCheck.status, 0, encCheck.stderr)
+    assert.equal(encCheck.stdout.trim(), 'True')
+
+    const wrongUnlock = await submitAndWait(
+      'pdf-protect-unlock',
+      [{ path: encPath, name: 'protected.pdf', mime: 'application/pdf' }],
+      { mode: 'unlock', password: 'wrong' }
+    )
+    assert.equal(wrongUnlock.status, 'failed')
+
+    const unlockedJob = await submitAndWait(
+      'pdf-protect-unlock',
+      [{ path: encPath, name: 'protected.pdf', mime: 'application/pdf' }],
+      { mode: 'unlock', password: 'secret123' }
+    )
+    assert.equal(unlockedJob.status, 'done', `pdf-unlock failed: ${unlockedJob.error}`)
+    const decBuf = Buffer.from(
+      await (await apiFetch(`/api/jobs/${unlockedJob.id}/download/${encodeURIComponent(unlockedJob.files[0].name)}`, { cookie: sessionACookie })).arrayBuffer()
+    )
+    const decPath = path.join(fixturesDir, 'unlocked.pdf')
+    fs.writeFileSync(decPath, decBuf)
+
+    const decCheck = spawnSync(
+      pyBin,
+      ['-c', 'import sys, pymupdf; doc = pymupdf.open(sys.argv[1]); print(doc.is_encrypted); doc.close()', decPath],
+      { encoding: 'utf8' }
+    )
+    assert.equal(decCheck.status, 0, decCheck.stderr)
+    assert.equal(decCheck.stdout.trim(), 'False')
+  })
+
+  it('stamps diagonal text watermark onto PDF and keeps output valid', async () => {
+    const pyBin = getPythonBin(rootDir)
+    const pdfA = { path: path.join(fixturesDir, 'a.pdf'), name: 'a.pdf', mime: 'application/pdf' }
+
+    const wmJob = await submitAndWait('pdf-watermark', [pdfA], {
+      text: 'CONFIDENTIAL',
+      layout: 'center',
+      opacity: 0.25,
+      angle: -35,
+    })
+    assert.equal(wmJob.status, 'done', `pdf-watermark failed: ${wmJob.error}`)
+    const wmBuf = Buffer.from(
+      await (await apiFetch(`/api/jobs/${wmJob.id}/download/${encodeURIComponent(wmJob.files[0].name)}`, { cookie: sessionACookie })).arrayBuffer()
+    )
+    const wmPath = path.join(fixturesDir, 'watermarked.pdf')
+    fs.writeFileSync(wmPath, wmBuf)
+
+    const wmCheck = spawnSync(
+      pyBin,
+      ['-c', 'import sys, pymupdf; doc = pymupdf.open(sys.argv[1]); print(doc.page_count); doc.close()', wmPath],
+      { encoding: 'utf8' }
+    )
+    assert.equal(wmCheck.status, 0, wmCheck.stderr)
+    assert.ok(Number(wmCheck.stdout.trim()) >= 1)
   })
 })

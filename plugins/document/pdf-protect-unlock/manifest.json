@@ -1,0 +1,14 @@
+{
+  "id": "pdf-protect-unlock",
+  "name": "Kunci & Buka Password PDF",
+  "category": "document",
+  "order": 9,
+  "icon": "lock",
+  "description": "Enkripsi PDF dengan password AES-256/AES-128 serta atur izin cetak, salin, anotasi, dan edit — atau hapus password dari PDF yang Anda miliki.",
+  "engine": "python",
+  "requires": ["python", "pymupdf"],
+  "offline": true,
+  "accepts": [".pdf"],
+  "multiFile": false,
+  "tags": ["pdf", "password", "kunci", "lock", "unlock", "buka", "enkripsi", "aes-256", "aes-128", "proteksi", "keamanan", "dokumen"]
+}

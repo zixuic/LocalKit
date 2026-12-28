@@ -2,11 +2,11 @@
 
 **LocalKit** adalah web toolkit serbaguna open-source, tanpa iklan, tanpa akun, dan tanpa pelacak. Seluruh pemrosesan dilakukan di komputer Anda sendiri (mode lokal) atau di VPS milik Anda sendiri (mode web publik multi-user) menggunakan tool open-source seperti **FFmpeg**, **yt-dlp**, **Python 3.12**, **Pillow**, **PyMuPDF**, **pypdf**, **python-docx**, **openpyxl**, **ONNX**, dan Web Crypto API.
 
-## Fitur Utama (35 Tools dalam 5 Kategori)
+## Fitur Utama (41 Tools dalam 5 Kategori)
 
-- **Media & Video (7)**: Video/Audio Downloader (`yt-dlp`), Potong Video (Stream Copy & Re-encode), Kompres Video (H.264), Konversi Format, Gabung Video, Video ke GIF/WebP Animasi, Inspektor Metadata (`ffprobe`).
-- **Gambar & AI Lokal (7)**: Konversi & Kompres Batch, Resize/Crop/Rotate (Canvas), Watermark Teks/Tiled, Remove Background Offline (`rembg` ONNX `u2netp`), OCR Offline (`RapidOCR` ONNX), Generator Favicon & ICO, Inspeksi & Hapus EXIF.
-- **Dokumen & PDF (7)**: Gabung & Pisah PDF, Kompres/Putar/Hapus/Nomor Halaman PDF, PDF ke Gambar, Gambar ke PDF, Ekstrak Teks & Gambar Tertanam PDF, Konversi Dokumen (MD/HTML/TXT/DOCX → PDF/DOCX/HTML/MD/TXT), Konversi Tabel (XLSX ↔ CSV ↔ JSON ↔ Markdown).
+- **Media & Video (9)**: Video/Audio Downloader (`yt-dlp`), Potong Video (Stream Copy & Re-encode), Kompres Video (H.264), Konversi Format, Gabung Video, Video ke GIF/WebP Animasi, Inspektor Metadata (`ffprobe`), Konversi & Sinkronisasi Subtitle SRT/VTT/ASS (`media-subtitle`), Rekam Layar & Audio Browser (`media-recorder`).
+- **Gambar & AI Lokal (8)**: Konversi & Kompres Batch, Resize/Crop/Rotate (Canvas), Watermark Teks/Tiled, Remove Background Offline (`rembg` ONNX `u2netp`), OCR Offline (`RapidOCR` ONNX), Pembuat Pas Foto Otomatis (`image-pas-foto`), Generator Favicon & ICO, Inspeksi & Hapus EXIF.
+- **Dokumen & PDF (10)**: Gabung & Pisah PDF, Kompres/Putar/Hapus/Nomor Halaman PDF, PDF ke Gambar, Gambar ke PDF, Ekstrak Teks & Gambar Tertanam PDF, Tanda Tangan & Stempel PDF (`pdf-sign-stamp`), Kunci & Buka Password PDF (`pdf-protect-unlock`), Watermark PDF (`pdf-watermark`), Konversi Dokumen (MD/HTML/TXT/DOCX → PDF/DOCX/HTML/MD/TXT), Konversi Tabel (XLSX ↔ CSV ↔ JSON ↔ Markdown).
 - **Audio & Suara (5)**: Text-to-Speech (TTS) Offline (Windows SAPI5 / eSpeak-NG / Piper Neural TTS), Konversi & Ekstrak Audio, Potong & Gabung Audio, Kecepatan/Pitch/Volume, Normalisasi Loudness (LUFS) & Hapus Hening.
 - **Dev & Utilitas (9)**: Checksum & Verifier (MD5/SHA-1/SHA-256/SHA-512, browser & streaming server), QR Code Generator & Scanner, Formatter JSON/YAML/CSV, Base64 & Data URI, Enkripsi AES-256-GCM, Text Diff, Regex Tester, Generator UUID v4/v7 & Password/Token, Arsip ZIP (anti Zip Slip).
 
@@ -43,7 +43,7 @@
 ## Pengujian
 
 ```bash
-npm run lint:plugins   # Validasi seluruh manifest & struktur 35 plugin
+npm run lint:plugins   # Validasi seluruh manifest & struktur 41 plugin
 npm run doctor         # Cek runtime & library lokal
 npm test               # Uji keamanan, API, & seluruh pipeline backend (media sintetis lokal)
 npm run test:e2e       # Uji browser E2E via Playwright + Edge

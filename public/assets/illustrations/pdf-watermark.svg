@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Ilustrasi watermark teks miring DRAFT dan stempel pada halaman PDF">
+  <style><![CDATA[
+    .pwm-stamper { transform-origin: 158px 46px; animation: pwm-press 3.4s cubic-bezier(.34,1.38,.64,1) infinite; }
+    .pwm-mark { transform-origin: 82px 54px; animation: pwm-imprint 3.4s ease-out infinite; }
+    .pwm-ticks { transform-origin: 112px 52px; animation: pwm-pop 3.4s ease-out infinite; }
+    @keyframes pwm-press {
+      0%, 16% { transform: translate(18px, -16px) rotate(-14deg); }
+      34%, 56% { transform: translate(-18px, 10px) rotate(-22deg); }
+      72%, 100% { transform: translate(18px, -16px) rotate(-14deg); }
+    }
+    @keyframes pwm-imprint {
+      0%, 30% { opacity: 0.25; transform: rotate(-22deg) scale(0.95); }
+      38%, 82% { opacity: 0.92; transform: rotate(-22deg) scale(1); }
+      94%, 100% { opacity: 0.25; transform: rotate(-22deg) scale(0.95); }
+    }
+    @keyframes pwm-pop {
+      0%, 31% { opacity: 0; transform: scale(0.75); }
+      37%, 52% { opacity: 1; transform: scale(1.06); }
+      66%, 100% { opacity: 0; transform: scale(1.22); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <rect x="8" y="6" width="204" height="84" rx="8" fill="var(--sv-bg, #f4f8ff)"/>
+
+  <g fill="none" stroke="var(--sv-muted, #64748b)" stroke-width="1.4" stroke-linecap="square" opacity="0.55">
+    <path d="M16 20V14h6M198 14h6v6M16 76v6h6M198 82h6v-6"/>
+  </g>
+  <line x1="26" y1="81" x2="194" y2="81" stroke="var(--sv-muted, #64748b)" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round" opacity="0.45"/>
+
+  <rect x="26" y="34" width="6" height="6" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6" transform="rotate(45 29 37)"/>
+  <path d="M190 24v6M187 27h6" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M51 17h58l14 14v50H51z" fill="var(--sv-shadow, #cbd8ec)"/>
+  <path d="M48 14h58l14 14v50H48z" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M106 14v14h14z" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+
+  <rect x="55" y="21" width="24" height="10" rx="2" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6"/>
+  <text x="67" y="28.6" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="7.2" font-weight="800" fill="var(--sv-on-accent, #ffffff)">PDF</text>
+
+  <g fill="var(--sv-tint, #e8f1ff)">
+    <rect x="55" y="37" width="44" height="4" rx="1"/>
+    <rect x="55" y="45" width="54" height="3.5" rx="1"/>
+    <rect x="55" y="52" width="48" height="3.5" rx="1"/>
+    <rect x="55" y="59" width="52" height="3.5" rx="1"/>
+    <rect x="55" y="66" width="36" height="3.5" rx="1"/>
+  </g>
+
+  <g class="pwm-mark">
+    <rect x="56" y="46" width="52" height="16" rx="2" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-dasharray="4 2.5"/>
+    <text x="82" y="57.2" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="9.5" font-weight="900" letter-spacing="0.8" fill="var(--sv-accent, #1473e6)">DRAFT</text>
+  </g>
+
+  <g class="pwm-ticks" stroke="var(--sv-accent, #1473e6)" stroke-width="2" stroke-linecap="round">
+    <line x1="114" y1="38" x2="122" y2="33"/>
+    <line x1="118" y1="47" x2="127" y2="46"/>
+    <line x1="112" y1="62" x2="121" y2="66"/>
+    <line x1="94" y1="67" x2="99" y2="74"/>
+  </g>
+
+  <g class="pwm-stamper">
+    <rect x="139" y="55" width="44" height="9" rx="2" fill="var(--sv-shadow, #cbd8ec)"/>
+    <rect x="136" y="52" width="44" height="9" rx="2" fill="var(--sv-ink, #1e293b)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="142" y="46" width="32" height="6" rx="1" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M152 46l2-15h8l2 15z" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="161" cy="25" r="8" fill="var(--sv-shadow, #cbd8ec)"/>
+    <circle cx="158" cy="22" r="8" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="2"/>
+    <circle cx="156" cy="20" r="2.2" fill="var(--sv-on-accent, #ffffff)" opacity="0.7"/>
+  </g>
+</svg>
