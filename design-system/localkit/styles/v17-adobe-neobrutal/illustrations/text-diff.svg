@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Side-by-side text diff comparing removed and added lines">
+  <style><![CDATA[
+    .td-rem { animation: td-focus-a 3.0s ease-in-out infinite; }
+    .td-add { animation: td-focus-b 3.0s ease-in-out infinite; }
+    .td-badge { transform-box: fill-box; transform-origin: center; animation: td-pulse 3.0s ease-in-out infinite; }
+    @keyframes td-focus-a {
+      0%, 100% { transform: translateX(0px); opacity: 0.78; }
+      35% { transform: translateX(-2px); opacity: 1; }
+      70% { opacity: 0.78; }
+    }
+    @keyframes td-focus-b {
+      0%, 100% { transform: translateX(0px); opacity: 0.78; }
+      30% { opacity: 0.78; }
+      68% { transform: translateX(2px); opacity: 1; }
+    }
+    @keyframes td-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1.5" y="1.5" width="217" height="93" rx="6" fill="var(--sv-bg, #f5e9d6)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+  <rect x="8" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="8" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <!-- Left OLD doc panel -->
+  <rect x="18" y="18" width="82" height="66" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="15" y="15" width="82" height="66" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M15 19a4 4 0 0 1 4-4h74a4 4 0 0 1 4 4v11H15z" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="33" y="25" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="800" fill="var(--sv-ink, #2f2822)">OLD</text>
+  <rect x="78" y="20" width="12" height="5" rx="1" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1"/>
+  <rect x="22" y="36" width="44" height="4.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <rect x="70" y="36" width="19" height="4.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <!-- Removed (-) highlight block -->
+  <g class="td-rem">
+    <rect x="21" y="45" width="70" height="15" rx="2" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <rect x="24" y="48" width="10" height="9" rx="1.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+    <rect x="26.5" y="51.7" width="5" height="1.7" rx="0.5" fill="var(--sv-on-accent, #fcf9f2)"/>
+    <rect x="38" y="50" width="44" height="5" rx="1" fill="var(--sv-ink, #2f2822)"/>
+    <line x1="37" y1="52.5" x2="84" y2="52.5" stroke="var(--sv-accent, #d95d24)" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <rect x="22" y="65" width="52" height="4.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <rect x="22" y="72.5" width="32" height="4" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <!-- Right NEW doc panel -->
+  <rect x="126" y="18" width="82" height="66" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="123" y="15" width="82" height="66" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M123 19a4 4 0 0 1 4-4h74a4 4 0 0 1 4 4v11h-82z" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="141" y="25" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="800" fill="var(--sv-ink, #2f2822)">NEW</text>
+  <rect x="186" y="20" width="12" height="5" rx="1" fill="var(--sv-ink, #2f2822)"/>
+  <rect x="130" y="36" width="44" height="4.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <rect x="178" y="36" width="19" height="4.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <!-- Added (+) highlight block -->
+  <g class="td-add">
+    <rect x="129" y="45" width="70" height="15" rx="2" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <rect x="132" y="48" width="10" height="9" rx="1.5" fill="var(--sv-ink, #2f2822)"/>
+    <path d="M137 50v5M134.5 52.5h5" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.7" stroke-linecap="round"/>
+    <rect x="146" y="50" width="38" height="5" rx="1" fill="var(--sv-ink, #2f2822)"/>
+    <rect x="187" y="50" width="8" height="5" rx="1" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1"/>
+  </g>
+  <rect x="130" y="65" width="52" height="4.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <rect x="130" y="72.5" width="32" height="4" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <!-- Center connector bridge -->
+  <line x1="97" y1="52.5" x2="123" y2="52.5" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="3 2.5"/>
+  <g class="td-badge">
+    <circle cx="110" cy="52.5" r="7" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+    <path d="M107 52.5h6M110.5 49.8l2.7 2.7-2.7 2.7" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

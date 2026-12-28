@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Side-by-side text line diff comparator terminal">
+  <style><![CDATA[
+    .tdf-hi { animation: tdf-pulse 2.8s ease-in-out infinite; }
+    .tdf-cur { animation: tdf-scan 3.2s ease-in-out infinite; }
+    @keyframes tdf-pulse {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
+    }
+    @keyframes tdf-scan {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(22px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Outer instrument plate -->
+  <rect x="1.5" y="1.5" width="217" height="93" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 11V6.5H11M209 6.5h4.5V11M6.5 85v4.5H11M209 89.5h4.5V85"/>
+  </g>
+
+  <!-- Top chassis rail -->
+  <text x="14" y="12.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" letter-spacing="0.5" fill="var(--sv-ink, #121212)">FILE A · OLD</text>
+  <text x="110" y="12.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="var(--sv-muted, #6a6862)">DIFF · +1 -1</text>
+  <text x="206" y="12.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" letter-spacing="0.5" fill="var(--sv-ink, #121212)">FILE B · NEW</text>
+
+  <!-- Left Pane (OLD) -->
+  <rect x="14" y="17" width="90" height="65" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <!-- Gutter column -->
+  <rect x="14" y="17" width="16" height="65" rx="2" fill="var(--sv-tint, #dfddd6)"/>
+  <line x1="30" y1="17" x2="30" y2="82" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+
+  <!-- Left line numbers -->
+  <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">
+    <text x="22" y="29">01</text>
+    <text x="22" y="44" fill="var(--sv-ink, #121212)" font-weight="800">02</text>
+    <text x="22" y="59">03</text>
+    <text x="22" y="74">04</text>
+  </g>
+  <!-- Horizontal row hairlines Left -->
+  <g stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.8">
+    <line x1="14" y1="34" x2="104" y2="34"/>
+    <line x1="14" y1="49" x2="104" y2="49"/>
+    <line x1="14" y1="64" x2="104" y2="64"/>
+  </g>
+
+  <!-- Left line 01 (unchanged) -->
+  <rect x="35" y="24.5" width="46" height="4" rx="0.8" fill="var(--sv-ink, #121212)"/>
+  <!-- Left line 02 (removed highlight) -->
+  <rect x="30.5" y="34.5" width="73" height="14" fill="var(--sv-tint-2, #d6dff5)"/>
+  <text x="35" y="44" font-family="ui-monospace, Consolas, monospace" font-size="7.5" font-weight="800" fill="var(--sv-ink, #121212)">-</text>
+  <rect x="44" y="39.5" width="38" height="4" rx="0.8" fill="var(--sv-ink, #121212)"/>
+  <rect x="85" y="39.5" width="12" height="4" rx="0.8" fill="var(--sv-muted, #6a6862)"/>
+  <!-- Left line 03 & 04 -->
+  <rect x="35" y="54.5" width="54" height="4" rx="0.8" fill="var(--sv-muted, #6a6862)"/>
+  <rect x="35" y="69.5" width="34" height="4" rx="0.8" fill="var(--sv-ink, #121212)"/>
+
+  <!-- Center Comparator Rail -->
+  <line x1="110" y1="18" x2="110" y2="81" stroke="var(--sv-muted, #6a6862)" stroke-width="1" stroke-dasharray="2 2"/>
+  <g class="tdf-cur">
+    <rect x="105.5" y="36.5" width="9" height="10" rx="1.5" fill="var(--sv-ink, #121212)"/>
+    <path d="M108.5 39.5l3 2-3 2" fill="none" stroke="var(--sv-card, #f8f7f3)" stroke-width="1.2" stroke-linecap="square"/>
+  </g>
+
+  <!-- Right Pane (NEW) -->
+  <rect x="116" y="17" width="90" height="65" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <!-- Gutter column -->
+  <rect x="116" y="17" width="16" height="65" rx="2" fill="var(--sv-tint, #dfddd6)"/>
+  <line x1="132" y1="17" x2="132" y2="82" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+
+  <!-- Right line numbers -->
+  <g text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">
+    <text x="124" y="29">01</text>
+    <text x="124" y="44" fill="var(--sv-ink, #121212)" font-weight="800">02</text>
+    <text x="124" y="59">03</text>
+    <text x="124" y="74">04</text>
+  </g>
+  <!-- Horizontal row hairlines Right -->
+  <g stroke="var(--sv-shadow, #cfccc3)" stroke-width="0.8">
+    <line x1="116" y1="34" x2="206" y2="34"/>
+    <line x1="116" y1="49" x2="206" y2="49"/>
+    <line x1="116" y1="64" x2="206" y2="64"/>
+  </g>
+
+  <!-- Right line 01 -->
+  <rect x="137" y="24.5" width="46" height="4" rx="0.8" fill="var(--sv-ink, #121212)"/>
+
+  <!-- ONE signal-orange focal accent: added/modified diff row on Line 02 -->
+  <g class="tdf-hi">
+    <rect x="132.5" y="34.5" width="73" height="14" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+    <text x="137" y="44.2" font-family="ui-monospace, Consolas, monospace" font-size="7.8" font-weight="800" fill="var(--sv-on-accent, #121212)">+</text>
+    <rect x="146" y="39.5" width="30" height="4" rx="0.8" fill="var(--sv-on-accent, #121212)"/>
+    <rect x="180" y="39.5" width="19" height="4" rx="0.8" fill="var(--sv-on-accent, #121212)"/>
+  </g>
+
+  <!-- Right line 03 & 04 -->
+  <rect x="137" y="54.5" width="54" height="4" rx="0.8" fill="var(--sv-muted, #6a6862)"/>
+  <rect x="137" y="69.5" width="34" height="4" rx="0.8" fill="var(--sv-ink, #121212)"/>
+
+  <!-- Bottom alignment ruler -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.8">
+    <path d="M14 86.5h90M116 86.5h90M59 86.5v2.5M161 86.5v2.5"/>
+  </g>
+</svg>

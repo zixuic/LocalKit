@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Audio loudness normalization to minus 14 LUFS illustration">
+  <style><![CDATA[
+    .anm-b1 { animation: anm-l1 3.2s ease-in-out infinite; transform-origin: 36px 72px; }
+    .anm-b2 { animation: anm-l2 3.2s ease-in-out infinite; transform-origin: 54px 72px; }
+    .anm-b3 { animation: anm-l3 3.2s ease-in-out infinite; transform-origin: 72px 72px; }
+    .anm-b4 { animation: anm-l4 3.2s ease-in-out infinite; transform-origin: 90px 72px; }
+    .anm-b5 { animation: anm-l5 3.2s ease-in-out infinite; transform-origin: 108px 72px; }
+    .anm-b6 { animation: anm-l6 3.2s ease-in-out infinite; transform-origin: 126px 72px; }
+    .anm-b7 { animation: anm-l7 3.2s ease-in-out infinite; transform-origin: 144px 72px; }
+    .anm-badge { animation: anm-bob 3.2s ease-in-out infinite; }
+    @keyframes anm-l1 { 0%, 100% { transform: scaleY(0.55); } 48%, 74% { transform: scaleY(1); } }
+    @keyframes anm-l2 { 0%, 100% { transform: scaleY(1.42); } 48%, 74% { transform: scaleY(1); } }
+    @keyframes anm-l3 { 0%, 100% { transform: scaleY(0.68); } 48%, 74% { transform: scaleY(1); } }
+    @keyframes anm-l4 { 0%, 100% { transform: scaleY(1.36); } 48%, 74% { transform: scaleY(1); } }
+    @keyframes anm-l5 { 0%, 100% { transform: scaleY(0.48); } 48%, 74% { transform: scaleY(1); } }
+    @keyframes anm-l6 { 0%, 100% { transform: scaleY(1.28); } 48%, 74% { transform: scaleY(1); } }
+    @keyframes anm-l7 { 0%, 100% { transform: scaleY(0.64); } 48%, 74% { transform: scaleY(1); } }
+    @keyframes anm-bob { 0%, 100% { transform: translateY(0); } 48%, 74% { transform: translateY(-2px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle accents -->
+  <circle cx="198" cy="18" r="2.6" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <path d="M188 76h7M191.5 72.5v7" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Main VU meter frame + offset shadow -->
+  <rect x="23" y="16" width="136" height="66" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="20" y="13" width="136" height="66" rx="5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Inner guide lines -->
+  <line x1="26" y1="26" x2="150" y2="26" stroke="var(--sv-tint, #eed9bf)" stroke-width="1.6"/>
+  <line x1="26" y1="57" x2="150" y2="57" stroke="var(--sv-tint, #eed9bf)" stroke-width="1.6"/>
+
+  <!-- 7 Chunky Neo-Brutalist EQ bars leveling to y=42 (height=30px) -->
+  <g stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linejoin="round">
+    <rect class="anm-b1" x="30" y="42" width="12" height="30" rx="2" fill="var(--sv-tint-2, #d8e7ef)"/>
+    <rect class="anm-b2" x="48" y="42" width="12" height="30" rx="2" fill="var(--sv-accent, #d95d24)"/>
+    <rect class="anm-b3" x="66" y="42" width="12" height="30" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
+    <rect class="anm-b4" x="84" y="42" width="12" height="30" rx="2" fill="var(--sv-accent, #d95d24)"/>
+    <rect class="anm-b5" x="102" y="42" width="12" height="30" rx="2" fill="var(--sv-tint-2, #d8e7ef)"/>
+    <rect class="anm-b6" x="120" y="42" width="12" height="30" rx="2" fill="var(--sv-accent, #d95d24)"/>
+    <rect class="anm-b7" x="138" y="42" width="12" height="30" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
+  </g>
+
+  <!-- Meter floor line -->
+  <line x1="25" y1="72" x2="151" y2="72" stroke="var(--sv-ink, #2f2822)" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Target horizon line (-14 LUFS) -->
+  <line x1="16" y1="42" x2="162" y2="42" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="5 3.5" stroke-linecap="round"/>
+  <circle cx="16" cy="42" r="3" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+
+  <!-- Chunky -14 LUFS badge -->
+  <g class="anm-badge">
+    <rect x="165" y="30" width="44" height="28" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="162" y="27" width="44" height="28" rx="4" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <text x="184" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">-14</text>
+    <text x="184" y="50" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">LUFS</text>
+  </g>
+</svg>

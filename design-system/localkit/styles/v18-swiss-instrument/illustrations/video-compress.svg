@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Video compression CRF press schematic">
+  <style><![CDATA[
+    .vcm-l { animation: vcm-press-l 2.8s ease-in-out infinite; }
+    .vcm-r { animation: vcm-press-r 2.8s ease-in-out infinite; }
+    .vcm-core { transform-box: fill-box; transform-origin: center; animation: vcm-sqz 2.8s ease-in-out infinite; }
+    @keyframes vcm-press-l {
+      0%, 100% { transform: translateX(0); }
+      50%, 68% { transform: translateX(4.5px); }
+    }
+    @keyframes vcm-press-r {
+      0%, 100% { transform: translateX(0); }
+      50%, 68% { transform: translateX(-4.5px); }
+    }
+    @keyframes vcm-sqz {
+      0%, 100% { transform: scaleX(1); }
+      50%, 68% { transform: scaleX(0.91); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Outer instrument faceplate -->
+  <rect x="3" y="3" width="214" height="90" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <!-- 4 corner registration crosshairs -->
+  <path d="M6.2 8h3.6M8 6.2v3.6M210.2 8h3.6M212 6.2v3.6M6.2 88h3.6M8 86.2v3.6M210.2 88h3.6M212 86.2v3.6" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square"/>
+
+  <!-- Top telemetry header -->
+  <text x="15" y="19.5" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="700" fill="var(--sv-muted, #6a6862)">H.264 / CRF</text>
+  <rect x="92" y="11.5" width="36" height="11.5" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <text x="110" y="19.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="700" fill="var(--sv-ink, #121212)">-68%</text>
+  <rect x="169" y="11.5" width="36" height="11.5" rx="2" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.1"/>
+  <text x="187" y="19.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="700" fill="var(--sv-ink, #121212)">CRF 23</text>
+
+  <!-- Uncompressed source ghost boundary -->
+  <rect x="46" y="27" width="128" height="39" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1" stroke-dasharray="3.5 2.5"/>
+  <!-- Corner dimension brackets on ghost frame -->
+  <path d="M46 33v-6h6M174 33v-6h-6M46 60v6h6M174 60v6h-6" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <text x="51" y="36" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-muted, #6a6862)">184MB</text>
+  <text x="169" y="61" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-muted, #6a6862)">RAW</text>
+
+  <!-- Left mechanical press jaw -->
+  <g class="vcm-l">
+    <rect x="15" y="33" width="15" height="27" rx="2" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <path d="M19.5 39v15M23 39v15M26.5 39v15" stroke="var(--sv-ink, #121212)" stroke-width="1" stroke-linecap="round"/>
+    <line x1="30" y1="46.5" x2="66" y2="46.5" stroke="var(--sv-ink, #121212)" stroke-width="1.5"/>
+    <path d="M61 42l5.5 4.5-5.5 4.5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right mechanical press jaw -->
+  <g class="vcm-r">
+    <rect x="190" y="33" width="15" height="27" rx="2" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <path d="M194.5 39v15M198 39v15M201.5 39v15" stroke="var(--sv-ink, #121212)" stroke-width="1" stroke-linecap="round"/>
+    <line x1="190" y1="46.5" x2="154" y2="46.5" stroke="var(--sv-ink, #121212)" stroke-width="1.5"/>
+    <path d="M159 42l-5.5 4.5 5.5 4.5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- ONE signal-orange focal accent: dense compressed MP4 block -->
+  <g class="vcm-core">
+    <rect x="81" y="31" width="58" height="31" rx="3" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.45"/>
+    <!-- Inner corner calibration marks -->
+    <path d="M85 37v-2h2M135 37v-2h-2M85 56v2h2M135 56v2h-2" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="1.1"/>
+    <path d="M91 40.5l6.5 4.2-6.5 4.2z" fill="var(--sv-on-accent, #121212)"/>
+    <text x="115" y="47.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="800" fill="var(--sv-on-accent, #121212)">MP4</text>
+    <text x="110" y="57.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-on-accent, #121212)">58 MB OPT</text>
+  </g>
+
+  <!-- Bottom calibrated CRF linear fader -->
+  <text x="16" y="79.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">LO</text>
+  <text x="204" y="79.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">HI</text>
+  <line x1="30" y1="77.5" x2="190" y2="77.5" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <path d="M30 75v5M46 76v3M62 75v5M78 76v3M94 75v5M110 75v5M126 75v5M142 76v3M158 75v5M174 76v3M190 75v5" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <!-- Machined fader thumb -->
+  <rect x="116" y="73" width="14" height="9" rx="1.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+  <line x1="123" y1="74.5" x2="123" y2="80.5" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Video trim and cut timeline illustration">
+  <style><![CDATA[
+    .vtc-hl { animation: vtc-squeeze 3.4s ease-in-out infinite; transform-origin: 110px 52px; }
+    .vtc-l { animation: vtc-in-l 3.4s ease-in-out infinite; }
+    .vtc-r { animation: vtc-in-r 3.4s ease-in-out infinite; }
+    .vtc-snip { animation: vtc-cut 3.4s ease-in-out infinite; transform-origin: 64px 20px; }
+    @keyframes vtc-in-l { 0%, 100% { transform: translateX(-4px); } 48%, 68% { transform: translateX(3px); } }
+    @keyframes vtc-in-r { 0%, 100% { transform: translateX(4px); } 48%, 68% { transform: translateX(-3px); } }
+    @keyframes vtc-squeeze { 0%, 100% { transform: scaleX(1.06); } 48%, 68% { transform: scaleX(0.94); } }
+    @keyframes vtc-cut {
+      0%, 30%, 100% { transform: rotate(0deg); }
+      46% { transform: rotate(-16deg); }
+      58% { transform: rotate(4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle accents -->
+  <g stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round">
+    <path d="M18 16h8M22 12v8"/>
+    <path d="M196 18h6M199 15v6"/>
+  </g>
+  <rect x="188" y="81" width="16" height="4" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+
+  <!-- Bottom ruler ticks -->
+  <path d="M24 84v-5M46 84v-3M68 84v-5M90 84v-3M110 84v-6M130 84v-3M152 84v-5M174 84v-3" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Full filmstrip base + offset shadow -->
+  <rect x="21" y="37" width="184" height="36" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="18" y="34" width="184" height="36" rx="4" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Trimmed outer frames (left & right) -->
+  <g fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.4">
+    <rect x="25" y="43" width="16" height="18" rx="2"/>
+    <rect x="44" y="43" width="14" height="18" rx="2"/>
+    <rect x="162" y="43" width="14" height="18" rx="2"/>
+    <rect x="179" y="43" width="16" height="18" rx="2"/>
+  </g>
+  <!-- Outer sprocket holes -->
+  <path d="M24 38.5h32M164 38.5h32M24 65.5h32M164 65.5h32" stroke="var(--sv-ink, #2f2822)" stroke-width="2.6" stroke-dasharray="5 5"/>
+
+  <!-- Kept middle segment -->
+  <g class="vtc-hl">
+    <rect x="64" y="31" width="92" height="42" rx="4" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M70 36h80M70 68h80" stroke="var(--sv-ink, #2f2822)" stroke-width="2.6" stroke-dasharray="5 5"/>
+    <g fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6">
+      <rect x="70" y="41" width="23" height="22" rx="2"/>
+      <rect x="98.5" y="41" width="23" height="22" rx="2"/>
+      <rect x="127" y="41" width="23" height="22" rx="2"/>
+    </g>
+    <path d="M107 47.5l7.5 4.5-7.5 4.5z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Left handle + scissors -->
+  <g class="vtc-l">
+    <rect x="60" y="27" width="8" height="50" rx="2.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <line x1="64" y1="36" x2="64" y2="68" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="vtc-snip">
+      <circle cx="58.5" cy="14" r="4" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+      <circle cx="69.5" cy="14" r="4" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+      <path d="M61 17.5l6.5 9M67 17.5l-6.5 9" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Right handle + CUT pill -->
+  <g class="vtc-r">
+    <rect x="152" y="27" width="8" height="50" rx="2.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <line x1="156" y1="36" x2="156" y2="68" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="142" y="10" width="32" height="14" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="140" y="8" width="32" height="14" rx="3" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <text x="156" y="18.2" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="var(--sv-ink, #2f2822)">CUT</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Extract audio from video and convert to WAV or MP3 illustration">
+  <style><![CDATA[
+    .ace-arr { animation: ace-pull 2.8s ease-in-out infinite; }
+    .ace-b1 { animation: ace-eq 2.6s ease-in-out infinite; transform-origin: 147px 48px; }
+    .ace-b2 { animation: ace-eq 2.6s ease-in-out 0.2s infinite; transform-origin: 156px 48px; }
+    .ace-b3 { animation: ace-eq 2.6s ease-in-out 0.4s infinite; transform-origin: 165px 48px; }
+    .ace-b4 { animation: ace-eq 2.6s ease-in-out 0.15s infinite; transform-origin: 174px 48px; }
+    .ace-b5 { animation: ace-eq 2.6s ease-in-out 0.35s infinite; transform-origin: 183px 48px; }
+    @keyframes ace-pull { 0%, 100% { transform: translateX(-2.5px); } 50% { transform: translateX(3.5px); } }
+    @keyframes ace-eq { 0%, 100% { transform: scaleY(0.65); } 50% { transform: scaleY(1.12); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle accents -->
+  <circle cx="22" cy="18" r="2.6" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <path d="M196 76h7M199.5 72.5v7" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Left video frame block + offset shadow -->
+  <rect x="23" y="24" width="66" height="52" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="20" y="21" width="66" height="52" rx="5" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M26 26.5h54M26 67.5h54" stroke="var(--sv-ink, #2f2822)" stroke-width="2.6" stroke-dasharray="5 5"/>
+  <rect x="28" y="32" width="50" height="30" rx="2.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <path d="M48 40l12 7-12 7z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Extraction arrow badge -->
+  <g class="ace-arr">
+    <path d="M94 47h24M112 40l7 7-7 7" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right extracted audio card + offset shadow -->
+  <rect x="131" y="24" width="72" height="52" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="128" y="21" width="72" height="52" rx="5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Inner waveform screen -->
+  <rect x="135" y="28" width="58" height="27" rx="3" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <!-- Vertical EQ bars -->
+  <g stroke="var(--sv-ink, #2f2822)" stroke-width="1.2">
+    <rect class="ace-b1" x="143.5" y="36" width="5" height="12" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
+    <rect class="ace-b2" x="152.5" y="32" width="5" height="20" rx="2" fill="var(--sv-accent, #d95d24)"/>
+    <rect class="ace-b3" x="161.5" y="34" width="5" height="16" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
+    <rect class="ace-b4" x="170.5" y="31" width="5" height="22" rx="2" fill="var(--sv-accent, #d95d24)"/>
+    <rect class="ace-b5" x="179.5" y="37" width="5" height="10" rx="2" fill="var(--sv-accent-soft, #f2c395)"/>
+  </g>
+
+  <!-- WAV/MP3 stamp label inside bottom -->
+  <rect x="142" y="59" width="44" height="10" rx="2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3"/>
+  <text x="164" y="66.7" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">WAV / MP3</text>
+
+  <!-- Musical note badge overlapping top-left of card -->
+  <circle cx="131" cy="21" r="9.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+  <path d="M129.5 23.5v-7l5.5-1.5v7" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="24" r="1.9" fill="var(--sv-on-accent, #fcf9f2)"/>
+  <circle cx="133.5" cy="22.5" r="1.9" fill="var(--sv-on-accent, #fcf9f2)"/>
+</svg>

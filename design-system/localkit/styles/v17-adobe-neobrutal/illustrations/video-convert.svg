@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Video format converter MKV to MP4 illustration">
+  <style><![CDATA[
+    .vcv-l { animation: vcv-bob-l 3s ease-in-out infinite; }
+    .vcv-r { animation: vcv-bob-r 3s ease-in-out infinite; }
+    .vcv-arr { animation: vcv-nudge 3s ease-in-out infinite; }
+    @keyframes vcv-bob-l { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    @keyframes vcv-bob-r { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+    @keyframes vcv-nudge { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle accents -->
+  <g stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round">
+    <path d="M18 76h8M22 72v8"/>
+    <path d="M198 16v8M194 20h8"/>
+  </g>
+  <rect x="104" y="13" width="12" height="5" rx="1" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <circle cx="110" cy="80" r="3" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+
+  <!-- Left block: MKV -->
+  <g class="vcv-l">
+    <rect x="23" y="25" width="66" height="48" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="20" y="22" width="66" height="48" rx="5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M20 27a5 5 0 0 1 5-5h56a5 5 0 0 1 5 5v9H20z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M27 29h52" stroke="var(--sv-ink, #2f2822)" stroke-width="3" stroke-dasharray="5 5"/>
+    <rect x="29" y="43" width="48" height="19" rx="2.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <text x="53" y="56.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--sv-ink, #2f2822)">MKV</text>
+  </g>
+
+  <!-- Center swap arrow badge -->
+  <g class="vcv-arr">
+    <circle cx="112" cy="49" r="14" fill="var(--sv-shadow, #3d342c)"/>
+    <circle cx="110" cy="46" r="14" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <path d="M103 43h13M112.5 39l4 4-4 4" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M117 50h-13M107.5 46.5l-4 3.5 4 3.5" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right block: MP4 -->
+  <g class="vcv-r">
+    <rect x="137" y="25" width="66" height="48" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="134" y="22" width="66" height="48" rx="5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M134 27a5 5 0 0 1 5-5h56a5 5 0 0 1 5 5v9h-66z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M141 29h52" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="3" stroke-dasharray="5 5"/>
+    <rect x="143" y="43" width="48" height="19" rx="2.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <text x="167" y="56.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="var(--sv-ink, #2f2822)">MP4</text>
+  </g>
+</svg>

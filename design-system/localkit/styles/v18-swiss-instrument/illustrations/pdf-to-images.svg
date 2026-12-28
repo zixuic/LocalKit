@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="PDF to PNG and JPG images technical schematic">
+  <style><![CDATA[
+    .pti-scan { animation: pti-sweep 3.2s cubic-bezier(.4,0,.2,1) infinite; }
+    .pti-f1 { animation: pti-fan-up 3.2s cubic-bezier(.4,0,.2,1) infinite; }
+    .pti-f3 { animation: pti-fan-dn 3.2s cubic-bezier(.4,0,.2,1) infinite; }
+    @keyframes pti-sweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.9; }
+      50% { transform: translateY(24px); opacity: 1; }
+    }
+    @keyframes pti-fan-up {
+      0%, 16%, 100% { transform: translate(0px, 0px); }
+      50%, 68% { transform: translate(3px, -2px); }
+    }
+    @keyframes pti-fan-dn {
+      0%, 16%, 100% { transform: translate(0px, 0px); }
+      50%, 68% { transform: translate(3px, 2px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Outer instrument plate -->
+  <rect x="5.5" y="4.5" width="209" height="87" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+
+  <!-- 4 corner registration ticks -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M10.5 13.5v-4h4M209.5 13.5v-4h-4M10.5 82.5v4h4M209.5 82.5v4h-4"/>
+  </g>
+
+  <!-- Top datum labels -->
+  <text x="19" y="15.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">SRC // PDF</text>
+  <text x="103" y="15.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-ink, #121212)">RASTER 300 DPI</text>
+  <text x="201" y="15.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">PNG · JPG</text>
+
+  <!-- Source A4 PDF document (left) -->
+  <path d="M21 22h42l9 9v47H21z" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M63 22v9h9z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linejoin="round"/>
+  <rect x="26" y="27" width="22" height="9.5" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="37" y="34" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" fill="var(--sv-ink, #121212)">PDF</text>
+  <!-- Page schematic content -->
+  <rect x="26" y="41" width="40" height="15" rx="1" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9"/>
+  <path d="M28 54l10-8 8 6 6-4 12 6" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="58" cy="45.5" r="2.2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <line x1="26" y1="62" x2="64" y2="62" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="26" y1="67" x2="57" y2="67" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1"/>
+  <line x1="26" y1="72" x2="51" y2="72" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1"/>
+  <!-- Sweeping optical scanline -->
+  <line class="pti-scan" x1="23" y1="42" x2="70" y2="42" stroke="var(--sv-ink, #121212)" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+  <!-- Dotted raster fan signal bus -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1" stroke-dasharray="2.5 2.5">
+    <path d="M72 50h12"/>
+    <path d="M118 45L135 32"/>
+    <path d="M118 50h17"/>
+    <path d="M118 55L135 68"/>
+  </g>
+  <!-- Micro arrowheads -->
+  <g fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 30.5l3.5 1.3-1.4 3.4"/>
+    <path d="M132.5 47.8l3 2.2-3 2.2"/>
+    <path d="M132 69.5l3.5-1.3-1.4-3.4"/>
+  </g>
+
+  <!-- Central optical rasterizer node (ONE signal-orange focal accent) -->
+  <rect x="85" y="38.5" width="32" height="23" rx="2.5" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <!-- Viewfinder corner ticks inside orange node -->
+  <path d="M88.5 43.5v-2h2M113.5 43.5v-2h-2M88.5 56.5v2h2M113.5 56.5v2h-2" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="0.9"/>
+  <text x="101" y="52.4" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.2" font-weight="800" letter-spacing="0.6" fill="var(--sv-on-accent, #121212)">PNG</text>
+
+  <!-- Right contact-sheet image frames -->
+  <!-- Frame 01 (top) -->
+  <g class="pti-f1">
+    <rect x="139" y="21" width="58" height="18" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+    <rect x="142.5" y="24" width="21" height="12" rx="1" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+    <path d="M144 34.5l5.5-5 4 3.5 3-2.5 5.5 4" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1" stroke-linejoin="round"/>
+    <text x="168" y="29.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-ink, #121212)">01.PNG</text>
+    <text x="168" y="35.5" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="600" fill="var(--sv-muted, #6a6862)">2480PX</text>
+  </g>
+
+  <!-- Frame 02 (middle) -->
+  <g>
+    <rect x="139" y="42" width="58" height="18" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <rect x="142.5" y="45" width="21" height="12" rx="1" fill="var(--sv-accent-soft, #ffd2bf)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+    <circle cx="158" cy="48.8" r="1.7" fill="var(--sv-ink, #121212)"/>
+    <path d="M144 55.5l6-5.5 5 4 3-2 4 3.5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1" stroke-linejoin="round"/>
+    <text x="168" y="50.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-ink, #121212)">02.PNG</text>
+    <text x="168" y="56.5" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="600" fill="var(--sv-muted, #6a6862)">2480PX</text>
+  </g>
+
+  <!-- Frame 03 (bottom) -->
+  <g class="pti-f3">
+    <rect x="139" y="63" width="58" height="18" rx="2" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+    <rect x="142.5" y="66" width="21" height="12" rx="1" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+    <path d="M144 76.5l5-4.5 4.5 3.5 3.5-3 5 4" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1" stroke-linejoin="round"/>
+    <text x="168" y="71.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" fill="var(--sv-ink, #121212)">03.JPG</text>
+    <text x="168" y="77.5" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="600" fill="var(--sv-muted, #6a6862)">92% Q</text>
+  </g>
+</svg>

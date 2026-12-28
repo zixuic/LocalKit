@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Binary and text card encoding into Base64 strip">
+  <style><![CDATA[
+    .b64-bit-a { animation: b64-flash 2.8s ease-in-out infinite 0s; }
+    .b64-bit-b { animation: b64-flash 2.8s ease-in-out infinite 0.5s; }
+    .b64-pkt { animation: b64-glide 2.8s ease-in-out infinite; }
+    .b64-strip { animation: b64-hop 2.8s ease-in-out infinite; }
+    @keyframes b64-flash {
+      0%, 100% { opacity: 0.65; }
+      45% { opacity: 1; }
+    }
+    @keyframes b64-glide {
+      0% { transform: translateX(0px); opacity: 0; }
+      18% { opacity: 1; }
+      78% { opacity: 1; }
+      100% { transform: translateX(36px); opacity: 0; }
+    }
+    @keyframes b64-hop {
+      0%, 100% { transform: translateY(0px); }
+      55% { transform: translateY(-2px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1.5" y="1.5" width="217" height="93" rx="6" fill="var(--sv-bg, #f5e9d6)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+  <rect x="8" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="8" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <!-- Left chunky A / binary card -->
+  <rect x="18" y="21" width="66" height="60" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="15" y="18" width="66" height="60" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M15 22a4 4 0 0 1 4-4h58a4 4 0 0 1 4 4v11H15z" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <text x="48" y="28.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="800" fill="var(--sv-ink, #2f2822)">BIN / TXT</text>
+  <!-- Chunky A keycap -->
+  <rect x="23.5" y="40.5" width="23" height="31" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="21.5" y="38.5" width="23" height="31" rx="3" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="33" y="59.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="var(--sv-ink, #2f2822)">A</text>
+  <!-- Binary tiles -->
+  <g class="b64-bit-a">
+    <rect x="50" y="39" width="24" height="14" rx="2" fill="var(--sv-ink, #2f2822)"/>
+    <text x="62" y="49.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">01</text>
+  </g>
+  <g class="b64-bit-b">
+    <rect x="50" y="56" width="24" height="14" rx="2" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+    <text x="62" y="66.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="800" fill="var(--sv-ink, #2f2822)">10</text>
+  </g>
+  <!-- Encode / Decode arrows -->
+  <path d="M87 40h34l-5-5M121 40l-5 5" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124 58H90l5-5M90 58l5 5" fill="none" stroke="var(--sv-muted, #7a6d60)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect class="b64-pkt" x="85" y="45" width="9" height="8" rx="1.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <!-- Right B64 badge strip card -->
+  <g class="b64-strip">
+    <rect x="136" y="25" width="70" height="54" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="133" y="22" width="70" height="54" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Overlapping B64 badge -->
+    <rect x="142" y="15" width="34" height="14" rx="2.5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="140" y="13" width="34" height="14" rx="2.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+    <text x="157" y="23" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">B64</text>
+    <!-- Encoded output strip -->
+    <rect x="141" y="36" width="54" height="22" rx="3" fill="var(--sv-ink, #2f2822)"/>
+    <text x="168" y="51.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="800" letter-spacing="1" fill="var(--sv-on-accent, #fcf9f2)">SGVs</text>
+    <rect x="141" y="63" width="22" height="6" rx="1.5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+    <rect x="167" y="63" width="14" height="6" rx="1.5" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+    <text x="189" y="68.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8" font-weight="800" fill="var(--sv-ink, #2f2822)">==</text>
+  </g>
+</svg>

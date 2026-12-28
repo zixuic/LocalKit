@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Ilustrasi perekam layar desktop dengan lencana REC dan meter audio mikrofon">
+  <style><![CDATA[
+    .mrec-dot { animation: mrec-pulse 1.5s ease-in-out infinite; transform-origin: 41px 29px; }
+    .mrec-b1 { animation: mrec-bar-a 1.8s ease-in-out infinite; transform-origin: 173px 73px; }
+    .mrec-b2 { animation: mrec-bar-b 1.5s ease-in-out infinite; transform-origin: 183px 73px; }
+    .mrec-b3 { animation: mrec-bar-c 2.0s ease-in-out infinite; transform-origin: 193px 73px; }
+    .mrec-wave { animation: mrec-scan 2.6s ease-in-out infinite; }
+    @keyframes mrec-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.84); }
+    }
+    @keyframes mrec-bar-a {
+      0%, 100% { transform: scaleY(0.55); }
+      50% { transform: scaleY(1); }
+    }
+    @keyframes mrec-bar-b {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.45); }
+    }
+    @keyframes mrec-bar-c {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(0.92); }
+    }
+    @keyframes mrec-scan {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(8px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle drafting accents -->
+  <path d="M12 18h6M15 15v6" stroke="var(--sv-muted, #64748b)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="206" cy="16" r="2.6" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.4"/>
+
+  <!-- Desktop monitor shadow (+3,+3) -->
+  <rect x="27" y="16" width="122" height="63" rx="6" fill="var(--sv-shadow, #cbd8ec)"/>
+  <rect x="73" y="79" width="30" height="8" rx="1.5" fill="var(--sv-shadow, #cbd8ec)"/>
+  <rect x="61" y="86" width="54" height="6" rx="3" fill="var(--sv-shadow, #cbd8ec)"/>
+
+  <!-- Monitor stand -->
+  <rect x="70" y="76" width="30" height="8" rx="1.5" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="58" y="83" width="54" height="6" rx="3" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Desktop monitor bezel -->
+  <rect x="24" y="13" width="122" height="63" rx="6" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Inner screen viewport -->
+  <rect x="30" y="19" width="110" height="51" rx="3" fill="var(--sv-bg, #f4f8ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.6"/>
+
+  <!-- Screen capture crop marks -->
+  <path d="M36 42v21h10M124 63h10V42" fill="none" stroke="var(--sv-accent, #1473e6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Pulsing REC badge inside screen -->
+  <rect x="35" y="23" width="34" height="12" rx="3" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5"/>
+  <circle class="mrec-dot" cx="41" cy="29" r="3" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1"/>
+  <text x="55" y="31.8" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.2" font-weight="800" fill="var(--sv-ink, #1e293b)">REC</text>
+
+  <!-- Timer pill in viewport -->
+  <rect x="98" y="23" width="37" height="12" rx="3" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.4"/>
+  <text x="116.5" y="31.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="var(--sv-ink, #1e293b)">01:24</text>
+
+  <!-- Screen capture wireframe content bars -->
+  <rect x="44" y="43" width="60" height="5" rx="1.5" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.2"/>
+  <rect class="mrec-wave" x="44" y="52" width="44" height="5" rx="1.5" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.2"/>
+  <circle cx="117" cy="50" r="6" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5"/>
+  <path d="M115.2 47.4l4.4 2.6-4.4 2.6z" fill="var(--sv-accent, #1473e6)"/>
+
+  <!-- Side microphone & audio meter card shadow (+3,+3) -->
+  <rect x="163" y="22" width="44" height="63" rx="6" fill="var(--sv-shadow, #cbd8ec)"/>
+
+  <!-- Side microphone & audio meter card -->
+  <rect x="160" y="19" width="44" height="63" rx="6" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Chunky microphone icon -->
+  <rect x="176" y="25" width="12" height="16" rx="6" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.8"/>
+  <path d="M172 35a10 10 0 0 0 20 0M182 45v5M177 50h10" fill="none" stroke="var(--sv-ink, #1e293b)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Microphone level meter bars -->
+  <rect x="168" y="56" width="28" height="19" rx="2.5" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.4"/>
+  <rect class="mrec-b1" x="171" y="61" width="5" height="12" rx="1" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.1"/>
+  <rect class="mrec-b2" x="179.5" y="59" width="5" height="14" rx="1" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.1"/>
+  <rect class="mrec-b3" x="188" y="62" width="5" height="11" rx="1" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.1"/>
+</svg>

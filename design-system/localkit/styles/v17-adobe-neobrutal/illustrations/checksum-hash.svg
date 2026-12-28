@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Checksum and SHA-256 hash verification">
+  <style><![CDATA[
+    .ch-blk-1 { animation: ch-send 2.8s ease-in-out infinite 0s; }
+    .ch-blk-2 { animation: ch-send 2.8s ease-in-out infinite 0.55s; }
+    .ch-blk-3 { animation: ch-send 2.8s ease-in-out infinite 1.1s; }
+    .ch-dig-a { animation: ch-step 2.8s ease-in-out infinite 0.15s; }
+    .ch-dig-b { animation: ch-step 2.8s ease-in-out infinite 0.55s; }
+    .ch-dig-c { animation: ch-step 2.8s ease-in-out infinite 0.95s; }
+    .ch-seal { transform-box: fill-box; transform-origin: center; animation: ch-stamp 2.8s ease-in-out infinite; }
+    .ch-ring { transform-box: fill-box; transform-origin: center; animation: ch-echo 2.8s ease-in-out infinite; }
+    @keyframes ch-send {
+      0% { transform: translateX(0px); opacity: 0; }
+      18% { opacity: 1; }
+      72% { opacity: 1; }
+      100% { transform: translateX(34px); opacity: 0; }
+    }
+    @keyframes ch-step {
+      0%, 100% { opacity: 0.45; }
+      45% { opacity: 1; }
+    }
+    @keyframes ch-stamp {
+      0%, 66%, 100% { transform: scale(1); }
+      38% { transform: scale(1.08); }
+    }
+    @keyframes ch-echo {
+      0%, 18% { transform: scale(0.9); opacity: 0; }
+      44% { opacity: 0.9; }
+      86%, 100% { transform: scale(1.32); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1.5" y="1.5" width="217" height="93" rx="6" fill="var(--sv-bg, #f5e9d6)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+  <rect x="8" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="8" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <!-- File card shadow + body -->
+  <path d="M17 22h28l14 14v40H17z" fill="var(--sv-shadow, #3d342c)"/>
+  <path d="M14 19h28l14 14v40H14z" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 19v14h14z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="21" y="40" width="20" height="5" rx="1" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <rect x="21" y="50" width="28" height="4" rx="1" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <rect x="21" y="59" width="22" height="4" rx="1" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <!-- Hash stream rails -->
+  <line x1="59" y1="41" x2="95" y2="41" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <line x1="59" y1="55" x2="95" y2="55" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <rect class="ch-blk-1" x="56" y="43.5" width="9" height="9" rx="1.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <rect class="ch-blk-2" x="56" y="44.5" width="7" height="7" rx="1.5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <rect class="ch-blk-3" x="56" y="44.5" width="7" height="7" rx="1.5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <!-- SHA-256 card shadow + body -->
+  <rect x="101" y="27" width="82" height="48" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="98" y="24" width="82" height="48" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M98 28a4 4 0 0 1 4-4h74a4 4 0 0 1 4 4v13H98z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="104" y="27.5" width="46" height="10" rx="2" fill="var(--sv-ink, #2f2822)"/>
+  <text x="127" y="34.8" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.8" font-weight="800" letter-spacing="0.4" fill="var(--sv-on-accent, #fcf9f2)">SHA-256</text>
+  <rect x="155" y="30.5" width="7" height="4" rx="1" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <rect class="ch-dig-a" x="105" y="47" width="21" height="7" rx="1.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+  <rect class="ch-dig-b" x="130" y="47" width="16" height="7" rx="1.5" fill="var(--sv-ink, #2f2822)"/>
+  <rect class="ch-dig-c" x="150" y="47" width="18" height="7" rx="1.5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+  <rect x="105" y="58.5" width="28" height="6" rx="1.5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <rect x="137" y="58.5" width="22" height="6" rx="1.5" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <!-- Bold Checkmark Seal -->
+  <circle class="ch-ring" cx="187" cy="48" r="15" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.2"/>
+  <g class="ch-seal">
+    <circle cx="190" cy="51" r="14.5" fill="var(--sv-shadow, #3d342c)"/>
+    <circle cx="187" cy="48" r="14.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <path d="M180.5 48.2l4.3 4.3 9-9" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

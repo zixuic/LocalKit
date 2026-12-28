@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Structured data format converter for JSON, YAML, and CSV">
+  <style><![CDATA[
+    .dft-row { animation: dft-scan 3.2s ease-in-out infinite; }
+    .dft-pulse { animation: dft-hop 2.8s ease-in-out infinite; }
+    @keyframes dft-scan {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(18px); }
+    }
+    @keyframes dft-hop {
+      0%, 100% { transform: translateX(-2px); opacity: 0.7; }
+      50% { transform: translateX(2px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Outer instrument plate -->
+  <rect x="1.5" y="1.5" width="217" height="93" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 11V6.5H11M209 6.5h4.5V11M6.5 85v4.5H11M209 89.5h4.5V85"/>
+  </g>
+
+  <!-- Top chassis rail -->
+  <text x="14" y="12.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">SCHEMA TRANSCODER</text>
+  <text x="206" y="12.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="var(--sv-muted, #6a6862)">JSON · YAML · CSV</text>
+
+  <!-- Left JSON Source Schema Card -->
+  <rect x="14" y="17" width="70" height="65" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="14" y1="29" x2="84" y2="29" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+  <rect x="18.5" y="19.8" width="24" height="6.8" rx="1.2" fill="var(--sv-ink, #121212)"/>
+  <text x="30.5" y="25" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="800" fill="var(--sv-card, #f8f7f3)">JSON</text>
+  <text x="79" y="25" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">IN</text>
+
+  <!-- JSON Brace & Key/Value schematic -->
+  <text x="19" y="40.5" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="800" fill="var(--sv-ink, #121212)">{</text>
+  <rect x="27" y="36" width="16" height="4.5" rx="0.8" fill="var(--sv-ink, #121212)"/>
+  <text x="45" y="40" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="800" fill="var(--sv-muted, #6a6862)">:</text>
+  <rect x="50" y="36" width="26" height="4.5" rx="0.8" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+
+  <rect x="27" y="46" width="21" height="4.5" rx="0.8" fill="var(--sv-ink, #121212)"/>
+  <text x="50" y="50" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="800" fill="var(--sv-muted, #6a6862)">:</text>
+  <rect x="55" y="46" width="19" height="4.5" rx="0.8" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+
+  <rect x="27" y="56" width="14" height="4.5" rx="0.8" fill="var(--sv-ink, #121212)"/>
+  <text x="43" y="60" font-family="ui-monospace, Consolas, monospace" font-size="6" font-weight="800" fill="var(--sv-muted, #6a6862)">:</text>
+  <rect x="48" y="56" width="28" height="4.5" rx="0.8" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="0.9"/>
+
+  <text x="19" y="72.5" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="800" fill="var(--sv-ink, #121212)">}</text>
+  <text x="79" y="76" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">TREE</text>
+
+  <!-- Center bidirectional bus rails -->
+  <line x1="84" y1="44" x2="136" y2="44" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <line x1="84" y1="54" x2="136" y2="54" stroke="var(--sv-muted, #6a6862)" stroke-width="1.1" stroke-dasharray="2 2"/>
+  <text x="110" y="29" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.4" font-weight="700" fill="var(--sv-muted, #6a6862)">PARSE</text>
+
+  <!-- ONE signal-orange focal accent: format conversion switch keycap -->
+  <rect x="93" y="35" width="34" height="28" rx="3" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+  <g class="dft-pulse" fill="none" stroke="var(--sv-on-accent, #121212)" stroke-width="1.55" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M101 44.5h18M116 41.5l3 3-3 3"/>
+    <path d="M119 53.5h-18M104 50.5l-3 3 3 3"/>
+  </g>
+  <text x="110" y="74" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-ink, #121212)">VALID</text>
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.85">
+    <path d="M94 78.5h32M94 76.5v4M110 76.5v4M126 76.5v4"/>
+  </g>
+
+  <!-- Right YAML / CSV Target Grid Panel -->
+  <rect x="136" y="17" width="70" height="65" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="136" y1="29" x2="206" y2="29" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+  <rect x="140.5" y="19.8" width="24" height="6.8" rx="1.2" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="0.85"/>
+  <text x="152.5" y="25" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="800" fill="var(--sv-ink, #121212)">YAML</text>
+  <rect x="167.5" y="19.8" width="22" height="6.8" rx="1.2" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="0.85"/>
+  <text x="178.5" y="25" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="800" fill="var(--sv-ink, #121212)">CSV</text>
+
+  <!-- Structured table grid -->
+  <rect x="141" y="34" width="60" height="37" rx="1.2" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1.05"/>
+  <!-- Header bar -->
+  <rect x="141" y="34" width="60" height="9" fill="var(--sv-ink, #121212)"/>
+  <text x="145" y="40.5" font-family="ui-monospace, Consolas, monospace" font-size="5.1" font-weight="700" fill="var(--sv-card, #f8f7f3)">KEY</text>
+  <text x="167" y="40.5" font-family="ui-monospace, Consolas, monospace" font-size="5.1" font-weight="700" fill="var(--sv-card, #f8f7f3)">VAL</text>
+  <text x="188" y="40.5" font-family="ui-monospace, Consolas, monospace" font-size="5.1" font-weight="700" fill="var(--sv-card, #f8f7f3)">TYP</text>
+
+  <!-- Animated active row scan -->
+  <rect class="dft-row" x="142" y="44" width="58" height="8" fill="var(--sv-tint-2, #d6dff5)"/>
+
+  <!-- Grid hairlines -->
+  <g stroke="var(--sv-ink, #121212)" stroke-width="0.8">
+    <line x1="163" y1="43" x2="163" y2="71"/>
+    <line x1="184" y1="43" x2="184" y2="71"/>
+    <line x1="141" y1="52.5" x2="201" y2="52.5"/>
+    <line x1="141" y1="61.5" x2="201" y2="61.5"/>
+  </g>
+  <!-- Tabular cell bars -->
+  <g stroke="var(--sv-ink, #121212)" stroke-width="1.3" stroke-linecap="square">
+    <path d="M145 48h12M167 48h11M188 48h8"/>
+    <path d="M145 57h10M167 57h13M188 57h6"/>
+    <path d="M145 66h14M167 66h9M188 66h8"/>
+  </g>
+  <text x="201" y="78" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">ROWS</text>
+</svg>

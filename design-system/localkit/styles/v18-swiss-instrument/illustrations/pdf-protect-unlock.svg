@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="PDF AES-256 lock and unlock technical schematic">
+  <style><![CDATA[
+    .ppu-shackle { animation: ppu-lift 3.4s cubic-bezier(.4,0,.2,1) infinite; }
+    .ppu-core { transform-box: fill-box; transform-origin: center; animation: ppu-turn 3.4s cubic-bezier(.4,0,.2,1) infinite; }
+    .ppu-dots { animation: ppu-mask 3.4s ease-in-out infinite; }
+    @keyframes ppu-lift {
+      0%, 20%, 66%, 100% { transform: translateY(0px); }
+      34%, 52% { transform: translateY(-5px); }
+    }
+    @keyframes ppu-turn {
+      0%, 20%, 66%, 100% { transform: rotate(0deg); }
+      34%, 52% { transform: rotate(45deg); }
+    }
+    @keyframes ppu-mask {
+      0%, 22%, 64%, 100% { opacity: 1; }
+      36%, 50% { opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Outer instrument plate -->
+  <rect x="5.5" y="4.5" width="209" height="87" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+
+  <!-- 4 corner registration ticks -->
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M10.5 13.5v-4h4M209.5 13.5v-4h-4M10.5 82.5v4h4M209.5 82.5v4h-4"/>
+  </g>
+
+  <!-- Top datum labels -->
+  <text x="19" y="15.5" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">PDF // VAULT</text>
+  <text x="167" y="15.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" letter-spacing="0.6" fill="var(--sv-ink, #121212)">AES-256</text>
+
+  <!-- Left: Protected A4 PDF document with password field -->
+  <path d="M21 22h74l10 10v48H21z" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.35" stroke-linejoin="round"/>
+  <path d="M95 22v10h10z" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.25" stroke-linejoin="round"/>
+
+  <!-- PDF header badge & content bars -->
+  <rect x="28" y="27.5" width="23" height="9.5" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="39.5" y="34.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" fill="var(--sv-ink, #121212)">PDF</text>
+  <line x1="57" y1="31" x2="87" y2="31" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+  <line x1="57" y1="35.5" x2="80" y2="35.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2"/>
+  <line x1="28" y1="43" x2="96" y2="43" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2"/>
+  <line x1="28" y1="48.5" x2="84" y2="48.5" stroke="var(--sv-muted, #6a6862)" stroke-width="1.2"/>
+
+  <!-- Recessed password entry rail -->
+  <text x="28" y="57.2" font-family="ui-monospace, Consolas, monospace" font-size="5" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">PASSKEY</text>
+  <rect x="28" y="60" width="69" height="13" rx="2" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <g class="ppu-dots" fill="var(--sv-ink, #121212)">
+    <circle cx="36.5" cy="66.5" r="2"/>
+    <circle cx="46.5" cy="66.5" r="2"/>
+    <circle cx="56.5" cy="66.5" r="2"/>
+    <circle cx="66.5" cy="66.5" r="2"/>
+    <circle cx="76.5" cy="66.5" r="2"/>
+    <circle cx="86.5" cy="66.5" r="2"/>
+  </g>
+
+  <!-- Dotted cryptographic channel bus -->
+  <line x1="105" y1="63" x2="140" y2="63" stroke="var(--sv-muted, #6a6862)" stroke-width="1.15" stroke-dasharray="2.5 2.5"/>
+  <text x="122.5" y="59" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.2" font-weight="700" fill="var(--sv-muted, #6a6862)">KEY</text>
+  <path d="M136.5 60.5l3.5 2.5-3.5 2.5" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: Precision Braun/TE machined padlock -->
+  <!-- AES-256 readout chip -->
+  <rect x="145" y="19.5" width="44" height="9.5" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <text x="167" y="26.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="800" letter-spacing="0.4" fill="var(--sv-ink, #121212)">LOCK/KEY</text>
+
+  <!-- Padlock U-shackle -->
+  <g class="ppu-shackle">
+    <path d="M155.5 48v-7.5a11.5 11.5 0 0 1 23 0V48" fill="none" stroke="var(--sv-ink, #121212)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M155.5 48v-7.5a11.5 11.5 0 0 1 23 0V48" fill="none" stroke="var(--sv-card, #f8f7f3)" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Padlock machined housing -->
+  <rect x="143" y="46" width="48" height="34" rx="3" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.45"/>
+  <!-- Corner machined fastener dots -->
+  <g fill="var(--sv-muted, #6a6862)">
+    <circle cx="147.5" cy="50.5" r="1.1"/>
+    <circle cx="186.5" cy="50.5" r="1.1"/>
+    <circle cx="147.5" cy="75.5" r="1.1"/>
+    <circle cx="186.5" cy="75.5" r="1.1"/>
+  </g>
+  <!-- Calibration ticks around rotary cylinder -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.9">
+    <line x1="167" y1="50" x2="167" y2="52.5"/>
+    <line x1="167" y1="73.5" x2="167" y2="76"/>
+    <line x1="154" y1="63" x2="156.5" y2="63"/>
+    <line x1="177.5" y1="63" x2="180" y2="63"/>
+  </g>
+
+  <!-- Rotary lock actuator core (ONE signal-orange focal accent) -->
+  <g class="ppu-core">
+    <circle cx="167" cy="63" r="9" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.35"/>
+    <circle cx="167" cy="61.2" r="2.2" fill="var(--sv-on-accent, #121212)"/>
+    <path d="M165.8 62.5h2.4l.7 4.8h-3.8z" fill="var(--sv-on-accent, #121212)"/>
+  </g>
+</svg>

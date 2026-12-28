@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Broadcast LUFS loudness normalizer meter and ceiling limiter">
+  <style><![CDATA[
+    .anm-peak1 { animation: anm-led 2.6s ease-in-out infinite 0s; }
+    .anm-peak2 { animation: anm-led 2.6s ease-in-out infinite 0.35s; }
+    .anm-peak3 { animation: anm-led 2.6s ease-in-out infinite 0.7s; }
+    .anm-fader { animation: anm-trim 3.0s ease-in-out infinite; }
+    @keyframes anm-led {
+      0%, 100% { opacity: 0.25; }
+      45%, 65% { opacity: 1; }
+    }
+    @keyframes anm-trim {
+      0%, 100% { transform: translateY(6px); }
+      50% { transform: translateY(-4px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Outer instrument plate -->
+  <rect x="1.5" y="1.5" width="217" height="93" rx="4" fill="var(--sv-bg, #eceae4)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <g fill="none" stroke="var(--sv-muted, #6a6862)" stroke-width="0.9" stroke-linecap="square">
+    <path d="M6.5 11V6.5H11M209 6.5h4.5V11M6.5 85v4.5H11M209 89.5h4.5V85"/>
+  </g>
+
+  <!-- Top chassis rail -->
+  <text x="14" y="12.5" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.6" fill="var(--sv-muted, #6a6862)">UNIT 05 · EBU R128</text>
+  <text x="206" y="12.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="var(--sv-muted, #6a6862)">TRUE PEAK</text>
+
+  <!-- Main LUFS Bargraph Meter Panel -->
+  <rect x="14" y="17" width="144" height="67" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <line x1="14" y1="28" x2="158" y2="28" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+  <text x="20" y="24.5" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="800" letter-spacing="0.5" fill="var(--sv-ink, #121212)">LOUDNESS METER</text>
+  <text x="152" y="24.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-muted, #6a6862)">STEREO</text>
+
+  <!-- Channel L and R labels -->
+  <text x="20" y="44.5" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" fill="var(--sv-ink, #121212)">L</text>
+  <text x="20" y="58.5" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" fill="var(--sv-ink, #121212)">R</text>
+
+  <!-- Recessed meter tracks -->
+  <rect x="28" y="36" width="124" height="11" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+  <rect x="28" y="50" width="124" height="11" rx="1.5" fill="var(--sv-tint, #dfddd6)" stroke="var(--sv-ink, #121212)" stroke-width="1"/>
+
+  <!-- Left channel LED segments -->
+  <g fill="var(--sv-ink, #121212)">
+    <rect x="31" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="40" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="49" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="58" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="67" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="76" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="85" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect class="anm-peak1" x="94" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect class="anm-peak2" x="103" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect class="anm-peak3" x="112" y="38.5" width="7" height="6" rx="0.8"/>
+  </g>
+  <!-- Headroom unlit segments L -->
+  <g fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.6">
+    <rect x="125" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="134" y="38.5" width="7" height="6" rx="0.8"/>
+    <rect x="143" y="38.5" width="7" height="6" rx="0.8"/>
+  </g>
+
+  <!-- Right channel LED segments -->
+  <g fill="var(--sv-ink, #121212)">
+    <rect x="31" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="40" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="49" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="58" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="67" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="76" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="85" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="94" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect class="anm-peak1" x="103" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect class="anm-peak2" x="112" y="52.5" width="7" height="6" rx="0.8"/>
+  </g>
+  <!-- Headroom unlit segments R -->
+  <g fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-muted, #6a6862)" stroke-width="0.6">
+    <rect x="125" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="134" y="52.5" width="7" height="6" rx="0.8"/>
+    <rect x="143" y="52.5" width="7" height="6" rx="0.8"/>
+  </g>
+
+  <!-- Scale ticks & labels -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.9">
+    <path d="M31 65h121M31 65v3.5M61 65v3.5M91 65v3.5M121 65v3.5M151 65v3.5"/>
+  </g>
+  <text x="31" y="75.5" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-muted, #6a6862)">-36</text>
+  <text x="61" y="75.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-muted, #6a6862)">-24</text>
+  <text x="91" y="75.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-muted, #6a6862)">-18</text>
+  <text x="121" y="75.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.4" font-weight="800" fill="var(--sv-ink, #121212)">-14</text>
+  <text x="151" y="75.5" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="5.3" font-weight="700" fill="var(--sv-muted, #6a6862)">0dB</text>
+
+  <!-- ONE signal-orange focal accent: target -14 LUFS ceiling clamp & threshold rail -->
+  <line x1="121.5" y1="33" x2="121.5" y2="64" stroke="var(--sv-accent, #ff5a1f)" stroke-width="1.6"/>
+  <rect x="97" y="21.5" width="49" height="11.5" rx="2" fill="var(--sv-accent, #ff5a1f)" stroke="var(--sv-ink, #121212)" stroke-width="1.2"/>
+  <text x="121.5" y="29.3" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="6.1" font-weight="800" letter-spacing="0.4" fill="var(--sv-on-accent, #121212)">-14 LUFS</text>
+
+  <!-- Right Limiter Fader Module -->
+  <rect x="164" y="17" width="42" height="67" rx="2.5" fill="var(--sv-card, #f8f7f3)" stroke="var(--sv-ink, #121212)" stroke-width="1.3"/>
+  <text x="185" y="24.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="800" fill="var(--sv-ink, #121212)">LIMIT</text>
+  <line x1="164" y1="28" x2="206" y2="28" stroke="var(--sv-shadow, #cfccc3)" stroke-width="1"/>
+
+  <!-- Fader rail & calibration marks -->
+  <g stroke="var(--sv-muted, #6a6862)" stroke-width="0.85">
+    <path d="M172 34h4M172 41h3M172 48h4M172 55h3M172 62h4M194 34h4M195 41h3M194 48h4M195 55h3M194 62h4"/>
+  </g>
+  <rect x="183.5" y="33" width="3" height="31" rx="1.2" fill="var(--sv-ink, #121212)"/>
+  <g class="anm-fader">
+    <rect x="176" y="42" width="18" height="10" rx="1.5" fill="var(--sv-tint-2, #d6dff5)" stroke="var(--sv-ink, #121212)" stroke-width="1.25"/>
+    <line x1="178.5" y1="47" x2="191.5" y2="47" stroke="var(--sv-ink, #121212)" stroke-width="1.4"/>
+  </g>
+
+  <!-- Bottom limiter readout -->
+  <rect x="168.5" y="69" width="33" height="10.5" rx="1.5" fill="var(--sv-ink, #121212)"/>
+  <text x="185" y="76.3" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="5.5" font-weight="700" fill="var(--sv-card, #f8f7f3)">-1.0dB</text>
+</svg>

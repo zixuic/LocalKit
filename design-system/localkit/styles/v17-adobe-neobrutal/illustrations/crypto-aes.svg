@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Padlock snapping shut beside an AES-256 shield plate">
+  <style><![CDATA[
+    .aes-shk { animation: aes-snap 3.0s ease-in-out infinite; }
+    .aes-key { transform-box: fill-box; transform-origin: center; animation: aes-tilt 3.0s ease-in-out infinite; }
+    .aes-lat { animation: aes-glow 3.0s ease-in-out infinite; }
+    @keyframes aes-snap {
+      0%, 16% { transform: translateY(-6px); }
+      40%, 82% { transform: translateY(0px); }
+      100% { transform: translateY(-6px); }
+    }
+    @keyframes aes-tilt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes aes-glow {
+      0%, 32%, 100% { opacity: 0.4; }
+      48%, 80% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1.5" y="1.5" width="217" height="93" rx="6" fill="var(--sv-bg, #f5e9d6)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+  <rect x="8" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="8" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <!-- Left chunky key card -->
+  <rect x="17" y="32" width="36" height="36" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="14" y="29" width="36" height="36" rx="4" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <g class="aes-key">
+    <circle cx="32" cy="40" r="6" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <circle cx="32" cy="40" r="2" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+    <path d="M32 46v13M32 52h5M32 57h3.5" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- Connector arrow -->
+  <line x1="53" y1="47" x2="68" y2="47" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+  <path d="M64 42l6 5-6 5" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bold 2D padlock shackle -->
+  <g class="aes-shk">
+    <path d="M87 42V29a17 17 0 0 1 34 0v13" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M87 42V29a17 17 0 0 1 34 0v13" fill="none" stroke="var(--sv-tint-2, #d8e7ef)" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+  <!-- Padlock body -->
+  <rect x="77" y="42" width="60" height="42" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="74" y="39" width="60" height="42" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect class="aes-lat" x="74" y="46" width="6" height="12" rx="1" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <!-- Corner rivets -->
+  <rect x="81" y="44" width="3.5" height="3.5" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="123.5" y="44" width="3.5" height="3.5" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="81" y="72" width="3.5" height="3.5" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="123.5" y="72" width="3.5" height="3.5" fill="var(--sv-muted, #7a6d60)"/>
+  <!-- Keyhole emblem -->
+  <circle cx="104" cy="60" r="12" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+  <circle cx="104" cy="57.5" r="4.5" fill="var(--sv-ink, #2f2822)"/>
+  <path d="M101.5 60h5l1.5 7.5h-8z" fill="var(--sv-ink, #2f2822)"/>
+  <!-- AES-256 Shield Plate -->
+  <path d="M177 22l26 8v21c0 15-26 27-26 27s-26-12-26-27V30z" fill="var(--sv-shadow, #3d342c)"/>
+  <path d="M174 19l26 8v21c0 15-26 27-26 27s-26-12-26-27V27z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2.2" stroke-linejoin="round"/>
+  <rect x="155" y="36" width="38" height="22" rx="2.5" fill="var(--sv-ink, #2f2822)"/>
+  <text x="174" y="46.2" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="var(--sv-on-accent, #fcf9f2)">AES</text>
+  <text x="174" y="54.8" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.2" font-weight="800" letter-spacing="0.5" fill="var(--sv-accent-soft, #f2c395)">256</text>
+</svg>

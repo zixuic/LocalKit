@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Video downloader illustration">
+  <style><![CDATA[
+    .ytd-arrow { animation: ytd-drop 2.8s ease-in-out infinite; }
+    .ytd-fill { animation: ytd-progress 2.8s ease-in-out infinite; transform-origin: 55.5px 77px; }
+    .ytd-play { animation: ytd-pulse 2.8s ease-in-out infinite; transform-origin: 110px 39px; }
+    .ytd-tag { animation: ytd-bob 3.4s ease-in-out infinite; }
+    @keyframes ytd-drop {
+      0%, 100% { transform: translateY(-2.5px); }
+      50% { transform: translateY(2.5px); }
+      75% { transform: translateY(0.5px); }
+    }
+    @keyframes ytd-progress {
+      0%, 10% { transform: scaleX(0.24); }
+      55%, 82% { transform: scaleX(0.88); }
+      100% { transform: scaleX(0.24); }
+    }
+    @keyframes ytd-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes ytd-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle geometric registration accents -->
+  <g stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round">
+    <path d="M18 18v8M14 22h8"/>
+    <path d="M202 70v8M198 74h8"/>
+  </g>
+  <rect x="28" y="64" width="6" height="6" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <circle cx="192" cy="24" r="3" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+
+  <!-- Side mini queue cards -->
+  <g>
+    <rect x="24" y="31" width="24" height="28" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="21" y="28" width="24" height="28" rx="3" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="25" y="33" width="16" height="10" rx="1.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+    <line x1="25" y1="48" x2="38" y2="48" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Main video player card + flat offset shadow -->
+  <rect x="57" y="15" width="112" height="50" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="54" y="12" width="112" height="50" rx="5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Window header bar -->
+  <path d="M54 17a5 5 0 0 1 5-5h102a5 5 0 0 1 5 5v7H54z" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="62" cy="18" r="2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <circle cx="69" cy="18" r="2" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <line x1="142" y1="18" x2="158" y2="18" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Play badge -->
+  <g class="ytd-play">
+    <circle cx="110" cy="39" r="11" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <path d="M107 34l8 5-8 5z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- HD stamp pill on right -->
+  <g class="ytd-tag">
+    <rect x="178" y="34" width="28" height="19" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="175" y="31" width="28" height="19" rx="3" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+    <text x="189" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="var(--sv-ink, #2f2822)">HD</text>
+  </g>
+
+  <!-- Progress bar track + fill -->
+  <rect x="57" y="75" width="112" height="10" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="54" y="72" width="112" height="10" rx="3" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+  <rect class="ytd-fill" x="55.5" y="73.5" width="109" height="7" rx="1.5" fill="var(--sv-accent, #d95d24)"/>
+
+  <!-- Download arrow badge -->
+  <g class="ytd-arrow">
+    <circle cx="112" cy="60" r="10.5" fill="var(--sv-shadow, #3d342c)"/>
+    <circle cx="110" cy="58" r="10.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+    <path d="M110 53v9M106 58.5l4 4 4-4" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

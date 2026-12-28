@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Resize and crop image frame with bold L-shaped brackets and scale handles">
+  <defs>
+    <clipPath id="irc-photo">
+      <rect x="44" y="18" width="128" height="56" rx="2"/>
+    </clipPath>
+  </defs>
+  <style><![CDATA[
+    .irc-tl { animation: irc-in-tl 3.4s ease-in-out infinite; }
+    .irc-tr { animation: irc-in-tr 3.4s ease-in-out infinite; }
+    .irc-bl { animation: irc-in-bl 3.4s ease-in-out infinite; }
+    .irc-br { animation: irc-in-br 3.4s ease-in-out infinite; }
+    .irc-mask-l { transform-origin: 44px 46px; animation: irc-side 3.4s ease-in-out infinite; }
+    .irc-mask-r { transform-origin: 172px 46px; animation: irc-side 3.4s ease-in-out infinite; }
+    .irc-grid { animation: irc-show 3.4s ease-in-out infinite; }
+    .irc-badge { transform-origin: 186px 19px; animation: irc-pop 3.4s ease-in-out infinite; }
+    @keyframes irc-in-tl {
+      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
+      46%, 76% { transform: translate(32px, 0px); }
+    }
+    @keyframes irc-in-tr {
+      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
+      46%, 76% { transform: translate(-32px, 0px); }
+    }
+    @keyframes irc-in-bl {
+      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
+      46%, 76% { transform: translate(32px, 0px); }
+    }
+    @keyframes irc-in-br {
+      0%, 16%, 94%, 100% { transform: translate(0px, 0px); }
+      46%, 76% { transform: translate(-32px, 0px); }
+    }
+    @keyframes irc-side {
+      0%, 16%, 94%, 100% { transform: scaleX(0); opacity: 0; }
+      46%, 76% { transform: scaleX(1); opacity: 0.48; }
+    }
+    @keyframes irc-show {
+      0%, 24%, 90%, 100% { opacity: 0; }
+      48%, 76% { opacity: 1; }
+    }
+    @keyframes irc-pop {
+      0%, 30%, 92%, 100% { transform: scale(0.8); opacity: 0.55; }
+      50%, 76% { transform: scale(1.04); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Outer photo card with hard offset shadow -->
+  <rect x="41" y="15" width="140" height="68" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="38" y="12" width="140" height="68" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Inner flat geometric landscape -->
+  <g clip-path="url(#irc-photo)">
+    <rect x="44" y="18" width="128" height="56" fill="var(--sv-tint-2, #d8e7ef)"/>
+    <circle cx="128" cy="31" r="8" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <path d="M42 74 L68 44 L90 62 L108 36 L134 60 L150 47 L174 74 Z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M74 74 L108 36 L124 74 Z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M110 74 L132 52 L158 74 Z" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="44" y="65" width="128" height="9" fill="var(--sv-muted, #7a6d60)"/>
+
+    <!-- Matte crop veils closing to 1:1 area (76..140) -->
+    <rect class="irc-mask-l" x="44" y="18" width="32" height="56" fill="var(--sv-shadow, #3d342c)"/>
+    <rect class="irc-mask-r" x="140" y="18" width="32" height="56" fill="var(--sv-shadow, #3d342c)"/>
+
+    <!-- Rule-of-thirds grid -->
+    <g class="irc-grid" stroke="var(--sv-card, #fcf9f2)" stroke-width="1.2" stroke-dasharray="3 2.5">
+      <rect x="76" y="18" width="64" height="56" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5" stroke-dasharray="none"/>
+      <line x1="97.3" y1="18" x2="97.3" y2="74"/>
+      <line x1="118.7" y1="18" x2="118.7" y2="74"/>
+      <line x1="76" y1="36.6" x2="140" y2="36.6"/>
+      <line x1="76" y1="55.3" x2="140" y2="55.3"/>
+    </g>
+  </g>
+  <rect x="44" y="18" width="128" height="56" rx="2" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+
+  <!-- Bold L-shaped crop brackets with square scale handles -->
+  <g class="irc-tl">
+    <path d="M40 31 V14 H57" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M40 31 V14 H57" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect x="37" y="11" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  </g>
+  <g class="irc-tr">
+    <path d="M159 14 H176 V31" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M159 14 H176 V31" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect x="172.5" y="11" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  </g>
+  <g class="irc-bl">
+    <path d="M40 61 V78 H57" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M40 61 V78 H57" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect x="37" y="74.5" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  </g>
+  <g class="irc-br">
+    <path d="M159 78 H176 V61" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M159 78 H176 V61" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect x="172.5" y="74.5" width="6.5" height="6.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  </g>
+
+  <!-- 1:1 aspect badge -->
+  <g class="irc-badge">
+    <rect x="175" y="13" width="28" height="16" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="173" y="11" width="28" height="16" rx="3" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="187" y="21.8" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">1:1</text>
+  </g>
+</svg>

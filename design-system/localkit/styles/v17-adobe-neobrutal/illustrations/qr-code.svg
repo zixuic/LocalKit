@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="QR code matrix with scanning beam">
+  <defs>
+    <clipPath id="qr-matrix-clip">
+      <rect x="77" y="15" width="66" height="66" rx="3"/>
+    </clipPath>
+  </defs>
+  <style><![CDATA[
+    .qr-scan { animation: qr-sweep 3.0s ease-in-out infinite; }
+    .qr-brk { transform-box: fill-box; transform-origin: center; animation: qr-pulse 3.0s ease-in-out infinite; }
+    .qr-pip { animation: qr-blink 2.4s ease-in-out infinite; }
+    @keyframes qr-sweep {
+      0%, 8% { transform: translateY(-14px); opacity: 0.35; }
+      18%, 82% { opacity: 1; }
+      92%, 100% { transform: translateY(66px); opacity: 0.35; }
+    }
+    @keyframes qr-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes qr-blink {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+  <rect x="1.5" y="1.5" width="217" height="93" rx="6" fill="var(--sv-bg, #f5e9d6)" stroke="var(--sv-ink, #2f2822)" stroke-width="2"/>
+  <rect x="8" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="8" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="8" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <rect x="209" y="85" width="3" height="3" fill="var(--sv-muted, #7a6d60)"/>
+  <!-- Left input data card -->
+  <rect x="20" y="36" width="36" height="28" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="17" y="33" width="36" height="28" rx="3" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="23" y="40" width="20" height="4.5" rx="1" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <rect x="23" y="48" width="24" height="3.5" rx="1" fill="var(--sv-tint, #eed9bf)"/>
+  <rect x="23" y="54" width="14" height="3.5" rx="1" fill="var(--sv-ink, #2f2822)"/>
+  <line x1="53" y1="47" x2="65" y2="47" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="3 2.5"/>
+  <!-- Right output QR tag card -->
+  <line x1="155" y1="47" x2="167" y2="47" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-dasharray="3 2.5"/>
+  <rect x="170" y="36" width="36" height="28" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="167" y="33" width="36" height="28" rx="3" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="173" y="39" width="24" height="11" rx="2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <text x="185" y="47" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="7.5" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">QR</text>
+  <rect class="qr-pip" x="173" y="53.5" width="24" height="4" rx="1" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <!-- Viewfinder brackets -->
+  <g class="qr-brk" fill="none" stroke="var(--sv-accent, #d95d24)" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M67 22V9h13"/>
+    <path d="M140 9h13v13"/>
+    <path d="M67 74v13h13"/>
+    <path d="M140 87h13V74"/>
+  </g>
+  <!-- Chunky QR matrix card -->
+  <rect x="79" y="17" width="68" height="68" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="76" y="14" width="68" height="68" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 3 chunky finder squares -->
+  <g stroke-linejoin="round">
+    <rect x="82" y="20" width="19" height="19" rx="2" fill="var(--sv-ink, #2f2822)"/>
+    <rect x="85.5" y="23.5" width="12" height="12" rx="1" fill="var(--sv-card, #fcf9f2)"/>
+    <rect x="88.5" y="26.5" width="6" height="6" rx="0.8" fill="var(--sv-accent, #d95d24)"/>
+    <rect x="119" y="20" width="19" height="19" rx="2" fill="var(--sv-ink, #2f2822)"/>
+    <rect x="122.5" y="23.5" width="12" height="12" rx="1" fill="var(--sv-card, #fcf9f2)"/>
+    <rect x="125.5" y="26.5" width="6" height="6" rx="0.8" fill="var(--sv-accent, #d95d24)"/>
+    <rect x="82" y="57" width="19" height="19" rx="2" fill="var(--sv-ink, #2f2822)"/>
+    <rect x="85.5" y="60.5" width="12" height="12" rx="1" fill="var(--sv-card, #fcf9f2)"/>
+    <rect x="88.5" y="63.5" width="6" height="6" rx="0.8" fill="var(--sv-accent, #d95d24)"/>
+  </g>
+  <!-- Chunky matrix data modules -->
+  <g fill="var(--sv-ink, #2f2822)">
+    <rect x="106" y="20" width="6" height="6" rx="0.8"/>
+    <rect x="106" y="33" width="6" height="6" rx="0.8"/>
+    <rect x="82" y="45" width="6" height="6" rx="0.8"/>
+    <rect x="95" y="45" width="6" height="6" rx="0.8"/>
+    <rect x="107" y="45" width="6" height="6" rx="0.8"/>
+    <rect x="125" y="45" width="6" height="6" rx="0.8"/>
+    <rect x="132" y="52" width="6" height="6" rx="0.8"/>
+    <rect x="106" y="57" width="6" height="6" rx="0.8"/>
+    <rect x="119" y="57" width="6" height="6" rx="0.8"/>
+    <rect x="113" y="70" width="6" height="6" rx="0.8"/>
+    <rect x="126" y="69" width="12" height="7" rx="1"/>
+  </g>
+  <g fill="var(--sv-accent, #d95d24)">
+    <rect x="113" y="27" width="4.5" height="4.5" rx="0.6"/>
+    <rect x="119" y="45" width="4.5" height="4.5" rx="0.6"/>
+    <rect x="106" y="70" width="5.5" height="5.5" rx="0.8"/>
+  </g>
+  <g fill="var(--sv-muted, #7a6d60)">
+    <rect x="89" y="46" width="4.5" height="4.5" rx="0.6"/>
+    <rect x="113" y="52" width="4.5" height="4.5" rx="0.6"/>
+    <rect x="133" y="45" width="4.5" height="4.5" rx="0.6"/>
+    <rect x="126" y="60" width="4.5" height="4.5" rx="0.6"/>
+  </g>
+  <!-- Flat solid scan bar (zero gradients) -->
+  <g clip-path="url(#qr-matrix-clip)">
+    <g class="qr-scan">
+      <rect x="75" y="13" width="70" height="9" fill="var(--sv-accent-soft, #f2c395)" opacity="0.55"/>
+      <rect x="75" y="21" width="70" height="3.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

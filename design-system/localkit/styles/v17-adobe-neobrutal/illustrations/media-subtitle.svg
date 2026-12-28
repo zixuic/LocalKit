@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Ilustrasi konverter dan ekstraktor subtitle dengan bingkai video, bar CC, dan badge SRT ke VTT">
+  <style><![CDATA[
+    .msub-cc {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: msub-pop 3.2s ease-in-out infinite;
+    }
+    .msub-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: msub-badge 3.2s ease-in-out infinite;
+    }
+    .msub-line {
+      animation: msub-line 3.2s ease-in-out infinite;
+    }
+    @keyframes msub-pop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes msub-badge {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(2px, -2px); }
+    }
+    @keyframes msub-line {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Canvas subtle background accent -->
+  <rect x="10" y="10" width="200" height="76" rx="10" fill="var(--sv-bg, #f4f8ff)"/>
+
+  <!-- Decorative geometric accents -->
+  <path d="M22 22h6M25 19v6" stroke="var(--sv-muted, #64748b)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="196" cy="76" r="3" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5"/>
+
+  <!-- Film frame shadow (+3,+3 solid offset) -->
+  <rect x="37" y="17" width="122" height="58" rx="6" fill="var(--sv-shadow, #cbd8ec)"/>
+  <!-- Film frame body -->
+  <rect x="34" y="14" width="122" height="58" rx="6" fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Top & bottom film strip bands -->
+  <path d="M34 20a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v6H34z" fill="var(--sv-tint, #e8f1ff)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Film sprocket holes -->
+  <g fill="var(--sv-card, #ffffff)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.4">
+    <rect x="44" y="17.5" width="9" height="5" rx="1.2"/>
+    <rect x="61" y="17.5" width="9" height="5" rx="1.2"/>
+    <rect x="78" y="17.5" width="9" height="5" rx="1.2"/>
+    <rect x="95" y="17.5" width="9" height="5" rx="1.2"/>
+    <rect x="112" y="17.5" width="9" height="5" rx="1.2"/>
+    <rect x="129" y="17.5" width="9" height="5" rx="1.2"/>
+  </g>
+
+  <!-- Play screen triangle inside frame -->
+  <circle cx="95" cy="46" r="11" fill="var(--sv-accent-soft, #bfdbfe)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.8"/>
+  <path d="M92 41.2l8 4.8-8 4.8z" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Chunky CC subtitle bar popping below film frame -->
+  <g class="msub-cc">
+    <rect x="52" y="65" width="118" height="22" rx="5" fill="var(--sv-shadow, #cbd8ec)"/>
+    <rect x="49" y="62" width="118" height="22" rx="5" fill="var(--sv-tint-2, #fef3c7)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+    <!-- CC pill -->
+    <rect x="56" y="67" width="24" height="12" rx="3" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="1.5"/>
+    <text x="68" y="75.8" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7.8" font-weight="800" fill="var(--sv-on-accent, #ffffff)">CC</text>
+    <!-- Subtitle text bars -->
+    <line class="msub-line" x1="87" y1="70.5" x2="154" y2="70.5" stroke="var(--sv-ink, #1e293b)" stroke-width="2.6" stroke-linecap="round"/>
+    <line class="msub-line" x1="87" y1="76.5" x2="136" y2="76.5" stroke="var(--sv-muted, #64748b)" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- SRT -> VTT badge -->
+  <g class="msub-badge">
+    <rect x="137" y="29" width="70" height="26" rx="5" fill="var(--sv-shadow, #cbd8ec)"/>
+    <rect x="134" y="26" width="70" height="26" rx="5" fill="var(--sv-accent, #1473e6)" stroke="var(--sv-ink, #1e293b)" stroke-width="2" stroke-linejoin="round"/>
+    <text x="169" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="var(--sv-on-accent, #ffffff)">SRT &#x2192; VTT</text>
+  </g>
+</svg>
