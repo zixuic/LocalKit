@@ -1,0 +1,14 @@
+{
+  "id": "archive-zip",
+  "name": "Arsip ZIP (Buat & Ekstrak)",
+  "category": "utility",
+  "order": 9,
+  "icon": "file-archive",
+  "description": "Kompres banyak file menjadi arsip .zip atau lihat & ekstrak isi file .zip dengan proteksi Zip Slip.",
+  "engine": "node",
+  "requires": ["node"],
+  "offline": true,
+  "accepts": ["*/*"],
+  "multiFile": true,
+  "tags": ["zip", "arsip", "kompres", "ekstrak", "unzip", "archive", "bundle"]
+}

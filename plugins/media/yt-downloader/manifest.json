@@ -1,0 +1,14 @@
+{
+  "id": "yt-downloader",
+  "name": "Video & Audio Downloader",
+  "category": "media",
+  "order": 1,
+  "icon": "download",
+  "description": "Unduh video (MP4/MKV/WEBM) atau audio (MP3/M4A/WAV/FLAC) dari tautan publik dengan yt-dlp.",
+  "engine": "ytdlp",
+  "requires": ["python", "ytdlp", "ffmpeg"],
+  "offline": false,
+  "accepts": [],
+  "multiFile": false,
+  "tags": ["download", "downloader", "youtube", "ytdlp", "video", "audio", "mp4", "mp3", "unduh"]
+}

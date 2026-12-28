@@ -1,0 +1,14 @@
+{
+  "id": "pdf-compress-organize",
+  "name": "Kompres, Putar & Atur PDF",
+  "category": "document",
+  "order": 2,
+  "icon": "file-cog",
+  "description": "Kompres ukuran PDF, putar halaman (90°/180°/270°), hapus halaman tertentu, dan tambah nomor halaman.",
+  "engine": "python",
+  "requires": ["python", "pymupdf"],
+  "offline": true,
+  "accepts": [".pdf"],
+  "multiFile": false,
+  "tags": ["pdf", "kompres", "compress", "putar", "rotate", "hapus halaman", "nomor halaman"]
+}

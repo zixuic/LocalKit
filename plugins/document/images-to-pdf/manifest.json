@@ -1,0 +1,14 @@
+{
+  "id": "images-to-pdf",
+  "name": "Gambar ke PDF",
+  "category": "document",
+  "order": 4,
+  "icon": "file-plus-2",
+  "description": "Gabungkan satu atau banyak gambar (PNG/JPG/WEBP) menjadi satu dokumen PDF rapi (A4, Letter, atau ukuran asli).",
+  "engine": "python",
+  "requires": ["python", "pillow", "pymupdf"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp", ".bmp"],
+  "multiFile": true,
+  "tags": ["gambar ke pdf", "jpg to pdf", "png to pdf", "image to pdf", "dokumen"]
+}

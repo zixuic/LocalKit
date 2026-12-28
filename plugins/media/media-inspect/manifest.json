@@ -1,0 +1,14 @@
+{
+  "id": "media-inspect",
+  "name": "Inspektor Metadata Media",
+  "category": "media",
+  "order": 7,
+  "icon": "info",
+  "description": "Baca detail teknis video/audio (codec, resolusi, bitrate, durasi, stream) menggunakan FFprobe + ekspor JSON.",
+  "engine": "ffmpeg",
+  "requires": ["ffprobe"],
+  "offline": true,
+  "accepts": [".mp4", ".mkv", ".webm", ".mov", ".avi", ".mp3", ".wav", ".flac", ".m4a", ".ogg", ".opus"],
+  "multiFile": false,
+  "tags": ["ffprobe", "metadata", "inspect", "codec", "bitrate", "resolusi", "info"]
+}

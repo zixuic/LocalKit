@@ -1,0 +1,14 @@
+{
+  "id": "video-to-gif",
+  "name": "Video ke GIF / WebP Animasi",
+  "category": "media",
+  "order": 6,
+  "icon": "sparkles",
+  "description": "Ubah potongan video menjadi GIF tajam (2-pass palettegen) atau WebP animasi yang ringan.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp4", ".mkv", ".webm", ".mov", ".avi"],
+  "multiFile": false,
+  "tags": ["gif", "webp", "animasi", "video", "meme", "stiker", "convert"]
+}

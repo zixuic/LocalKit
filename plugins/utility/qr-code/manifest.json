@@ -1,0 +1,14 @@
+{
+  "id": "qr-code",
+  "name": "QR Code Generator & Scanner",
+  "category": "utility",
+  "order": 2,
+  "icon": "qr-code",
+  "description": "Buat QR Code (URL, Teks, Wi-Fi, vCard) ekspor SVG/PNG, atau pindai QR dari gambar dan kamera lokal.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp"],
+  "multiFile": false,
+  "tags": ["qr", "qrcode", "barcode", "scan", "wifi", "vcard", "svg", "png"]
+}

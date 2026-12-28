@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Media metadata inspector magnifying glass illustration">
+  <style><![CDATA[
+    .min-lens { animation: min-scan 3.4s ease-in-out infinite; }
+    .min-bar { animation: min-slide 3.4s ease-in-out infinite; }
+    @keyframes min-scan {
+      0%, 100% { transform: translate(-4px, 0); }
+      50% { transform: translate(5px, -3px); }
+    }
+    @keyframes min-slide {
+      0%, 100% { transform: translateX(0); opacity: 0.7; }
+      50% { transform: translateX(14px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle accents -->
+  <path d="M18 20h7M21.5 16.5v7" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="200" cy="18" r="2.8" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+
+  <!-- Metadata spec card + flat offset shadow -->
+  <rect x="35" y="15" width="136" height="68" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="32" y="12" width="136" height="68" rx="5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Card header strip -->
+  <path d="M32 17a5 5 0 0 1 5-5h126a5 5 0 0 1 5 5v11H32z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="42" cy="20" r="2.2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+  <text x="51" y="23.2" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="var(--sv-ink, #2f2822)">MEDIA INFO</text>
+
+  <!-- Spec rows inside card -->
+  <g font-family="system-ui, sans-serif" font-size="8.5" font-weight="800">
+    <rect x="42" y="34" width="38" height="11" rx="2" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3"/>
+    <text x="61" y="42.5" text-anchor="middle" fill="var(--sv-ink, #2f2822)">1080p</text>
+    <rect x="86" y="34" width="42" height="11" rx="2" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3"/>
+    <text x="107" y="42.5" text-anchor="middle" fill="var(--sv-ink, #2f2822)">60fps</text>
+
+    <rect x="42" y="50" width="38" height="11" rx="2" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3"/>
+    <text x="61" y="58.5" text-anchor="middle" fill="var(--sv-ink, #2f2822)">H.264</text>
+    <line class="min-bar" x1="86" y1="55.5" x2="118" y2="55.5" stroke="var(--sv-accent, #d95d24)" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Mini audio waveform bar -->
+    <g stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linecap="round">
+      <path d="M44 72v-4M50 72v-7M56 72v-3M62 72v-6M68 72v-4M74 72v-7M80 72v-3M86 72v-5"/>
+    </g>
+    <text x="102" y="72" font-size="7.5" fill="var(--sv-muted, #7a6d60)">AAC 48k</text>
+  </g>
+
+  <!-- Chunky Neo-Brutalist magnifying glass -->
+  <g class="min-lens">
+    <!-- Shadow -->
+    <line x1="169" y1="64" x2="191" y2="85" stroke="var(--sv-shadow, #3d342c)" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="157" cy="49" r="21" fill="var(--sv-shadow, #3d342c)"/>
+    <!-- Handle -->
+    <path d="M164 64l19 18c2.2 2.2 5.6 2 7.5-.2 1.8-2.1 1.6-5.3-.5-7.2L171 57z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Outer rim -->
+    <circle cx="154" cy="46" r="21" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2.4"/>
+    <!-- Inner lens face -->
+    <circle cx="154" cy="46" r="14.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+    <!-- Crisp diagonal lens reflection -->
+    <path d="M146 42l6-5" stroke="var(--sv-tint-2, #d8e7ef)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="154" cy="46" r="3" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+    <path d="M147 46h2M159 46h2M154 39v2M154 51v2" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

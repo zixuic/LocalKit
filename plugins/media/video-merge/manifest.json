@@ -1,0 +1,14 @@
+{
+  "id": "video-merge",
+  "name": "Gabung Video (Merge)",
+  "category": "media",
+  "order": 5,
+  "icon": "layers",
+  "description": "Gabungkan beberapa klip video secara berurutan (mode cepat stream copy atau normalize resolusi).",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp4", ".mkv", ".webm", ".mov"],
+  "multiFile": true,
+  "tags": ["merge", "gabung", "concat", "join", "video", "klip"]
+}

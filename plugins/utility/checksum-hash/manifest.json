@@ -1,0 +1,14 @@
+{
+  "id": "checksum-hash",
+  "name": "Checksum & Verifier",
+  "category": "utility",
+  "order": 1,
+  "icon": "hash",
+  "description": "Hitung hash MD5, SHA-1, SHA-256, dan SHA-512 untuk teks atau file besar (streaming) plus verifikasi hash.",
+  "engine": "node",
+  "requires": ["node"],
+  "offline": true,
+  "accepts": ["*/*"],
+  "multiFile": false,
+  "tags": ["checksum", "hash", "md5", "sha1", "sha256", "sha512", "verify", "integritas", "cek"]
+}

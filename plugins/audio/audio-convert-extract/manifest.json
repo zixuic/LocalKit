@@ -1,0 +1,14 @@
+{
+  "id": "audio-convert-extract",
+  "name": "Konversi & Ekstrak Audio",
+  "category": "audio",
+  "order": 2,
+  "icon": "music",
+  "description": "Konversi format audio (MP3, WAV, FLAC, M4A, OGG, OPUS) atau ekstrak trek suara dari file video.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp3", ".wav", ".flac", ".m4a", ".ogg", ".opus", ".aac", ".mp4", ".mkv", ".webm", ".mov"],
+  "multiFile": false,
+  "tags": ["audio", "konversi", "ekstrak", "mp3", "wav", "flac", "ogg", "opus", "video ke mp3"]
+}

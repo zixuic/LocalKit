@@ -1,0 +1,14 @@
+{
+  "id": "image-remove-bg",
+  "name": "Remove Background (AI Offline)",
+  "category": "image",
+  "order": 4,
+  "icon": "eraser",
+  "description": "Hapus latar belakang foto secara offline menggunakan model ONNX ringan (u2netp / isnet-general-use).",
+  "engine": "python",
+  "requires": ["python", "pillow", "rembg"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp"],
+  "multiFile": false,
+  "tags": ["removebg", "hapus background", "bg", "transparan", "ai", "onnx", "cutout", "foto"]
+}

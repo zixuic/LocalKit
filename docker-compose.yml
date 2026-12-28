@@ -1,0 +1,42 @@
+services:
+  localkit:
+    build:
+      context: .
+      args:
+        INSTALL_AI: "0" # Ganti ke "1" jika ingin rembg, RapidOCR, dan Piper TTS ikut terpasang
+    container_name: localkit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4800:4800"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "4800"
+      TRUST_PROXY: "1"
+    volumes:
+      - localkit_storage:/app/storage
+      - localkit_models:/app/models
+    mem_limit: 2g
+    cpus: 1.5
+
+  # Opsional: aktifkan reverse proxy Caddy untuk HTTPS otomatis di VPS publik
+  # caddy:
+  #   image: caddy:2-alpine
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - localkit
+
+volumes:
+  localkit_storage:
+  localkit_models:
+  # caddy_data:
+  # caddy_config:

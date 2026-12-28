@@ -1,0 +1,14 @@
+{
+  "id": "image-convert-compress",
+  "name": "Konversi & Kompres Gambar",
+  "category": "image",
+  "order": 1,
+  "icon": "image-down",
+  "description": "Batch konversi dan kompres PNG, JPG, WEBP, AVIF, BMP, atau TIFF dengan slider kualitas.",
+  "engine": "python",
+  "requires": ["python", "pillow"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp", ".avif", ".bmp", ".tiff"],
+  "multiFile": true,
+  "tags": ["gambar", "image", "kompres", "konversi", "png", "jpg", "webp", "avif", "batch"]
+}

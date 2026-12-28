@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Nested multi-size square app icons stepping up diagonally from 16 to 32 to 64 pixels">
+  <style><![CDATA[
+    .iico-s1 { transform-origin: 48px 57px; animation: iico-step 3.4s ease-in-out infinite; }
+    .iico-s2 { transform-origin: 96px 47px; animation: iico-step 3.4s ease-in-out 0.25s infinite; }
+    .iico-s3 { transform-origin: 158px 39px; animation: iico-step 3.4s ease-in-out 0.5s infinite; }
+    .iico-line { animation: iico-dash 3.4s linear infinite; }
+    @keyframes iico-step {
+      0%, 100% { transform: translateY(0px); }
+      45%, 65% { transform: translateY(-4px); }
+    }
+    @keyframes iico-dash {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Diagonal scaling guide rail behind nested steps -->
+  <g class="iico-line" fill="none" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.6" stroke-dasharray="3.5 3" stroke-linecap="round">
+    <line x1="36" y1="44" x2="128" y2="10"/>
+    <line x1="60" y1="70" x2="188" y2="70"/>
+  </g>
+
+  <!-- Step 1: 16x16 App Icon -->
+  <g class="iico-s1">
+    <rect x="36" y="45" width="30" height="30" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="33" y="42" width="30" height="30" rx="5" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M48 49 L50.8 54.2 L56 57 L50.8 59.8 L48 65 L45.2 59.8 L40 57 L45.2 54.2 Z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Size chip 16 -->
+    <rect x="35" y="77" width="28" height="13" rx="2.5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="33" y="75" width="28" height="13" rx="2.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+    <text x="47" y="84.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="800" fill="var(--sv-ink, #2f2822)">16</text>
+  </g>
+
+  <!-- Step 2: 32x32 App Icon -->
+  <g class="iico-s2">
+    <rect x="78" y="30" width="42" height="42" rx="7" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="75" y="27" width="42" height="42" rx="7" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Inner nested square hint -->
+    <rect x="81" y="33" width="16" height="16" rx="2" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1" stroke-dasharray="2 2" stroke-opacity="0.45"/>
+    <path d="M96 36 L99.8 44.2 L108 48 L99.8 51.8 L96 60 L92.2 51.8 L84 48 L92.2 44.2 Z" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="96" cy="48" r="2.6" fill="var(--sv-accent, #d95d24)"/>
+    <!-- Size chip 32 -->
+    <rect x="82" y="77" width="30" height="13" rx="2.5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="80" y="75" width="30" height="13" rx="2.5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+    <text x="95" y="84.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="800" fill="var(--sv-ink, #2f2822)">32</text>
+  </g>
+
+  <!-- Step 3: 64x64 Master App Icon (with nested size frames inside) -->
+  <g class="iico-s3">
+    <rect x="132" y="13" width="60" height="60" rx="9" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="128" y="9" width="60" height="60" rx="9" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Nested inner grid boxes evoking 32 and 16 inside 64 -->
+    <rect x="134" y="15" width="30" height="30" rx="3.5" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity="0.72"/>
+    <rect x="134" y="15" width="15" height="15" rx="2" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.1" stroke-opacity="0.85"/>
+    <!-- Bold central star icon -->
+    <path d="M158 21 L163.5 33.5 L176 39 L163.5 44.5 L158 57 L152.5 44.5 L140 39 L152.5 33.5 Z" fill="var(--sv-on-accent, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="158" cy="39" r="4.2" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+    <!-- Size chip 64 -->
+    <rect x="145" y="77" width="30" height="13" rx="2.5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="143" y="75" width="30" height="13" rx="2.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+    <text x="158" y="84.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">64</text>
+  </g>
+</svg>

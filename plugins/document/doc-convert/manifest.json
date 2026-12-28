@@ -1,0 +1,14 @@
+{
+  "id": "doc-convert",
+  "name": "Konversi Dokumen (MD/HTML/DOCX/PDF)",
+  "category": "document",
+  "order": 6,
+  "icon": "file-text",
+  "description": "Konversi dokumen offline: Markdown, HTML, TXT, dan DOCX menjadi PDF, DOCX, HTML, atau teks rapi.",
+  "engine": "python",
+  "requires": ["python", "pymupdf", "docx", "markdown", "bs4"],
+  "offline": true,
+  "accepts": [".md", ".markdown", ".html", ".htm", ".txt", ".docx"],
+  "multiFile": false,
+  "tags": ["convert", "konversi", "dokumen", "markdown", "html", "docx", "word", "pdf", "txt"]
+}

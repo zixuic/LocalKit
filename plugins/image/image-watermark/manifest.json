@@ -1,0 +1,14 @@
+{
+  "id": "image-watermark",
+  "name": "Watermark Gambar",
+  "category": "image",
+  "order": 3,
+  "icon": "stamp",
+  "description": "Tambahkan watermark teks dengan pengaturan posisi, ukuran, warna, opasitas, atau pola diagonal (tiled).",
+  "engine": "python",
+  "requires": ["python", "pillow"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp"],
+  "multiFile": true,
+  "tags": ["watermark", "teks", "logo", "label", "gambar", "hak cipta"]
+}

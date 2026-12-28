@@ -1,0 +1,14 @@
+{
+  "id": "image-ocr",
+  "name": "OCR Gambar ke Teks (Offline)",
+  "category": "image",
+  "order": 5,
+  "icon": "scan-text",
+  "description": "Ekstrak teks dari screenshot, scan dokumen, atau foto secara offline memakai RapidOCR ONNX.",
+  "engine": "python",
+  "requires": ["python", "pillow", "ocr"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp", ".bmp"],
+  "multiFile": false,
+  "tags": ["ocr", "scan", "gambar ke teks", "ekstrak teks", "ai", "onnx", "rapidocr"]
+}

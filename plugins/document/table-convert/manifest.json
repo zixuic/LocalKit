@@ -1,0 +1,14 @@
+{
+  "id": "table-convert",
+  "name": "Konversi Tabel (XLSX/CSV/JSON/MD)",
+  "category": "document",
+  "order": 7,
+  "icon": "table",
+  "description": "Konversi dua arah antara Excel (XLSX), CSV, JSON, dan tabel Markdown lengkap dengan preview data.",
+  "engine": "python",
+  "requires": ["python", "openpyxl"],
+  "offline": true,
+  "accepts": [".xlsx", ".csv", ".json"],
+  "multiFile": false,
+  "tags": ["xlsx", "excel", "csv", "json", "markdown", "tabel", "spreadsheet", "convert"]
+}

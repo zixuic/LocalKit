@@ -1,0 +1,14 @@
+{
+  "id": "crypto-aes",
+  "name": "Enkripsi AES-256-GCM",
+  "category": "utility",
+  "order": 5,
+  "icon": "lock",
+  "description": "Enkripsi dan dekripsi teks atau file menggunakan AES-256-GCM + PBKDF2 (310k iterasi) 100% di browser.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": ["*/*"],
+  "multiFile": false,
+  "tags": ["encrypt", "decrypt", "enkripsi", "dekripsi", "aes", "password", "aman", "keamanan"]
+}

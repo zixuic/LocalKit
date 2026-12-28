@@ -1,0 +1,14 @@
+{
+  "id": "text-diff",
+  "name": "Pembanding Teks (Diff)",
+  "category": "utility",
+  "order": 6,
+  "icon": "git-compare",
+  "description": "Bandingkan dua teks atau kode baris per baris dengan penanda tambah/hapus langsung di browser.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": [],
+  "multiFile": false,
+  "tags": ["diff", "compare", "bandingkan", "teks", "kode", "perbedaan"]
+}

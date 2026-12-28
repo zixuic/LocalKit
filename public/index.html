@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LocalKit — Workbench web serbaguna open-source tanpa iklan untuk media, gambar, PDF/dokumen, audio, TTS, dan utilitas developer.">
+  <title>LocalKit — Precision Local Web Workbench</title>
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/app.css">
+  <script defer src="/vendor/gsap.min.js"></script>
+  <script defer src="/vendor/lucide.min.js"></script>
+  <script defer src="/vendor/js-yaml.min.js"></script>
+  <script defer src="/vendor/qrcode.js"></script>
+  <script defer src="/vendor/jsQR.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Buka menu kategori" aria-controls="sidebar">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+
+      <a href="#/" class="brand" aria-label="LocalKit Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 3H7.2A.8.8 0 0 1 8 3.8V16H13.7A.8.8 0 0 1 14.5 16.8V20.2A.8.8 0 0 1 13.7 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3Z" fill="#1473e6" stroke="#172033" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M19 21H16.8A.8.8 0 0 1 16 20.2V8H10.3A.8.8 0 0 1 9.5 7.2V3.8A.8.8 0 0 1 10.3 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21Z" fill="#3b8ef3" stroke="#172033" stroke-width="1.6" stroke-linejoin="round" />
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1.25" fill="#bfdbfe" stroke="#172033" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>LocalKit</span>
+        <span class="brand-ver">v1.0</span>
+      </a>
+
+      <button id="search-trigger" class="topbar-search" type="button" aria-label="Cari tool atau format (Ctrl+K)" aria-haspopup="dialog" aria-controls="cmd-backdrop" aria-keyshortcuts="Control+K Meta+K">
+        <span class="topbar-search-left">
+          <i data-lucide="search" style="width:14px;height:14px" aria-hidden="true"></i>
+          <span>Cari 37 tool atau format...</span>
+        </span>
+        <span class="kbd" aria-hidden="true">Ctrl K</span>
+      </button>
+
+      <div class="topbar-actions">
+        <a href="#/status" id="status-pill" class="status-pill" title="Status Server &amp; Privasi" aria-label="Status server dan privasi">
+          <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+          <span id="status-label">Siap</span>
+        </a>
+
+        <button id="shortcuts-trigger" class="icon-btn" type="button" aria-label="Pintasan keyboard (?)" title="Pintasan keyboard (?)" aria-haspopup="dialog" aria-controls="shortcuts-backdrop">
+          <i data-lucide="keyboard" aria-hidden="true"></i>
+        </button>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema terang/gelap" title="Ganti tema">
+          <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
+        </button>
+
+        <button id="queue-trigger" class="queue-trigger" type="button" aria-label="Buka antrean tugas" aria-controls="job-drawer">
+          <i data-lucide="activity" aria-hidden="true"></i>
+          <span class="queue-label">Antrean</span>
+          <span id="queue-badge" class="queue-badge hidden">0</span>
+        </button>
+      </div>
+    </header>
+    <div id="route-wipe" class="route-wipe" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi kategori">
+      <div class="nav-section-label">Workbench</div>
+      <button class="nav-item" data-nav="#/" type="button">
+        <span class="nav-item-left"><i data-lucide="layout-grid" aria-hidden="true"></i><span>Semua Tool</span></span>
+        <span class="nav-count" id="count-all">0</span>
+      </button>
+
+      <div class="nav-section-label">Kategori</div>
+      <button class="nav-item" data-category="media" data-nav="#/category/media" type="button">
+        <span class="nav-item-left"><i data-lucide="film" aria-hidden="true"></i><span>Media &amp; Video</span></span>
+        <span class="nav-count" id="count-media">0</span>
+      </button>
+      <button class="nav-item" data-category="image" data-nav="#/category/image" type="button">
+        <span class="nav-item-left"><i data-lucide="image" aria-hidden="true"></i><span>Gambar &amp; AI</span></span>
+        <span class="nav-count" id="count-image">0</span>
+      </button>
+      <button class="nav-item" data-category="document" data-nav="#/category/document" type="button">
+        <span class="nav-item-left"><i data-lucide="file-text" aria-hidden="true"></i><span>Dokumen &amp; PDF</span></span>
+        <span class="nav-count" id="count-document">0</span>
+      </button>
+      <button class="nav-item" data-category="audio" data-nav="#/category/audio" type="button">
+        <span class="nav-item-left"><i data-lucide="headphones" aria-hidden="true"></i><span>Audio &amp; Suara</span></span>
+        <span class="nav-count" id="count-audio">0</span>
+      </button>
+      <button class="nav-item" data-category="utility" data-nav="#/category/utility" type="button">
+        <span class="nav-item-left"><i data-lucide="terminal" aria-hidden="true"></i><span>Dev &amp; Utilitas</span></span>
+        <span class="nav-count" id="count-utility">0</span>
+      </button>
+
+      <div class="nav-section-label">Sistem</div>
+      <button class="nav-item" data-nav="#/status" type="button">
+        <span class="nav-item-left"><i data-lucide="shield-check" aria-hidden="true"></i><span>Status &amp; Privasi</span></span>
+      </button>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-footer-title">Zero Ads · Zero Telemetry</span>
+        <span>Semua file hasil otomatis terhapus setelah TTL berakhir.</span>
+      </div>
+    </aside>
+
+    <main id="main" class="main" tabindex="-1">
+      <div class="empty-state">Memuat workbench LocalKit...</div>
+    </main>
+  </div>
+
+  <!-- Job Queue Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="job-drawer" class="job-drawer" aria-label="Antrean Tugas" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Antrean Tugas</h2>
+      <div class="btn-row">
+        <button id="clear-jobs-btn" class="btn btn-sm" type="button" title="Hapus riwayat selesai" aria-label="Bersihkan riwayat tugas yang selesai">Bersihkan</button>
+        <button id="close-drawer-btn" class="icon-btn" type="button" aria-label="Tutup antrean">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div id="drawer-body" class="drawer-body">
+      <div class="empty-state">Belum ada tugas yang berjalan.</div>
+    </div>
+  </aside>
+
+  <!-- Command Palette -->
+  <div id="cmd-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Pencarian cepat tool">
+    <div class="cmd-modal" id="cmd-modal">
+      <div class="cmd-input-wrap">
+        <i data-lucide="search" aria-hidden="true"></i>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Ketik nama tool, format, atau tag (mis. pdf, hapus bg, sha256)..." autocomplete="off" aria-label="Cari tool, format, atau tag" aria-controls="cmd-list">
+        <span class="kbd" aria-hidden="true">ESC</span>
+      </div>
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Dialog -->
+  <div id="shortcuts-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Pintasan keyboard">
+    <div id="shortcuts-modal" class="shortcuts-modal">
+      <div class="shortcuts-header">
+        <h2>Pintasan Keyboard</h2>
+        <button id="close-shortcuts-btn" class="icon-btn" type="button" aria-label="Tutup pintasan keyboard">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-row">
+          <span class="kbd" aria-hidden="true">Ctrl K</span>
+          <span class="shortcut-desc">Buka pencarian cepat tool</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="kbd" aria-hidden="true">/</span>
+          <span class="shortcut-desc">Fokus ke kolom filter beranda</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="kbd" aria-hidden="true">J</span>
+          <span class="shortcut-desc">Buka / tutup antrean tugas</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="kbd" aria-hidden="true">D</span>
+          <span class="shortcut-desc">Ganti tema terang / gelap</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="kbd" aria-hidden="true">?</span>
+          <span class="shortcut-desc">Tampilkan / tutup pintasan ini</span>
+        </div>
+        <div class="shortcut-row">
+          <span class="kbd" aria-hidden="true">Esc</span>
+          <span class="shortcut-desc">Tutup panel, modal, atau menu</span>
+        </div>
+      </div>
+      <div class="shortcuts-footer">Pintasan satu tombol otomatis nonaktif saat mengetik di kolom teks.</div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Global Drop Overlay -->
+  <div id="global-drop-overlay" class="global-drop-overlay hidden" aria-hidden="true">
+    <div class="global-drop-card">
+      <div class="global-drop-icon">
+        <i data-lucide="upload-cloud" aria-hidden="true"></i>
+      </div>
+      <strong>Lepaskan file untuk memilih tool otomatis</strong>
+      <span>LocalKit akan mengenali format file secara lokal tanpa upload ke cloud.</span>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

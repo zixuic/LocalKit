@@ -1,0 +1,14 @@
+{
+  "id": "pdf-sign-stamp",
+  "name": "Tanda Tangan & Stempel PDF",
+  "category": "document",
+  "order": 8,
+  "icon": "pen-tool",
+  "description": "Gambar tanda tangan langsung atau tempel PNG stempel transparan ke halaman PDF dengan posisi & ukuran presisi.",
+  "engine": "python",
+  "requires": ["python", "pymupdf", "pillow"],
+  "offline": true,
+  "accepts": [".pdf"],
+  "multiFile": false,
+  "tags": ["pdf", "tanda tangan", "ttd", "signature", "sign", "stempel", "stamp", "dokumen", "kontrak"]
+}

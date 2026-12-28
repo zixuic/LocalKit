@@ -1,0 +1,14 @@
+{
+  "id": "data-format",
+  "name": "JSON / YAML / CSV Formatter",
+  "category": "utility",
+  "order": 3,
+  "icon": "braces",
+  "description": "Format, minify, validasi, dan konversi dua arah antara JSON, YAML, dan CSV langsung di browser.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": [".json", ".yaml", ".yml", ".csv"],
+  "multiFile": false,
+  "tags": ["json", "yaml", "yml", "csv", "formatter", "pretty", "minify", "validasi", "convert"]
+}

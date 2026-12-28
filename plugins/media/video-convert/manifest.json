@@ -1,0 +1,14 @@
+{
+  "id": "video-convert",
+  "name": "Konversi Format Video",
+  "category": "media",
+  "order": 4,
+  "icon": "repeat",
+  "description": "Konversi video antar MP4, MKV, WEBM, MOV, atau AVI dengan opsi hapus audio dan metadata.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp4", ".mkv", ".webm", ".mov", ".avi", ".flv", ".mpeg"],
+  "multiFile": false,
+  "tags": ["convert", "konversi", "video", "mp4", "mkv", "webm", "mov", "avi"]
+}

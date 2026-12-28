@@ -1,0 +1,14 @@
+{
+  "id": "audio-normalize",
+  "name": "Normalisasi Loudness (LUFS)",
+  "category": "audio",
+  "order": 5,
+  "icon": "sliders-horizontal",
+  "description": "Ratakan kekerasan suara audio ke standar podcast/streaming (-14/-16/-23 LUFS) dan opsi hapus hening.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp3", ".wav", ".flac", ".m4a", ".ogg", ".opus"],
+  "multiFile": false,
+  "tags": ["normalize", "loudnorm", "lufs", "podcast", "volume", "silence", "hening", "audio"]
+}

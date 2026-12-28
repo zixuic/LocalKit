@@ -1,0 +1,14 @@
+{
+  "id": "pdf-to-images",
+  "name": "PDF ke Gambar",
+  "category": "document",
+  "order": 3,
+  "icon": "images",
+  "description": "Render halaman PDF menjadi gambar PNG atau JPG (72–300 DPI), otomatis dikemas ZIP jika banyak halaman.",
+  "engine": "python",
+  "requires": ["python", "pymupdf"],
+  "offline": true,
+  "accepts": [".pdf"],
+  "multiFile": false,
+  "tags": ["pdf", "png", "jpg", "gambar", "render", "convert", "halaman"]
+}

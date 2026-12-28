@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Photo card with angled copyright rubber stamp badge sliding into corner">
+  <defs>
+    <clipPath id="iwm-clip">
+      <rect x="37" y="19" width="134" height="56" rx="2"/>
+    </clipPath>
+  </defs>
+  <style><![CDATA[
+    .iwm-stamp { transform-origin: 162px 62px; animation: iwm-slide 3.2s ease-in-out infinite; }
+    .iwm-band { animation: iwm-glide 3.2s ease-in-out infinite; }
+    .iwm-burst { transform-origin: 162px 62px; animation: iwm-pop 3.2s ease-in-out infinite; }
+    @keyframes iwm-slide {
+      0%, 100% { transform: translate(16px, -16px) rotate(-14deg) scale(1.06); }
+      38%, 74% { transform: translate(0px, 0px) rotate(-8deg) scale(1); }
+      88% { transform: translate(4px, -4px) rotate(-10deg) scale(1.02); }
+    }
+    @keyframes iwm-glide {
+      0%, 100% { transform: translateX(-8px); opacity: 0.45; }
+      40%, 74% { transform: translateX(0px); opacity: 0.85; }
+    }
+    @keyframes iwm-pop {
+      0%, 30%, 84%, 100% { transform: scale(0.7); opacity: 0; }
+      42%, 68% { transform: scale(1.04); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Photo card with hard offset shadow -->
+  <rect x="33" y="15" width="148" height="70" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="30" y="12" width="148" height="70" rx="4" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <g clip-path="url(#iwm-clip)">
+    <rect x="37" y="19" width="134" height="56" fill="var(--sv-tint-2, #d8e7ef)"/>
+    <circle cx="143" cy="33" r="8" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <!-- Chunky flat cloud -->
+    <path d="M52 38 H78 A6 6 0 0 0 76 26 A8 8 0 0 0 60 28 A5.5 5.5 0 0 0 52 38 Z" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Bold rolling hills -->
+    <path d="M35 76 L68 50 L108 66 L142 46 L173 66 V76 Z" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M35 76 L86 58 L130 70 L173 58 V76 Z" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Subtle diagonal watermark ribbon -->
+    <g class="iwm-band">
+      <g transform="rotate(-18 104 47)">
+        <rect x="10" y="39" width="190" height="16" fill="var(--sv-card, #fcf9f2)" fill-opacity="0.58" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text x="104" y="50" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="800" letter-spacing="2" fill="var(--sv-ink, #2f2822)" fill-opacity="0.7">&#169; SAMPLE &#183; &#169; SAMPLE</text>
+      </g>
+    </g>
+  </g>
+  <rect x="37" y="19" width="134" height="56" rx="2" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+
+  <!-- Impact ticks around stamp corner -->
+  <g class="iwm-burst" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linecap="round">
+    <line x1="136" y1="44" x2="130" y2="39"/>
+    <line x1="143" y1="39" x2="140" y2="33"/>
+    <line x1="191" y1="46" x2="197" y2="41"/>
+    <line x1="194" y1="72" x2="201" y2="75"/>
+  </g>
+
+  <!-- Angled rubber stamp badge sliding into corner -->
+  <g class="iwm-stamp">
+    <rect x="139" y="49" width="48" height="29" rx="3.5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="136" y="46" width="48" height="29" rx="3.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="140" y="50" width="40" height="21" rx="2" fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <circle cx="151" cy="60.5" r="6.5" fill="var(--sv-on-accent, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.5"/>
+    <text x="151" y="63.7" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="900" fill="var(--sv-accent, #d95d24)">&#169;</text>
+    <text x="169" y="59.2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="6.4" font-weight="900" letter-spacing="0.4" fill="var(--sv-on-accent, #fcf9f2)">MARK</text>
+    <rect x="160" y="62.2" width="17" height="3" rx="1" fill="var(--sv-accent-soft, #f2c395)"/>
+  </g>
+</svg>

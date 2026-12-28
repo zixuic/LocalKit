@@ -1,0 +1,14 @@
+{
+  "id": "audio-trim-merge",
+  "name": "Potong & Gabung Audio",
+  "category": "audio",
+  "order": 3,
+  "icon": "audio-lines",
+  "description": "Potong bagian audio dengan player preview atau gabungkan beberapa file audio secara berurutan.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp3", ".wav", ".flac", ".m4a", ".ogg", ".opus"],
+  "multiFile": true,
+  "tags": ["potong", "trim", "cut", "gabung", "merge", "audio", "mp3", "wav"]
+}

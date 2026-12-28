@@ -1,0 +1,14 @@
+{
+  "id": "pdf-merge-split",
+  "name": "Gabung & Pisah PDF",
+  "category": "document",
+  "order": 1,
+  "icon": "file-stack",
+  "description": "Gabungkan banyak file PDF sesuai urutan atau pisah/ekstrak rentang halaman (mis. 1-3, 5, 8-10).",
+  "engine": "python",
+  "requires": ["python", "pypdf"],
+  "offline": true,
+  "accepts": [".pdf"],
+  "multiFile": true,
+  "tags": ["pdf", "merge", "gabung", "split", "pisah", "halaman", "dokumen"]
+}

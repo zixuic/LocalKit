@@ -1,0 +1,14 @@
+{
+  "id": "video-trim-cut",
+  "name": "Potong Video (Cut / Trim)",
+  "category": "media",
+  "order": 2,
+  "icon": "scissors",
+  "description": "Potong bagian video dengan preview player lokal. Mendukung mode instan (stream copy) dan re-encode akurat.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp4", ".mkv", ".webm", ".mov", ".avi"],
+  "multiFile": false,
+  "tags": ["cut", "trim", "potong", "video", "clip", "ffmpeg"]
+}

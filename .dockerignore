@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+storage/
+models/
+.env
+.git/
+tests/
+*.log
+*.tmp
+Start-LocalKit.cmd

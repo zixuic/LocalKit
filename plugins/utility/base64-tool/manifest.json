@@ -1,0 +1,14 @@
+{
+  "id": "base64-tool",
+  "name": "Base64 & Data URI",
+  "category": "utility",
+  "order": 4,
+  "icon": "binary",
+  "description": "Encode/decode teks UTF-8 atau konversi file menjadi Base64 / Data URI dan sebaliknya di browser.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": ["*/*"],
+  "multiFile": false,
+  "tags": ["base64", "encode", "decode", "datauri", "utf8", "gambar"]
+}

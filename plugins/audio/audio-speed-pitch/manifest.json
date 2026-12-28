@@ -1,0 +1,14 @@
+{
+  "id": "audio-speed-pitch",
+  "name": "Kecepatan, Pitch & Volume Audio",
+  "category": "audio",
+  "order": 4,
+  "icon": "gauge",
+  "description": "Ubah tempo (0.5x–2.0x), geser nada/pitch (semitone), dan atur gain volume dB audio.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp3", ".wav", ".flac", ".m4a", ".ogg", ".opus"],
+  "multiFile": false,
+  "tags": ["speed", "kecepatan", "tempo", "pitch", "nada", "volume", "audio", "ffmpeg"]
+}

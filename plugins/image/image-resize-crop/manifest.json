@@ -1,0 +1,14 @@
+{
+  "id": "image-resize-crop",
+  "name": "Resize, Crop & Rotate Gambar",
+  "category": "image",
+  "order": 2,
+  "icon": "crop",
+  "description": "Ubah ukuran (px/%), crop rasio aspek (1:1, 16:9, 4:5, bebas), putar, dan balik gambar langsung di browser.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp"],
+  "multiFile": false,
+  "tags": ["resize", "crop", "potong", "rotate", "putar", "flip", "gambar", "dimensi"]
+}

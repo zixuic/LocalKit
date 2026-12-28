@@ -1,0 +1,13 @@
+# Ganti dengan domain Anda saat deploy di VPS publik
+tools.example.com {
+    encode zstd gzip
+
+    request_body {
+        max_size 512MB
+    }
+
+    reverse_proxy localkit:4800 {
+        # Wajib agar progres SSE (Server-Sent Events) tidak tertahan di buffer proxy
+        flush_interval -1
+    }
+}

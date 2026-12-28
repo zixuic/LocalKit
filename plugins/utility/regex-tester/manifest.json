@@ -1,0 +1,14 @@
+{
+  "id": "regex-tester",
+  "name": "Regex Tester & Cheatsheet",
+  "category": "utility",
+  "order": 7,
+  "icon": "regex",
+  "description": "Uji ekspresi reguler secara langsung dengan highlight match, capture group, dan fitur replace.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": [],
+  "multiFile": false,
+  "tags": ["regex", "regexp", "pola", "pencarian", "replace", "match", "validasi"]
+}

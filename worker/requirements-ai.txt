@@ -1,0 +1,16 @@
+# Optional AI & Neural packs for LocalKit.
+# Install selectively using:
+#   node scripts/setup-ai.mjs rembg
+#   node scripts/setup-ai.mjs ocr
+#   node scripts/setup-ai.mjs piper
+#   node scripts/setup-ai.mjs all
+
+# Remove Background (lightweight CPU ONNX ~4.7 MB model u2netp)
+# rembg>=2.0.60
+# onnxruntime>=1.20.0
+
+# Offline OCR (RapidOCR ONNX ~15 MB, Latin/ID/EN)
+# rapidocr-onnxruntime>=1.4.0
+
+# Neural Offline TTS (Piper ONNX)
+# piper-tts>=1.2.0

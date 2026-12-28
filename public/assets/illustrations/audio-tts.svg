@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Text to speech voice wave illustration">
+  <style><![CDATA[
+    .tts-w1 { animation: tts-wave 2.6s ease-in-out infinite; transform-origin: 146px 46px; }
+    .tts-w2 { animation: tts-wave 2.6s ease-in-out 0.25s infinite; transform-origin: 146px 46px; }
+    .tts-w3 { animation: tts-wave 2.6s ease-in-out 0.5s infinite; transform-origin: 146px 46px; }
+    .tts-l1 { animation: tts-pulse 2.6s ease-in-out infinite; }
+    .tts-l2 { animation: tts-pulse 2.6s ease-in-out 0.3s infinite; }
+    @keyframes tts-wave {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    @keyframes tts-pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle accents -->
+  <circle cx="22" cy="18" r="2.6" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+  <path d="M196 14h6M199 11v6" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round"/>
+
+  <!-- Left text card + offset shadow -->
+  <rect x="27" y="21" width="66" height="56" rx="5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="24" y="18" width="66" height="56" rx="5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Aa header badge -->
+  <rect x="31" y="25" width="24" height="17" rx="3" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <text x="43" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="var(--sv-ink, #2f2822)">Aa</text>
+  <rect x="61" y="30" width="21" height="5" rx="2" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3"/>
+
+  <!-- Chunky text bars -->
+  <line class="tts-l1" x1="33" y1="51" x2="80" y2="51" stroke="var(--sv-ink, #2f2822)" stroke-width="3.2" stroke-linecap="round"/>
+  <line class="tts-l2" x1="33" y1="59" x2="72" y2="59" stroke="var(--sv-muted, #7a6d60)" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="33" y1="67" x2="60" y2="67" stroke="var(--sv-ink, #2f2822)" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Connector arrow -->
+  <path d="M96 46h12M103 41l5 5-5 5" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Speech bubble shadow -->
+  <path d="M121 21h70a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6h-42l-14 11v-11h-14a6 6 0 0 1-6-6V27a6 6 0 0 1 6-6z" fill="var(--sv-shadow, #3d342c)"/>
+  <!-- Speech bubble body -->
+  <path d="M118 18h70a6 6 0 0 1 6 6v40a6 6 0 0 1-6 6h-42l-14 11V70h-14a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- Speaker cone inside speech bubble -->
+  <path d="M126 39h9l10-9v32l-10-9h-9z" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Animated sound wave arcs -->
+  <g fill="none" stroke="var(--sv-on-accent, #fcf9f2)" stroke-width="2.6" stroke-linecap="round">
+    <path class="tts-w1" d="M153 38a12 12 0 0 1 0 16"/>
+    <path class="tts-w2" d="M161 32a19 19 0 0 1 0 28"/>
+    <path class="tts-w3" d="M169 27a26 26 0 0 1 0 38"/>
+  </g>
+
+  <!-- TTS stamp tab -->
+  <rect x="160" y="75" width="32" height="14" rx="3" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="158" y="73" width="32" height="14" rx="3" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+  <text x="174" y="83" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="var(--sv-ink, #2f2822)">TTS</text>
+</svg>

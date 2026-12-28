@@ -1,0 +1,14 @@
+{
+  "id": "id-password-gen",
+  "name": "Generator UUID, Password & Token",
+  "category": "utility",
+  "order": 8,
+  "icon": "key-round",
+  "description": "Buat UUID v4/v7, password kuat dengan kalkulasi entropi, passphrase, dan token acak secara kriptografis.",
+  "engine": "browser",
+  "requires": ["browser"],
+  "offline": true,
+  "accepts": [],
+  "multiFile": false,
+  "tags": ["uuid", "guid", "password", "passphrase", "token", "random", "kunci", "keamanan"]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pdf-extract-text",
+  "name": "Ekstrak Teks & Gambar PDF",
+  "category": "document",
+  "order": 5,
+  "icon": "file-search",
+  "description": "Ambil seluruh teks dari dokumen PDF ke TXT/Markdown atau ekstrak semua gambar tertanam sebagai ZIP.",
+  "engine": "python",
+  "requires": ["python", "pymupdf"],
+  "offline": true,
+  "accepts": [".pdf"],
+  "multiFile": false,
+  "tags": ["pdf", "ekstrak", "teks", "gambar", "txt", "markdown", "extract"]
+}

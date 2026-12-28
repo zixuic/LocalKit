@@ -1,0 +1,14 @@
+{
+  "id": "image-pas-foto",
+  "name": "Pembuat Pas Foto Otomatis",
+  "category": "image",
+  "order": 8,
+  "icon": "id-card",
+  "description": "Ganti latar belakang foto ke Merah/Biru/Putih secara offline, crop ukuran resmi 2×3, 3×4, atau 4×6, plus lembar cetak 4R.",
+  "engine": "python",
+  "requires": ["python", "pillow", "rembg"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp"],
+  "multiFile": false,
+  "tags": ["pas foto", "id photo", "latar merah", "latar biru", "3x4", "4x6", "2x3", "cetak", "4r", "ktp", "ijazah", "removebg"]
+}

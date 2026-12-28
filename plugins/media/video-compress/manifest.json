@@ -1,0 +1,14 @@
+{
+  "id": "video-compress",
+  "name": "Kompres Video",
+  "category": "media",
+  "order": 3,
+  "icon": "minimize-2",
+  "description": "Kecilkan ukuran video MP4 (H.264 + AAC) dengan preset CRF dan pilihan batas resolusi.",
+  "engine": "ffmpeg",
+  "requires": ["ffmpeg"],
+  "offline": true,
+  "accepts": [".mp4", ".mkv", ".webm", ".mov", ".avi"],
+  "multiFile": false,
+  "tags": ["kompres", "compress", "perkecil", "video", "mp4", "h264", "crf"]
+}

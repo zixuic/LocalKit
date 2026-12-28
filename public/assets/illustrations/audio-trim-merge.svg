@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="Audio trim and merge waveform tracks illustration">
+  <style><![CDATA[
+    .atm-a { animation: atm-in-a 3.2s ease-in-out infinite; }
+    .atm-b { animation: atm-in-b 3.2s ease-in-out infinite; }
+    .atm-cut { animation: atm-bob 3.2s ease-in-out infinite; }
+    @keyframes atm-in-a { 0%, 100% { transform: translateX(-4px); } 50%, 72% { transform: translateX(3px); } }
+    @keyframes atm-in-b { 0%, 100% { transform: translateX(4px); } 50%, 72% { transform: translateX(-3px); } }
+    @keyframes atm-bob { 0%, 100% { transform: translateY(0); } 50%, 72% { transform: translateY(-2.5px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Subtle accents -->
+  <path d="M18 16h7M21.5 12.5v7" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="198" cy="18" r="2.8" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+
+  <!-- Timeline baseline ruler -->
+  <line x1="20" y1="84" x2="200" y2="84" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M28 84v-4M54 84v-3M80 84v-4M110 84v-5M140 84v-4M166 84v-3M192 84v-4" stroke="var(--sv-muted, #7a6d60)" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Track A waveform panel -->
+  <g class="atm-a">
+    <rect x="23" y="30" width="80" height="42" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="20" y="27" width="80" height="42" rx="4" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Waveform bars A -->
+    <g fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3">
+      <rect x="28" y="42" width="5.5" height="12" rx="2"/>
+      <rect x="37" y="36" width="5.5" height="24" rx="2"/>
+      <rect x="46" y="40" width="5.5" height="16" rx="2"/>
+      <rect x="55" y="33" width="5.5" height="30" rx="2"/>
+      <rect x="64" y="38" width="5.5" height="20" rx="2"/>
+      <rect x="73" y="41" width="5.5" height="14" rx="2"/>
+      <rect x="82" y="35" width="5.5" height="26" rx="2"/>
+    </g>
+    <!-- Tag A -->
+    <rect x="24" y="13" width="22" height="13" rx="2.5" fill="var(--sv-tint-2, #d8e7ef)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <text x="35" y="22.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="var(--sv-ink, #2f2822)">A</text>
+  </g>
+
+  <!-- Track B waveform panel -->
+  <g class="atm-b">
+    <rect x="123" y="30" width="80" height="42" rx="4" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="120" y="27" width="80" height="42" rx="4" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <!-- Waveform bars B -->
+    <g fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3">
+      <rect x="131" y="37" width="5.5" height="22" rx="2"/>
+      <rect x="140" y="33" width="5.5" height="30" rx="2"/>
+      <rect x="149" y="41" width="5.5" height="14" rx="2"/>
+      <rect x="158" y="36" width="5.5" height="24" rx="2"/>
+      <rect x="167" y="40" width="5.5" height="16" rx="2"/>
+      <rect x="176" y="34" width="5.5" height="28" rx="2"/>
+      <rect x="185" y="42" width="5.5" height="12" rx="2"/>
+    </g>
+    <!-- Tag B -->
+    <rect x="174" y="13" width="22" height="13" rx="2.5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <text x="185" y="22.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="var(--sv-ink, #2f2822)">B</text>
+  </g>
+
+  <!-- Central vertical cut/splice handle -->
+  <g class="atm-cut">
+    <line x1="110" y1="14" x2="110" y2="78" stroke="var(--sv-ink, #2f2822)" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="110,8 117,16 110,24 103,16" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="110,69 115,75 110,81 105,75" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8" stroke-linejoin="round"/>
+  </g>
+</svg>

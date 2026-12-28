@@ -1,0 +1,14 @@
+{
+  "id": "image-metadata",
+  "name": "Lihat & Hapus EXIF Metadata",
+  "category": "image",
+  "order": 7,
+  "icon": "eye-off",
+  "description": "Inspeksi informasi kamera/tanggal/GPS EXIF pada foto dan buat salinan bersih tanpa metadata demi privasi.",
+  "engine": "python",
+  "requires": ["python", "pillow"],
+  "offline": true,
+  "accepts": [".jpg", ".jpeg", ".png", ".webp", ".tiff"],
+  "multiFile": false,
+  "tags": ["exif", "metadata", "gps", "privasi", "strip", "hapus exif", "gambar", "foto"]
+}

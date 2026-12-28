@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" width="220" height="96" role="img" aria-label="3x4 passport photo card with scanning cut guide transforming into a 4R 2x2 print sheet">
+  <defs>
+    <clipPath id="ipf-clip">
+      <rect x="35" y="17" width="46" height="56" rx="2"/>
+    </clipPath>
+    <g id="ipf-tile">
+      <rect width="20" height="23" rx="1.5" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+      <path d="M3 22 C4 16 7 14 10 14 C13 14 16 16 17 22 Z" fill="var(--sv-ink, #2f2822)"/>
+      <path d="M7.5 14 L10 18 L12.5 14 Z" fill="var(--sv-card, #fcf9f2)"/>
+      <circle cx="10" cy="9.2" r="4.1" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+      <path d="M6 8.6 C6.3 5.2 8.2 4.5 10.2 4.5 C12.2 4.5 13.8 5.5 14 8.6 C12.5 7 9 6.8 6 8.6 Z" fill="var(--sv-ink, #2f2822)"/>
+    </g>
+  </defs>
+  <style><![CDATA[
+    .ipf-cut { transform-origin: 58px 45px; animation: ipf-crop 3.2s ease-in-out infinite; }
+    .ipf-scan { animation: ipf-sweep 3.2s ease-in-out infinite; }
+    .ipf-arr { animation: ipf-nudge 3.2s ease-in-out infinite; }
+    .ipf-sheet { animation: ipf-float 3.2s ease-in-out infinite; }
+    .ipf-t1 { animation: ipf-pop 3.2s ease-in-out infinite; }
+    .ipf-t2 { animation: ipf-pop 3.2s ease-in-out 0.18s infinite; }
+    .ipf-t3 { animation: ipf-pop 3.2s ease-in-out 0.36s infinite; }
+    .ipf-t4 { animation: ipf-pop 3.2s ease-in-out 0.54s infinite; }
+    @keyframes ipf-crop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.94); }
+    }
+    @keyframes ipf-sweep {
+      0%, 10% { transform: translateY(0px); opacity: 0; }
+      20%, 72% { opacity: 1; }
+      84%, 100% { transform: translateY(50px); opacity: 0; }
+    }
+    @keyframes ipf-nudge {
+      0%, 15%, 100% { transform: translateX(0px); }
+      50%, 68% { transform: translateX(4px); }
+    }
+    @keyframes ipf-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes ipf-pop {
+      0%, 15%, 94%, 100% { opacity: 0.72; }
+      48%, 74% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  ]]></style>
+
+  <!-- Left 3x4 Portrait Card -->
+  <rect x="33" y="15" width="56" height="66" rx="3.5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="30" y="12" width="56" height="66" rx="3.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+  <g clip-path="url(#ipf-clip)">
+    <rect x="35" y="17" width="46" height="56" fill="var(--sv-accent, #d95d24)"/>
+    <!-- Crisp formal ID portrait silhouette -->
+    <path d="M37 74 C39 58 47 52 58 52 C69 52 77 58 79 74 Z" fill="var(--sv-ink, #2f2822)"/>
+    <path d="M50 53 L58 65 L66 53 Z" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M55 53 L58 59 L61 53 Z" fill="var(--sv-accent-soft, #f2c395)"/>
+    <rect x="53.5" y="46" width="9" height="9" rx="2" fill="var(--sv-tint, #eed9bf)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.4"/>
+    <ellipse cx="58" cy="36.5" rx="10" ry="11.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.8"/>
+    <path d="M47.8 34.5 C48.2 25.5 53.5 23 59 23 C64.5 23 68.5 27 68.2 34.5 C64.5 30 55 29.5 47.8 34.5 Z" fill="var(--sv-ink, #2f2822)"/>
+
+    <!-- Bold scanning bar -->
+    <g class="ipf-scan">
+      <rect x="35" y="18" width="46" height="4.5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.2"/>
+    </g>
+  </g>
+  <rect x="35" y="17" width="46" height="56" rx="2" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+
+  <!-- Outer L-shaped cut guides -->
+  <g class="ipf-cut" fill="none" stroke="var(--sv-ink, #2f2822)" stroke-width="2.4" stroke-linecap="square">
+    <path d="M24 19 V8 H35"/>
+    <path d="M81 8 H92 V19"/>
+    <path d="M24 71 V82 H35"/>
+    <path d="M81 82 H92 V71"/>
+  </g>
+
+  <!-- 3x4 Dimension Badge -->
+  <rect x="43" y="74" width="34" height="14" rx="2.5" fill="var(--sv-shadow, #3d342c)"/>
+  <rect x="41" y="72" width="34" height="14" rx="2.5" fill="var(--sv-ink, #2f2822)" stroke="var(--sv-card, #fcf9f2)" stroke-width="1.4"/>
+  <text x="58" y="81.9" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="800" fill="var(--sv-on-accent, #fcf9f2)">3&#215;4</text>
+
+  <!-- Chunky Arrow -->
+  <g class="ipf-arr">
+    <path d="M100 45 H111 V39 L122 47.5 L111 56 V50 H100 Z" fill="var(--sv-shadow, #3d342c)"/>
+    <path d="M98 42.5 H109 V36.5 L120 45 L109 53.5 V47.5 H98 Z" fill="var(--sv-accent, #d95d24)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.9" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right 4R 2x2 Print Sheet -->
+  <g class="ipf-sheet">
+    <rect x="133" y="13" width="60" height="72" rx="3.5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="130" y="10" width="60" height="72" rx="3.5" fill="var(--sv-card, #fcf9f2)" stroke="var(--sv-ink, #2f2822)" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Dashed cut crosshairs -->
+    <g stroke="var(--sv-muted, #7a6d60)" stroke-width="1.2" stroke-dasharray="2.5 2">
+      <line x1="160" y1="14" x2="160" y2="70"/>
+      <line x1="134" y1="42" x2="186" y2="42"/>
+    </g>
+
+    <!-- 2x2 Mini Portrait Tiles -->
+    <use href="#ipf-tile" class="ipf-t1" x="137" y="16"/>
+    <use href="#ipf-tile" class="ipf-t2" x="163" y="16"/>
+    <use href="#ipf-tile" class="ipf-t3" x="137" y="45"/>
+    <use href="#ipf-tile" class="ipf-t4" x="163" y="45"/>
+
+    <!-- 4R Badge -->
+    <rect x="146" y="74" width="32" height="14" rx="2.5" fill="var(--sv-shadow, #3d342c)"/>
+    <rect x="144" y="72" width="32" height="14" rx="2.5" fill="var(--sv-accent-soft, #f2c395)" stroke="var(--sv-ink, #2f2822)" stroke-width="1.6"/>
+    <text x="160" y="81.8" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="800" fill="var(--sv-ink, #2f2822)">4R</text>
+  </g>
+</svg>

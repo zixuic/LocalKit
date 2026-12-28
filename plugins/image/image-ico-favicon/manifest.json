@@ -1,0 +1,14 @@
+{
+  "id": "image-ico-favicon",
+  "name": "Generator Favicon & ICO",
+  "category": "image",
+  "order": 6,
+  "icon": "globe",
+  "description": "Buat file .ico multi-resolusi (16–256px) lengkap dengan paket PNG favicon dan snippet web manifest.",
+  "engine": "python",
+  "requires": ["python", "pillow"],
+  "offline": true,
+  "accepts": [".png", ".jpg", ".jpeg", ".webp"],
+  "multiFile": false,
+  "tags": ["favicon", "ico", "icon", "website", "pwa", "apple-touch-icon"]
+}

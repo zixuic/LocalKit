@@ -1,0 +1,14 @@
+{
+  "id": "audio-tts",
+  "name": "Text-to-Speech (TTS) Offline",
+  "category": "audio",
+  "order": 1,
+  "icon": "volume-2",
+  "description": "Ubah teks menjadi audio WAV atau MP3 secara 100% offline (Windows SAPI5, eSpeak-NG, atau Piper Neural TTS).",
+  "engine": "sapi",
+  "requires": ["tts"],
+  "offline": true,
+  "accepts": [],
+  "multiFile": false,
+  "tags": ["tts", "suara", "voice", "text to speech", "bacakan", "narasi", "wav", "mp3", "offline"]
+}
