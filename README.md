@@ -1,3 +1,12 @@
+---
+title: LocalKit
+emoji: 🛠️
+colorFrom: gray
+colorTo: red
+sdk: docker
+app_port: 4800
+---
+
 # LocalKit
 
 **LocalKit** adalah web toolkit serbaguna open-source, tanpa iklan, tanpa akun, dan tanpa pelacak. Seluruh pemrosesan dilakukan di komputer Anda sendiri (mode lokal) atau di VPS milik Anda sendiri (mode web publik multi-user) menggunakan tool open-source seperti **FFmpeg**, **yt-dlp**, **Python 3.12**, **Pillow**, **PyMuPDF**, **pypdf**, **python-docx**, **openpyxl**, **ONNX**, dan Web Crypto API.

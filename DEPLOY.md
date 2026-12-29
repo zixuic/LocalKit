@@ -2,11 +2,33 @@
 
 LocalKit menggunakan **Node.js + FFmpeg + yt-dlp + Python (PyMuPDF, Pillow, python-docx, openpyxl, eSpeak-NG)** sehingga **seluruh 41 tool** berjalan penuh jika dideploy sebagai container Docker (bukan hosting statis/serverless seperti Vercel).
 
-Repo sudah dilengkapi konfigurasi siap pakai untuk **Render**, **Railway**, **Fly.io**, dan **VPS Docker** — semuanya otomatis memberi **subdomain HTTPS gratis**.
+---
+
+## 1. Hugging Face Spaces *(Rekomendasi — 100% Gratis, TANPA Kartu Kredit, 2 vCPU + 16 GB RAM, `*.hf.space`)*
+`README.md` sudah dilengkapi metadata Docker (`sdk: docker`, `app_port: 4800`) sehingga siap langsung di-push ke Hugging Face Spaces:
+
+1. Buat akun gratis di [huggingface.co/join](https://huggingface.co/join) *(tidak butuh kartu kredit)*.
+2. Klik **New Space** ([huggingface.co/new-space](https://huggingface.co/new-space)):
+   - **Space name**: `localkit`
+   - **SDK**: pilih **Docker** → template **Blank**
+   - **Hardware**: **CPU basic · 2 vCPU · 16 GB · FREE**
+   - **Visibility**: Public atau Private (bebas)
+   - Klik **Create Space**.
+3. Buat Access Token (tipe **Write**) di [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
+4. Push repo LocalKit dari PowerShell:
+   ```powershell
+   Set-Location C:\Users\well\Documents\LocalKit
+   git remote add hf https://huggingface.co/spaces/<USERNAME_HF>/localkit
+   git push hf main
+   ```
+   *(Saat diminta password, masukkan **Access Token** Hugging Face Anda.)*
+5. Tunggu build Docker selesai (~3–5 menit), lalu buka langsung di URL subdomain gratis Anda:
+   **`https://<USERNAME_HF>-localkit.hf.space`**
+6. *(Opsional)* Di tab **Settings → Variables and secrets**, tambahkan Secret `SESSION_SECRET` (string acak ≥ 32 karakter). Untuk mengaktifkan **AI RemoveBG + OCR + Piper TTS** di RAM 16 GB gratis, cukup ubah `ARG INSTALL_AI=0` menjadi `ARG INSTALL_AI=1` di `Dockerfile` lalu `git push hf main`.
 
 ---
 
-## 1. Render.com *(Paling Cepat — Gratis Subdomain `*.onrender.com`)*
+## 2. Render.com *(Gratis Subdomain `*.onrender.com`, butuh verifikasi kartu)*
 1. Login ke [dashboard.render.com](https://dashboard.render.com) menggunakan akun GitHub Anda.
 2. Klik **New +** → **Blueprint** → pilih repository **`zixuic/LocalKit`**.
 3. Render otomatis membaca `render.yaml` (`Dockerfile`, `/api/health`, `SESSION_SECRET` otomatis).
