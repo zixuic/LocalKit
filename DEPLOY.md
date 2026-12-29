@@ -17,7 +17,7 @@ LocalKit menggunakan **Node.js + FFmpeg + yt-dlp + Python (PyMuPDF, Pillow, pyth
 3. Buat Access Token (tipe **Write**) di [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens).
 4. Push repo LocalKit dari PowerShell:
    ```powershell
-   Set-Location C:\Users\well\Documents\LocalKit
+   cd LocalKit
    git remote add hf https://huggingface.co/spaces/<USERNAME_HF>/localkit
    git push hf main
    ```
