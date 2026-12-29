@@ -5,6 +5,7 @@ models/
 .env
 .git/
 tests/
+design-system/
 *.log
 *.tmp
 Start-LocalKit.cmd

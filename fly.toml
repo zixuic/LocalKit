@@ -1,0 +1,32 @@
+app = 'localkit-app'
+primary_region = 'sin'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  HOST = '0.0.0.0'
+  PORT = '4800'
+  TRUST_PROXY = '1'
+  MAX_CONCURRENCY = '1'
+  RESULT_TTL_MINUTES = '30'
+
+[http_service]
+  internal_port = 4800
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '15s'
+    method = 'GET'
+    path = '/api/health'
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1

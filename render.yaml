@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: localkit
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MAX_CONCURRENCY
+        value: "1"
+      - key: RESULT_TTL_MINUTES
+        value: "30"
+      - key: SESSION_SECRET
+        generateValue: true
