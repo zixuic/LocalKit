@@ -8,6 +8,7 @@ import Busboy from 'busboy'
 
 import { loadConfig } from './config.mjs'
 import {
+  applyCorsHeaders,
   applySecurityHeaders,
   assertInsideDir,
   checkMutationGuard,
@@ -199,6 +200,12 @@ export async function createServer(overrides = {}) {
 
   const server = http.createServer(async (req, res) => {
     applySecurityHeaders(res)
+    applyCorsHeaders(req, res, config)
+
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204)
+      return res.end()
+    }
 
     let url
     let pathname

@@ -1,3 +1,13 @@
+export function getApiBase() {
+  return String(window.LOCALKIT_API_BASE || '').trim().replace(/\/+$/, '')
+}
+
+export function apiUrl(path) {
+  const base = getApiBase()
+  if (!base) return path
+  return `${base}${path.startsWith('/') ? path : `/${path}`}`
+}
+
 export function formatBytes(bytes) {
   const n = Number(bytes) || 0
   if (n < 1024) return `${n} B`
@@ -58,7 +68,7 @@ export async function copyText(text) {
 }
 
 export async function apiGet(path) {
-  const res = await fetch(path, { credentials: 'same-origin' })
+  const res = await fetch(apiUrl(path), { credentials: getApiBase() ? 'include' : 'same-origin' })
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: `HTTP ${res.status}` }))
     throw new Error(err.error || `HTTP ${res.status}`)
@@ -67,9 +77,9 @@ export async function apiGet(path) {
 }
 
 export async function apiPostJson(path, body) {
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     method: 'POST',
-    credentials: 'same-origin',
+    credentials: getApiBase() ? 'include' : 'same-origin',
     headers: { 'Content-Type': 'application/json', 'X-LocalKit': '1' },
     body: JSON.stringify(body || {}),
   })
@@ -79,9 +89,9 @@ export async function apiPostJson(path, body) {
 }
 
 export async function apiDelete(path) {
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     method: 'DELETE',
-    credentials: 'same-origin',
+    credentials: getApiBase() ? 'include' : 'same-origin',
     headers: { 'X-LocalKit': '1' },
   })
   const data = await res.json().catch(() => ({}))
@@ -99,7 +109,7 @@ export function submitJobFiles({ toolId, files = [], options = {}, onUploadProgr
     }
 
     const xhr = new XMLHttpRequest()
-    xhr.open('POST', '/api/jobs', true)
+    xhr.open('POST', apiUrl('/api/jobs'), true)
     xhr.withCredentials = true
     xhr.setRequestHeader('X-LocalKit', '1')
     xhr.upload.onprogress = (ev) => {
@@ -130,7 +140,7 @@ export function connectEvents(onJob) {
 
   const open = () => {
     if (closed) return
-    es = new EventSource('/api/events', { withCredentials: true })
+    es = new EventSource(apiUrl('/api/events'), { withCredentials: true })
     es.addEventListener('job', (ev) => {
       try {
         onJob(JSON.parse(ev.data))
@@ -153,7 +163,7 @@ export function connectEvents(onJob) {
 }
 
 export function getJobDownloadUrl(jobId, filename) {
-  return `/api/jobs/${encodeURIComponent(jobId)}/download/${encodeURIComponent(filename)}`
+  return apiUrl(`/api/jobs/${encodeURIComponent(jobId)}/download/${encodeURIComponent(filename)}`)
 }
 
 export function refreshIcons(root = document) {

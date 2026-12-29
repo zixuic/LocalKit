@@ -192,7 +192,9 @@ export function initJobDrawer({ onJobUpdated, getTools, onChainFile } = {}) {
         if (!job || !fileMeta || !targetTool) return
         btn.disabled = true
         try {
-          const res = await fetch(getJobDownloadUrl(job.id, fileMeta.name), { credentials: 'same-origin' })
+          const res = await fetch(getJobDownloadUrl(job.id, fileMeta.name), {
+            credentials: window.LOCALKIT_API_BASE ? 'include' : 'same-origin',
+          })
           if (!res.ok) throw new Error(`Gagal mengambil file (${res.status})`)
           const blob = await res.blob()
           const fileObj = new File([blob], fileMeta.displayName || fileMeta.name, {

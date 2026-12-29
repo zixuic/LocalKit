@@ -67,3 +67,28 @@ cp .env.example .env   # isi SESSION_SECRET acak
 docker compose up -d --build
 ```
 Untuk menyertakan **AI lokal** (`rembg` ONNX, `RapidOCR`, `Piper TTS`), ubah `INSTALL_AI: "1"` di `docker-compose.yml` (butuh RAM ≥ 2 GB).
+
+---
+
+## 5. Mode Hybrid: Domain Gratis `*.vercel.app` + Backend Docker *(Tetap Bebas Upload 512 MB)*
+Jika Anda ingin URL cantik **`https://localkit-anda.vercel.app`** tanpa terkena batas upload 4.5 MB dari Vercel:
+
+1. **Jalankan backend LocalKit di Docker** (Hugging Face Spaces / Docker Sandbox / VPS) dan set environment variable:
+   ```env
+   ALLOWED_ORIGINS=https://localkit-anda.vercel.app
+   TRUST_PROXY=1
+   ```
+2. **Deploy frontend ke Vercel**:
+   - Buka [vercel.com/new](https://vercel.com/new) → import repo **`zixuic/LocalKit`** (Vercel otomatis membaca `vercel.json`).
+   - Di bagian **Environment Variables**, tambahkan:
+     - `LOCALKIT_API_BASE` = `https://<URL-DOCKER-ANDA>` *(contoh: `https://username-localkit.hf.space`)*
+   - Klik **Deploy**.
+3. Browser membuka `https://localkit-anda.vercel.app`, sementara upload & proses tool langsung terhubung ke backend Docker Anda (tetap mendukung upload hingga **512 MB** dan seluruh **41 tool**).
+
+```bash
+git clone https://github.com/zixuic/LocalKit.git
+cd LocalKit
+cp .env.example .env   # isi SESSION_SECRET acak
+docker compose up -d --build
+```
+Untuk menyertakan **AI lokal** (`rembg` ONNX, `RapidOCR`, `Piper TTS`), ubah `INSTALL_AI: "1"` di `docker-compose.yml` (butuh RAM ≥ 2 GB).

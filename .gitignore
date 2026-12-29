@@ -2,6 +2,7 @@ node_modules/
 .venv/
 storage/
 models/
+dist-vercel/
 tests/tmp-*/
 .env
 .env.*

@@ -124,6 +124,20 @@ function verifySignedToken(token, secret) {
   return sid
 }
 
+export function applyCorsHeaders(req, res, config) {
+  const origin = req.headers.origin
+  if (!origin || !config.allowedOrigins?.length) return false
+  const cleanOrigin = String(origin).replace(/\/+$/, '')
+  const matched = config.allowedOrigins.some((o) => o.toLowerCase() === cleanOrigin.toLowerCase())
+  if (!matched) return false
+  res.setHeader('Access-Control-Allow-Origin', cleanOrigin)
+  res.setHeader('Access-Control-Allow-Credentials', 'true')
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-LocalKit')
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
+  res.setHeader('Vary', 'Origin')
+  return true
+}
+
 export function getOrCreateSession(req, res, config) {
   const cookies = parseCookies(req.headers.cookie)
   const verified = verifySignedToken(cookies[COOKIE_NAME], config.sessionSecret)
@@ -134,7 +148,12 @@ export function getOrCreateSession(req, res, config) {
   const isHttps =
     Boolean(req.socket?.encrypted) ||
     (config.trustProxy && String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https')
-  const flags = [`${COOKIE_NAME}=${sid}.${sig}`, 'HttpOnly', 'SameSite=Lax', 'Path=/']
+  const origin = String(req.headers.origin || '').replace(/\/+$/, '')
+  const isCrossOriginAllowed =
+    Boolean(origin) &&
+    config.allowedOrigins?.some((o) => o.toLowerCase() === origin.toLowerCase())
+  const sameSite = isHttps && isCrossOriginAllowed ? 'SameSite=None' : 'SameSite=Lax'
+  const flags = [`${COOKIE_NAME}=${sid}.${sig}`, 'HttpOnly', sameSite, 'Path=/']
   if (isHttps) flags.push('Secure')
   const prev = res.getHeader('Set-Cookie')
   const next = Array.isArray(prev) ? [...prev, flags.join('; ')] : prev ? [prev, flags.join('; ')] : flags.join('; ')

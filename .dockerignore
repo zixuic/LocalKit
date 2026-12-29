@@ -6,6 +6,7 @@ models/
 .git/
 tests/
 design-system/
+dist-vercel/
 *.log
 *.tmp
 Start-LocalKit.cmd
